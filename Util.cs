@@ -29,7 +29,8 @@ public static unsafe class Utils {
         if (world.Name.Data.IsEmpty) return false;
         if (world.DataCenter.RowId == 0) return false;
         if (world.IsPublic) return true;
-        return char.IsUpper((char)world.Name.Data.Span[0]);
+        return char.IsUpper((char)world.Name.Data.Span[0])
+            || (!world.InternalName.Data.IsEmpty && char.IsUpper((char)world.InternalName.Data.Span[0]));
     }
 
     public static string OrIfWhitespace(this string? s, string replacement) {
