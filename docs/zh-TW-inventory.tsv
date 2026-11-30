@@ -705,7 +705,7 @@ e52600a835	Debug/ExtraDebug.cs	273	translate	P2	Mode: {0}		模式：{0}
 237b2fa870	Debug/ExtraDebug.cs	278	translate	P2	Draw Offset: {0}	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製偏移：{0}	
 7cd918d0b0	Debug/ExtraDebug.cs	279	translate	P2	Height: {0}		高度：{0}	
 43ca312301	Debug/ExtraDebug.cs	281	translate	P2	Character Data:	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	角色資料：	
-ebc8b7f32d	Debug/ExtraDebug.cs	285	translate	P2	Reaper Shroud:	Reaper=奪魂者#ClassJob:39:0	奪魂者 Shroud：	
+ebc8b7f32d	Debug/ExtraDebug.cs	285	translate	P2	Reaper Shroud:	Reaper=奪魂者#ClassJob:39:0	奪魂者夜遊魂衣：	
 7700532c65	Debug/ExtraDebug.cs	289	translate	P2	Clone of {0} @ {1}		{0} @ {1} 的複製體	
 6f38c3c630	Debug/ExtraDebug.cs	292	translate	P2	Draw Offset	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製偏移	
 eda7e3374d	Debug/ExtraDebug.cs	298	translate	P2	Offset Provider: 		偏移提供者：	
