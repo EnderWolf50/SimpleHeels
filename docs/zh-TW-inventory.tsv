@@ -964,7 +964,7 @@ d820d84558	Plugin.cs	1210	preserve	-	GetOffsetFromModels
 7b3f850236	Plugin.cs	1274	preserve	-	Simple Heels			chat message tag: plugin name
 53ff913431	Plugin.cs	1275	log	-	Failed to save config.			
 3376dadd21	SimpleHeels.json	5	hardcoded	P0	Adjust the position of your character model		調整你的角色模型位置	
-76f75b072a	SimpleHeels.json	5	hardcoded	P0	Adjust the position of your character model		調整你的角色模型位置	
+76f75b072a	SimpleHeels.json	6	hardcoded	P0	Adjust the position of your character model		調整你的角色模型位置	
 822d54ce8d	TempOffset.cs	24	preserve	-	[{0}, {1}, {2}, {3}, {4}, {5}]			
 bb80971582	TempOffsetOverlay.cs	101	internal-id	-	##height			
 3a85d0de44	TempOffsetOverlay.cs	102	translate	P1	Height		高度	
