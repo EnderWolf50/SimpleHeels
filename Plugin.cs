@@ -106,6 +106,7 @@ public unsafe class Plugin : IDalamudPlugin {
 #endif
         using var _ = PerformanceMonitors.Run($"Plugin Startup");
         pluginInterface.Create<PluginService>();
+        Loc.Init(pluginInterface);
         
         PluginService.Log.Information($"Starting SimpleHeels - D: {Util.GetGitHash()}- CS: {FFXIVClientStructs.ThisAssembly.Git.Commit}[{FFXIVClientStructs.ThisAssembly.Git.Commits}]");
         
@@ -136,8 +137,8 @@ public unsafe class Plugin : IDalamudPlugin {
         pluginInterface.UiBuilder.OpenConfigUi += () => OnCommand(string.Empty, string.Empty);
 
         PluginService.Commands.AddHandler("/heels", new CommandInfo(OnCommand) { 
-            HelpMessage = $"Open the {Name} config window.\n" +
-            "/heels renamechar \"<source char name>|<source world>\" \"<target char name>|<target world>\" → Rename existing character config to new character config", ShowInHelp = true 
+            HelpMessage = Loc.F("Open the {0} config window.\n", Name) +
+            Loc.T("/heels renamechar \"<source char name>|<source world>\" \"<target char name>|<target world>\" → Rename existing character config to new character config"), ShowInHelp = true 
         });
         
         ApiProvider.Init(this);
@@ -160,7 +161,7 @@ public unsafe class Plugin : IDalamudPlugin {
 
         if (livePose != null) {
             PluginService.Log.Info("Unloading LivePose Module.");
-            if (announce) PluginService.ChatGui.Print("Unloading LivePose module.", Name);
+            if (announce) PluginService.ChatGui.Print(Loc.T("Unloading LivePose module."), Name);
             
             
             livePose?.Dispose();
@@ -172,7 +173,7 @@ public unsafe class Plugin : IDalamudPlugin {
             try {
                 if (Config.LivePoseEnabled) {
                     if (PluginService.PluginInterface.InstalledPlugins.Any(p => p.InternalName == "LivePose" && p.IsLoaded)) {
-                        PluginService.ChatGui.PrintError("Refusing to Load LivePose module. Please uninstall the LivePose plugin.",  Name);
+                        PluginService.ChatGui.PrintError(Loc.T("Refusing to Load LivePose module. Please uninstall the LivePose plugin."),  Name);
                         return;
                     }
 
@@ -188,7 +189,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     
                     
                     PluginService.Log.Info("Starting LivePose Module.");
-                    if (announce) PluginService.ChatGui.Print("Loading LivePose module.", Name);
+                    if (announce) PluginService.ChatGui.Print(Loc.T("Loading LivePose module."), Name);
                     livePose = new LivePose.LivePose(PluginService.PluginInterface);
                 }
             } catch(Exception ex) {
@@ -296,6 +297,7 @@ public unsafe class Plugin : IDalamudPlugin {
         updateMountedPositionsHook?.Disable();
         updateMountedPositionsHook?.Dispose();
         updateMountedPositionsHook = null;
+        Loc.Dispose();
     }
 
     private void* TerminateCharacterDetour(Character* character) {
@@ -764,12 +766,12 @@ public unsafe class Plugin : IDalamudPlugin {
                 switch (splitArgs[i].ToLowerInvariant()) {
                     case "delay": {
                         if (splitArgs.Count < i + 2) {
-                            PluginService.ChatGui.PrintError("Invalid Argument Syntax: delay <seconds>", Name, 500);
+                            PluginService.ChatGui.PrintError(Loc.T("Invalid Argument Syntax: delay <seconds>"), Name, 500);
                             return;
                         }
 
                         if (!float.TryParse(splitArgs[i + 1], CultureInfo.InvariantCulture, out delay)) {
-                            PluginService.ChatGui.PrintError("Invalid Argument Syntax: delay <seconds>", Name, 500);
+                            PluginService.ChatGui.PrintError(Loc.T("Invalid Argument Syntax: delay <seconds>"), Name, 500);
                             return;
                         }
                         
@@ -785,7 +787,7 @@ public unsafe class Plugin : IDalamudPlugin {
                         break;
                     }
                     default: {
-                        PluginService.ChatGui.PrintError($"Invalid Argument: {splitArgs[i]}", Name, 500);
+                        PluginService.ChatGui.PrintError(Loc.F("Invalid Argument: {0}", splitArgs[i]), Name, 500);
                         return;
                     }
                 }
@@ -833,7 +835,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     break;
                 case "livepose":
                     if (livePose == null) {
-                        PluginService.ChatGui.PrintError("LivePose is not enabled.", Name);
+                        PluginService.ChatGui.PrintError(Loc.T("LivePose is not enabled."), Name);
                         return;
                     }
 
@@ -848,15 +850,15 @@ public unsafe class Plugin : IDalamudPlugin {
                     SeString SetHelp(bool add) {
                         var builder = new SeStringBuilder();
                         builder.Add(NewLinePayload.Payload)
-                            .AddUiForeground($"{command} temp {(add?"add":"set")} <options...> [silent]", 34)
+                            .AddUiForeground(Loc.F("{0} temp {1} <options...> [silent]", command, add?"add":"set"), 34)
                             .Add(NewLinePayload.Payload)
-                            .AddText("- You can set multiple options in a single command.")
+                            .AddText(Loc.T("- You can set multiple options in a single command."))
                             .Add(NewLinePayload.Payload)
-                            .AddText("- Options are a type and a value.")
+                            .AddText(Loc.T("- Options are a type and a value."))
                             .Add(NewLinePayload.Payload)
-                            .AddText(add ? "- Values are added to your existing offset." : "- Values will be set disregarding your existing offset.")
+                            .AddText(add ? Loc.T("- Values are added to your existing offset.") : Loc.T("- Values will be set disregarding your existing offset."))
                             .Add(NewLinePayload.Payload)
-                            .AddText("- Types: ")
+                            .AddText(Loc.T("- Types: "))
                             .AddUiForeground("up", 24)
                             .AddText(", ")
                             .AddUiForeground("down", 24)
@@ -878,7 +880,7 @@ public unsafe class Plugin : IDalamudPlugin {
                         }
 
                         builder = builder.Add(NewLinePayload.Payload)
-                            .AddText("- Example: ")
+                            .AddText(Loc.T("- Example: "))
                             .AddUiForeground($"{command} temp {(add?"add":"set")} height 0.2 right 0.5 rotate 90", 34);
                         
                         return builder.Build();
@@ -908,7 +910,7 @@ public unsafe class Plugin : IDalamudPlugin {
                             foreach (var a in splitArgs[2..]) {
                                 if (!string.IsNullOrWhiteSpace(setting)) {
                                     if (!float.TryParse(a, CultureInfo.InvariantCulture, out var val)) {
-                                        PluginService.ChatGui.PrintError($"{a} is not a valid value.", Name, 500);
+                                        PluginService.ChatGui.PrintError(Loc.F("{0} is not a valid value.", a), Name, 500);
                                         anySet = false;
                                         goto Error;
                                     }
@@ -992,7 +994,7 @@ public unsafe class Plugin : IDalamudPlugin {
                                             setting = a;
                                             break;
                                         default:
-                                            PluginService.ChatGui.PrintError($"Invalid option: {a}", Name, 500);
+                                            PluginService.ChatGui.PrintError(Loc.F("Invalid option: {0}", a), Name, 500);
                                             anySet = false;
                                             goto Error;
                                     }
@@ -1005,7 +1007,7 @@ public unsafe class Plugin : IDalamudPlugin {
                                     newOffset = new TempOffset(y: newOffset.Y);
                                     if (!heightSet) {
                                         if (!silent) {
-                                            PluginService.ChatGui.Print("Unable to apply offset. Not performing a looping emote.", Name, 500);
+                                            PluginService.ChatGui.Print(Loc.T("Unable to apply offset. Not performing a looping emote."), Name, 500);
                                         }
                                         break;
                                     }
@@ -1016,7 +1018,7 @@ public unsafe class Plugin : IDalamudPlugin {
                                 ApiProvider.ForceUpdateLocal();
                                 
                                 if (!silent) {
-                                    PluginService.ChatGui.Print("Offset applied.", Name, 500);
+                                    PluginService.ChatGui.Print(Loc.T("Offset applied."), Name, 500);
                                 }
                             } else {
                                 var helpMessage = SetHelp(add);
@@ -1038,9 +1040,9 @@ public unsafe class Plugin : IDalamudPlugin {
                             break;
                         case "help": {
                             var builder = new SeStringBuilder()
-                                .AddText("Temp offset commands:")
+                                .AddText(Loc.T("Temp offset commands:"))
                                 .Add(NewLinePayload.Payload)
-                                .AddUiForeground($"{command} temp set <options...> [silent]", 34)
+                                .AddUiForeground(Loc.F("{0} temp set <options...> [silent]", command), 34)
                                 .Add(NewLinePayload.Payload)
                                 .AddUiForeground($"{command} temp reset", 34);
                             PluginService.ChatGui.Print(builder.Build(), Name, 500);
@@ -1049,8 +1051,8 @@ public unsafe class Plugin : IDalamudPlugin {
                         }
                         
                         default:
-                            PluginService.ChatGui.PrintError($"{command} {args} is not a valid command.", Name, 500);
-                            PluginService.ChatGui.PrintError($"Try {command} temp help", Name, 500);
+                            PluginService.ChatGui.PrintError(Loc.F("{0} {1} is not a valid command.", command, args), Name, 500);
+                            PluginService.ChatGui.PrintError(Loc.F("Try {0} temp help", command), Name, 500);
                             break;
                     }
                     
@@ -1102,7 +1104,7 @@ public unsafe class Plugin : IDalamudPlugin {
                     break;
                 case "identity":
                     void HelpIdentitySet() {
-                        PluginService.ChatGui.Print(new SeStringBuilder().AddText("/heels identity set ").AddUiForeground("<name>", 35).AddText(" | ").AddUiForeground("[server]", 52).Build(), Name, 500);
+                        PluginService.ChatGui.Print(new SeStringBuilder().AddText("/heels identity set ").AddUiForeground(Loc.T("<name>"), 35).AddText(" | ").AddUiForeground(Loc.T("[server]"), 52).Build(), Name, 500);
                     }
                     void HelpIdentity() {
                         HelpIdentitySet();
@@ -1141,14 +1143,14 @@ public unsafe class Plugin : IDalamudPlugin {
                                     if (worldRow is { } world) {
                                         serverId = world.RowId;
                                     } else {
-                                        PluginService.ChatGui.PrintError($"World not found: '{serverName}'", Name, 500);
+                                        PluginService.ChatGui.PrintError(Loc.F("World not found: '{0}'", serverName), Name, 500);
                                         return;
                                     }
                                 }
                             }
 
                             if (PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(serverId) == null) {
-                                PluginService.ChatGui.PrintError($"World not found: 'World#{serverId}'", Name, 500);
+                                PluginService.ChatGui.PrintError(Loc.F("World not found: 'World#{0}'", serverId), Name, 500);
                                 return;
                             }
                             
@@ -1269,7 +1271,7 @@ public unsafe class Plugin : IDalamudPlugin {
             PluginService.Log.Information("Saving Plugin Config");
             PluginService.PluginInterface.SavePluginConfig(Config);
         } catch (Exception ex) {
-            PluginService.ChatGui.PrintError($"Failed to save config: {ex.Message}.", "Simple Heels", 500);
+            PluginService.ChatGui.PrintError(Loc.F("Failed to save config: {0}.", ex.Message), "Simple Heels", 500);
             PluginService.Log.Error(ex, "Failed to save config.");
         }
     }

@@ -99,13 +99,13 @@ public sealed unsafe class TempOffsetOverlay : Window {
         ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
 
         edited |= ImGuiExt.FloatEditor("##height", ref tempOffset.Y, 0.0001f, forcePlusMinus: config.TempOffsetWindowPlusMinus);
-        if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered()) ImGui.SetTooltip("Height");
+        if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Height"));
 
         using (ImRaii.Disabled(activeEmote == null)) {
             edited |= ImGuiExt.FloatEditor("##forward", ref tempOffset.Z, 0.0001f, forcePlusMinus: config.TempOffsetWindowPlusMinus);
-            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Forward / Backward");
+            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Loc.T("Forward / Backward"));
             edited |= ImGuiExt.FloatEditor("##side", ref tempOffset.X, -0.0001f, forcePlusMinus: config.TempOffsetWindowPlusMinus);
-            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Left / Right");
+            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Loc.T("Left / Right"));
             var rot = tempOffset.R * 180f / MathF.PI;
 
             if (ImGuiExt.FloatEditor("##rotation", ref rot, format: "%.0f", customPlusMinus: 1, forcePlusMinus: config.TempOffsetWindowPlusMinus)) {
@@ -114,7 +114,7 @@ public sealed unsafe class TempOffsetOverlay : Window {
                 if (rot >= 360) rot -= 360;
                 tempOffset.R = rot * MathF.PI / 180f;
             }
-            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Rotation");
+            if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Loc.T("Rotation"));
 
 
             if (config.TempOffsetPitchRoll) {
@@ -125,7 +125,7 @@ public sealed unsafe class TempOffsetOverlay : Window {
                     if (pitch >= 360) pitch -= 360;
                     tempOffset.Pitch = pitch * MathF.PI / 180f;
                 }
-                if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Pitch");
+                if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Loc.T("Pitch"));
 
                 
                 var roll = tempOffset.Roll * 180f / MathF.PI;
@@ -135,7 +135,7 @@ public sealed unsafe class TempOffsetOverlay : Window {
                     if (roll >= 360) roll -= 360;
                     tempOffset.Roll = roll * MathF.PI / 180f;
                 }
-                if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Roll");
+                if (config.TempOffsetWindowTooltips && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Loc.T("Roll"));
             }
             
             
@@ -143,14 +143,14 @@ public sealed unsafe class TempOffsetOverlay : Window {
         }
 
         if (showingActive && activeEmote != null && Plugin.PreviousTempOffsets.TryGetValue(activeEmote, out var prevValue)) {
-            if (ImGui.Button(ImGui.GetContentRegionAvail().X < 105 * ImGuiHelpers.GlobalScale ? "Reapply" : "Reapply Offset", new Vector2(ImGui.CalcItemWidth(), ImGui.GetTextLineHeightWithSpacing()))) {
+            if (ImGui.Button(ImGui.GetContentRegionAvail().X < 105 * ImGuiHelpers.GlobalScale ? Loc.T("Reapply") : Loc.T("Reapply Offset"), new Vector2(ImGui.CalcItemWidth(), ImGui.GetTextLineHeightWithSpacing()))) {
                 Plugin.TempOffsets[obj->GameObject.ObjectIndex] = prevValue;
                 Plugin.TempOffsetEmote[obj->GameObject.ObjectIndex] = activeEmote;
                 ApiProvider.ForceUpdateLocal();
             }
         } else {
             using (ImRaii.Disabled(showingActive)) {
-                if (ImGui.Button(ImGui.GetContentRegionAvail().X < 105 * ImGuiHelpers.GlobalScale ? "Reset" : "Reset Offset", new Vector2(ImGui.CalcItemWidth(), ImGui.GetTextLineHeightWithSpacing()))) {
+                if (ImGui.Button(ImGui.GetContentRegionAvail().X < 105 * ImGuiHelpers.GlobalScale ? Loc.T("Reset") : Loc.T("Reset Offset"), new Vector2(ImGui.CalcItemWidth(), ImGui.GetTextLineHeightWithSpacing()))) {
                     if (activeEmote != null) Plugin.PreviousTempOffsets[activeEmote] = tempOffset;
                     Plugin.TempOffsets[obj->GameObject.ObjectIndex] = null;
                     Plugin.TempOffsetEmote[obj->GameObject.ObjectIndex] = null;

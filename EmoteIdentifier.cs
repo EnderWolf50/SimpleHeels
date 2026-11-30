@@ -28,7 +28,7 @@ public unsafe record EmoteIdentifier([property: JsonProperty("e")] uint EmoteMod
     public static IReadOnlyList<EmoteIdentifier> List => EmoteList.Value;
 
     private static readonly Dictionary<uint, string> Names = new() {
-        [MountedFakeEmoteId] = "Mounted",
+        [MountedFakeEmoteId] = Loc.T("Mounted"),
     };
 
     private static readonly Dictionary<uint, uint> Icons = new() {
@@ -64,7 +64,7 @@ public unsafe record EmoteIdentifier([property: JsonProperty("e")] uint EmoteMod
         }
     }
 
-    [Newtonsoft.Json.JsonIgnore] public string Name => EmoteModeId is 1 or 2 or 3 ? $"{EmoteName} Pose {CPoseState + 1}" : EmoteName;
+    [Newtonsoft.Json.JsonIgnore] public string Name => EmoteModeId is 1 or 2 or 3 ? Loc.F("{0} Pose {1}", EmoteName, CPoseState + 1) : EmoteName;
 
     [Newtonsoft.Json.JsonIgnore]
     public uint Icon {

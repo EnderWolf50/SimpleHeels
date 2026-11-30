@@ -40,11 +40,11 @@ public unsafe class ExtraDebug : Window {
     private readonly SimpleJsonViewer simpleJsonViewer = new();
     
     private void TabDebug() {
-        simpleJsonViewer.Draw("Last Reported IPC", ApiProvider.LastReportedData);
+        simpleJsonViewer.Draw(Loc.T("Last Reported IPC"), ApiProvider.LastReportedData);
         
         ImGui.Spacing();
         ImGui.Spacing();
-        ImGui.TextDisabled($"Time Since Report: {ApiProvider.TimeSinceLastReport.Elapsed:hh\\:mm\\:ss}");
+        ImGui.TextDisabled(Loc.F("Time Since Report: {0:hh\\:mm\\:ss}", ApiProvider.TimeSinceLastReport.Elapsed));
         
         ImGui.Separator();
         var localPlayer = PluginService.ClientState.LocalPlayer;
@@ -65,12 +65,12 @@ public unsafe class ExtraDebug : Window {
     }
 
     private void TabEmoteTiming() {
-        var syncAll = ImGui.Button("Sync All");
+        var syncAll = ImGui.Button(Loc.T("Sync All"));
         if (ImGui.BeginTable("Emote Timings", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.BordersH)) {
-            ImGui.TableSetupColumn("Character");
-            ImGui.TableSetupColumn("Emote");
-            ImGui.TableSetupColumn("Position");
-            ImGui.TableSetupColumn("Length");
+            ImGui.TableSetupColumn(Loc.T("Character"));
+            ImGui.TableSetupColumn(Loc.T("Emote"));
+            ImGui.TableSetupColumn(Loc.T("Position"));
+            ImGui.TableSetupColumn(Loc.T("Length"));
             ImGui.TableSetupColumn("##fill", ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableHeadersRow();
             foreach (var c in PluginService.Objects.Where(o => o is IPlayerCharacter).OrderBy(c => c.Name.TextValue)) {
@@ -83,30 +83,30 @@ public unsafe class ExtraDebug : Window {
                 ImGui.TableNextColumn();
 
                 if (character->DrawObject == null) {
-                    ImGui.TextDisabled("Not Visible");
+                    ImGui.TextDisabled(Loc.T("Not Visible"));
                     continue;
                 }
 
                 if (character->DrawObject->GetObjectType() != ObjectType.CharacterBase) {
-                    ImGui.TextDisabled("Model Invalid");
+                    ImGui.TextDisabled(Loc.T("Model Invalid"));
                     continue;
                 }
 
                 var charaBase = (CharacterBase*) character->DrawObject;
                 if (charaBase->GetModelType() != CharacterBase.ModelType.Human) {
-                    ImGui.TextDisabled("Non-Human");
+                    ImGui.TextDisabled(Loc.T("Non-Human"));
                     continue;
                 }
                 
                 if (emoteIden == null) {
-                    ImGui.TextDisabled("No Emote");
+                    ImGui.TextDisabled(Loc.T("No Emote"));
                     continue;
                 }
 
                 var human = (Human*)charaBase;
                 var skeleton = human->Skeleton;
                 if (skeleton == null) {
-                    ImGui.TextDisabled("No Skeleton");
+                    ImGui.TextDisabled(Loc.T("No Skeleton"));
                     continue;
                 }
 
@@ -160,7 +160,7 @@ public unsafe class ExtraDebug : Window {
     }
     
     private void TabPerformance() {
-        ImGui.Checkbox("Detailed", ref Plugin.Config.DetailedPerformanceLogging);
+        ImGui.Checkbox(Loc.T("Detailed"), ref Plugin.Config.DetailedPerformanceLogging);
         PerformanceMonitors.DrawTable(ImGui.GetContentRegionAvail().Y - ImGui.GetTextLineHeight() * 2);
     }
 
@@ -171,15 +171,15 @@ public unsafe class ExtraDebug : Window {
     private Vector4[] minionPositions = new Vector4[Constants.ObjectLimit];
     private void TabStaticMinions() {
         if (ImGui.BeginTable("Static Minions", 9, ImGuiTableFlags.NoClip | ImGuiTableFlags.SizingFixedFit)) {
-            ImGui.TableSetupColumn("Player", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Minion", ImGuiTableColumnFlags.WidthFixed);
+            ImGui.TableSetupColumn(Loc.T("Player"), ImGuiTableColumnFlags.WidthFixed);
+            ImGui.TableSetupColumn(Loc.T("Minion"), ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn("Y", ImGuiTableColumnFlags.WidthFixed);
             ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Yaw", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Pitch", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Roll", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Data", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(Loc.T("Yaw"), ImGuiTableColumnFlags.WidthFixed);
+            ImGui.TableSetupColumn(Loc.T("Pitch"), ImGuiTableColumnFlags.WidthFixed);
+            ImGui.TableSetupColumn(Loc.T("Roll"), ImGuiTableColumnFlags.WidthFixed);
+            ImGui.TableSetupColumn(Loc.T("Data"), ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableHeadersRow();
             foreach (var c in PluginService.Objects.Where(o => o is IPlayerCharacter).Cast<IPlayerCharacter>()) {
                 if (c == null) continue;
@@ -264,40 +264,40 @@ public unsafe class ExtraDebug : Window {
             if (ImGui.TreeNode($"[{actor.ObjectIndex} ({actor.GetType().Name})] {actor.ObjectKind}.{actor.SubKind} - {actor.Name}")) {
                 var obj = (Character*)pc.Address;
                 
-                ImGui.Text($"Address: {actor.Address:X}");
+                ImGui.Text(Loc.F("Address: {0:X}", actor.Address));
                 if (ImGui.IsItemClicked()) ImGui.SetClipboardText($"{actor.Address:X}");
 
-                ImGui.Text($"Name: '{actor.Name}'");
-                ImGui.Text($"HomeWorld: '{pc.HomeWorld.RowId}'");
+                ImGui.Text(Loc.F("Name: '{0}'", actor.Name));
+                ImGui.Text(Loc.F("HomeWorld: '{0}'", pc.HomeWorld.RowId));
 
-                ImGui.Text($"Mode: {obj->Mode}");
-                ImGui.Text($"ModeParam: {obj->ModeParam}");
+                ImGui.Text(Loc.F("Mode: {0}", obj->Mode));
+                ImGui.Text(Loc.F("ModeParam: {0}", obj->ModeParam));
 
-                ImGui.Text($"Feet Model: {obj->DrawData.Equipment(DrawDataContainer.EquipmentSlot.Feet).Id}");
+                ImGui.Text(Loc.F("Feet Model: {0}", obj->DrawData.Equipment(DrawDataContainer.EquipmentSlot.Feet).Id));
 
-                ImGui.Text($"Draw Offset: {obj->GameObject.DrawOffset}");
-                ImGui.Text($"Height: {obj->GameObject.Height}");
+                ImGui.Text(Loc.F("Draw Offset: {0}", obj->GameObject.DrawOffset));
+                ImGui.Text(Loc.F("Height: {0}", obj->GameObject.Height));
                 
-                ImGui.Text("Character Data:");
+                ImGui.Text(Loc.T("Character Data:"));
                 ImGui.SameLine();
                 Util.ShowStruct(&obj->CharacterData);
 
-                ImGui.Text($"Reaper Shroud:");
+                ImGui.Text(Loc.T($"Reaper Shroud:"));
                 ImGui.SameLine();
                 Util.ShowStruct(&obj->ReaperShroud);
 
-                if (Plugin.ActorMapping.TryGetValue(actor.ObjectIndex, out var map)) ImGui.Text($"Clone of {map.name} @ {map.homeWorld}");
+                if (Plugin.ActorMapping.TryGetValue(actor.ObjectIndex, out var map)) ImGui.Text(Loc.F("Clone of {0} @ {1}", map.name, map.homeWorld));
 
                 var o = (Vector3)obj->GameObject.DrawOffset;
-                if (ImGui.DragFloat3($"Draw Offset##{obj->GameObject.ObjectIndex}", ref o, 0.001f)) obj->GameObject.SetDrawOffset(o.X, o.Y, o.Z);
+                if (ImGui.DragFloat3(Loc.T($"Draw Offset##{obj->GameObject.ObjectIndex}"), ref o, 0.001f)) obj->GameObject.SetDrawOffset(o.X, o.Y, o.Z);
 
                 if (plugin.TryGetCharacterConfig(obj, out var characterConfig))
                     if (characterConfig.TryGetFirstMatch(obj, out var offsetProvider)) {
                         var expectedOffset = offsetProvider.GetOffset();
 
-                        ImGui.Text("Offset Provider: ");
+                        ImGui.Text(Loc.T("Offset Provider: "));
                         Util.ShowObject(offsetProvider);
-                        ImGui.Text($"Expected Offset: {expectedOffset}");
+                        ImGui.Text(Loc.F("Expected Offset: {0}", expectedOffset));
                     }
 
                 ImGui.Text($"IsManaged: {plugin.ManagedIndex[obj->GameObject.ObjectIndex]}");
@@ -316,10 +316,10 @@ public unsafe class ExtraDebug : Window {
     private EmoteIdentifier selectedEmoteOverride = new(1, 0);
     private void TabIPC() {
 
-        if (ImGui.CollapsingHeader("Emote Override"))
+        if (ImGui.CollapsingHeader(Loc.T("Emote Override")))
         {
             ImGui.SetNextItemWidth(300);
-            if (ImGui.BeginCombo("Select Emote", selectedEmoteOverride.Name, ImGuiComboFlags.HeightLargest)) {
+            if (ImGui.BeginCombo(Loc.T("Select Emote"), selectedEmoteOverride.Name, ImGuiComboFlags.HeightLargest)) {
                 if (ImGui.IsWindowAppearing()) {
                     searchInput = string.Empty;
                     ImGui.SetKeyboardFocusHere();
@@ -347,13 +347,13 @@ public unsafe class ExtraDebug : Window {
                 ImGui.EndCombo();
             }
 
-            if (ImGui.Button("Set Override for Self")) {
+            if (ImGui.Button(Loc.T("Set Override for Self"))) {
                 _registerEmoteOverride ??= PluginService.PluginInterface.GetIpcSubscriber<int, uint, byte, object?>(ApiProvider.RegisterEmoteOverride);
                 _registerEmoteOverride?.InvokeAction(0, selectedEmoteOverride.EmoteModeId, selectedEmoteOverride.CPoseState);
             }
             
             ImGui.SameLine();
-            if (ImGui.Button("Clear Override for Self")) {
+            if (ImGui.Button(Loc.T("Clear Override for Self"))) {
                             
 
                 _clearEmoteOverride ??= PluginService.PluginInterface.GetIpcSubscriber<int, object?>(ApiProvider.ClearEmoteOverride);
@@ -361,12 +361,12 @@ public unsafe class ExtraDebug : Window {
             }
 
             using (ImRaii.Disabled(PluginService.Targets.Target == null)) {
-                if (ImGui.Button("Set Override for Target") && PluginService.Targets.Target != null) {
+                if (ImGui.Button(Loc.T("Set Override for Target")) && PluginService.Targets.Target != null) {
                     _registerEmoteOverride ??= PluginService.PluginInterface.GetIpcSubscriber<int, uint, byte, object?>(ApiProvider.RegisterEmoteOverride);
                     _registerEmoteOverride?.InvokeAction(PluginService.Targets.Target.ObjectIndex, selectedEmoteOverride.EmoteModeId, selectedEmoteOverride.CPoseState);
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Clear Override for Target") &&  PluginService.Targets.Target != null) {
+                if (ImGui.Button(Loc.T("Clear Override for Target")) &&  PluginService.Targets.Target != null) {
                     _clearEmoteOverride ??= PluginService.PluginInterface.GetIpcSubscriber<int, object?>(ApiProvider.ClearEmoteOverride);
                     _clearEmoteOverride.InvokeAction(PluginService.Targets.Target.ObjectIndex);
                 }

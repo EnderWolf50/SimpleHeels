@@ -1,0 +1,1000 @@
+id	file	line	state	priority	en	terms	zh	note
+22e232524a	ApiProvider.cs	17	preserve	-	SimpleHeels.ApiVersion			
+279cf6744b	ApiProvider.cs	18	preserve	-	SimpleHeels.GetLocalPlayer			
+c30be4a1fa	ApiProvider.cs	19	preserve	-	SimpleHeels.LocalChanged			
+5dc2d3fd01	ApiProvider.cs	20	preserve	-	SimpleHeels.RegisterPlayer			
+47efe6cd58	ApiProvider.cs	21	preserve	-	SimpleHeels.UnregisterPlayer			
+e1a812c7d8	ApiProvider.cs	22	preserve	-	SimpleHeels.SetTag			
+9ba9d3d47f	ApiProvider.cs	23	preserve	-	SimpleHeels.GetTag			
+2b13f0813b	ApiProvider.cs	24	preserve	-	SimpleHeels.RemoveTag			
+f6356d0dde	ApiProvider.cs	25	preserve	-	SimpleHeels.TagChanged			
+11bf40b28f	ApiProvider.cs	26	preserve	-	SimpleHeels.SetLocalPlayerIdentity			
+93ab73aef4	ApiProvider.cs	27	preserve	-	SimpleHeels.Ready			
+591b05001d	ApiProvider.cs	28	preserve	-	SimpleHeels.RegisterEmoteOverride			
+50c559e388	ApiProvider.cs	29	preserve	-	SimpleHeels.ClearEmoteOverride			
+715f8af3ee	ApiProvider.cs	116	translate	P0	SimpleHeels seems to be out of date. Please update to ensure synced characters are displayed correctly.		SimpleHeels 似乎已過時。請更新以確保同步的角色能正確顯示。	
+6d567c687b	ApiProvider.cs	116	preserve	-	Simple Heels			chat message tag: plugin name
+61907fcf92	ApiProvider.cs	211	log	-	Invalid Emote Mode. ID must be > 0			
+be68a71c6b	ApiProvider.cs	213	log	-	Invalid Emote Mode. ID does not exist.			
+1759b066c6	ApiProvider.cs	228	internal-id	-	Generate IPC Message			PerformanceMonitors key
+8da028e73d	ApiProvider.cs	229	log	-	Reporting to IPC			
+7d27a76408	ApiProvider.cs	248	internal-id	-	Send IPC Message			PerformanceMonitors key
+9b1184bf64	Changelog.cs	20	preserve	-	0.11.0.0			
+bb65918c81	Changelog.cs	21	translate	P2	Added 'LivePose' system.		新增「LivePose」系統。	
+57d97769ad	Changelog.cs	22	translate	P2	Allows you to pose individual bones as in Brio.		可如同 Brio 一般為個別骨骼擺姿勢。	
+181949bebe	Changelog.cs	23	translate	P2	Poses will be disabled while in combat.		戰鬥中會停用姿勢。	
+8943242875	Changelog.cs	24	preserve	-	/heels livepose			
+4fe9c495f9	Changelog.cs	25	translate	P2	Poses will attempt to copy to Brio when entering GPose.	GPose=集體動作#Addon:13138:0	進入集體動作時，會嘗試將姿勢複製到 Brio。	
+2e1d7c42c7	Changelog.cs	27	preserve	-	0.10.7.8			
+b1cdbe7517	Changelog.cs	27	translate	P2	Fixed emote offsets not correctly applying in gpose.	!Fixed=固定#Addon:7982:0;Emotes=情感動作#Addon:780:0;GPose=集體動作#Addon:13138:0	修正情感動作偏移在集體動作中未正確套用的問題。	
+b1b889b93b	Changelog.cs	28	preserve	-	0.10.7.5			
+eef78cfe00	Changelog.cs	28	translate	P2	Attempted to fix the minion rotation bug.	Minion=寵物#Addon:8303:0	嘗試修正寵物旋轉的錯誤。	
+b186e2f546	Changelog.cs	29	preserve	-	0.10.7.3			
+790e52902f	Changelog.cs	29	translate	P2	Added manual save button.		新增手動儲存按鈕。	
+7c8cc205a7	Changelog.cs	30	preserve	-	0.10.7.2			
+8c04c76bd2	Changelog.cs	31	translate	P2	Added optional 'delay' parameter to emotesync command.		為 emotesync 指令新增可選的「delay」參數。	
+b2b0c61e55	Changelog.cs	32	preserve	-	/heels emotesync delay [seconds]			
+731b46302a	Changelog.cs	34	preserve	-	0.10.7.0			
+0a61d42c77	Changelog.cs	35	translate	P2	Added ability to change selected 'identity'.		新增變更所選「身分」的功能。	
+93139f1116	Changelog.cs	36	translate	P2	When using another 'identity' configs for heels will be used for the configured character instead of the default.		使用其他「身分」時，會改用所設定角色的鞋跟設定，而非預設角色的。	
+bd26d418ec	Changelog.cs	37	preserve	-	/heels identity set [name]			
+ddb51986e4	Changelog.cs	38	preserve	-	/heels identity reset			
+122e10c4fa	Changelog.cs	39	translate	P2	or Right click a character in the honorific config window and select 'Identity as'		或在 Honorific 設定視窗中右鍵點擊角色並選擇「Identity as」	
+910c13773e	Changelog.cs	41	preserve	-	0.10.6.0			
+9080bab27c	Changelog.cs	42	translate	P2	Added command to sync emote animations between all players	Emotes=情感動作#Addon:780:0	新增在所有玩家之間同步情感動作動畫的指令	
+9e7e71bec0	Changelog.cs	43	preserve	-	/heels emotesync			
+3e364c9c1f	Changelog.cs	44	translate	P2	I didn't like spamming redraw until the game decided to start everyone at the same time	!the Game=遊戲開始#Action:8961:0	我不想一直狂按重繪，直到遊戲剛好讓所有人同時開始	
+75d092cc12	Changelog.cs	45	translate	P2	Added commands to manipulate temp offsets.		新增操作暫時偏移的指令。	
+ce2c559156	Changelog.cs	46	preserve	-	/heels temp set [...]			
+e68712b792	Changelog.cs	47	preserve	-	/heels temp add [...]			
+a407bc6b79	Changelog.cs	48	preserve	-	/heels temp reset			
+6d14724b85	Changelog.cs	49	translate	P2	Use commands without additional args for more information.		不加其他引數使用指令以取得更多資訊。	
+f3fc28af29	Changelog.cs	51	preserve	-	0.10.5.0			
+849b6491d3	Changelog.cs	52	translate	P2	Added minion positioning gizmo.	Minion=寵物#Addon:8303:0	新增寵物定位操控器。	glossary: gizmo=操控器
+0fd8d4cb5b	Changelog.cs	55	translate	P1	Enable Minion Gizmo	Minion=寵物#Addon:8303:0	啟用寵物操控器	glossary: gizmo=操控器
+a46aeac756	Changelog.cs	59	translate	P1	While the temp offset window is open, Hold	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	暫時偏移視窗開啟時，按住	
+0b4b0a1e29	Changelog.cs	61	internal-id	-	##MinionGizmoHotkeyInChangelog			
+2842afb85d	Changelog.cs	65	translate	P1	to move your minion.	Minion=寵物#Addon:8303:0	以移動你的寵物。	
+d98e2c32a0	Changelog.cs	68	preserve	-	0.10.4.0			
+166bda1a16	Changelog.cs	68	translate	P2	Added ability to adjust temp offsets while on mounts.	Mount=坐騎#Addon:4964:0	新增在騎乘坐騎時調整暫時偏移的功能。	
+be52953b02	Changelog.cs	69	preserve	-	0.10.3.0			
+4ffabbbe74	Changelog.cs	70	translate	P2	Made hotkey for temp offset gizmo configurable.		暫時偏移操控器的快捷鍵現可自訂。	glossary: gizmo=操控器
+cf025c7bc6	Changelog.cs	71	translate	P2	Default changed to ALT for new installs.		新安裝的預設值改為 ALT。	
+de56fedfe6	Changelog.cs	72	translate	P2	Default will remain SHIFT for anyone who had plugin installed before version 0.10.3.	plugin=插件#glossary	在 0.10.3 版之前已安裝插件的使用者，預設值仍為 SHIFT。	
+62044c9004	Changelog.cs	74	translate	P1	Your hotkey is		你的快捷鍵為	
+ecbcc5cd43	Changelog.cs	76	internal-id	-	##TempOffsetGizmoHotkeyInChangelog			
+4fbfe05f39	Changelog.cs	82	preserve	-	0.10.2.1			
+810d524663	Changelog.cs	83	translate	P2	Fixed simple heels preventing rotation of main actor by gpose tools.	!Fixed=固定#Addon:7982:0;GPose=集體動作#Addon:13138:0	修正 Simple Heels 妨礙集體動作工具旋轉主要角色的問題。	
+d7d0ffc0ee	Changelog.cs	85	preserve	-	0.10.2.0			
+dfda744981	Changelog.cs	86	translate	P2	Added optional gizmo for temp offsets.		新增可選的暫時偏移操控器。	glossary: gizmo=操控器
+0be1e86c7a	Changelog.cs	87	translate	P2	Added Pitch and Roll support for temp offsets.		暫時偏移新增俯仰與翻滾支援。	
+9dfb65e79f	Changelog.cs	89	preserve	-	0.10.1.1			
+d1be141053	Changelog.cs	89	translate	P2	Fixed relative emote offsets not applying through Mare Synchronos.	!Fixed=固定#Addon:7982:0;Emotes=情感動作#Addon:780:0	修正相對情感動作偏移無法透過 Mare Synchronos 套用的問題。	
+256910dacf	Changelog.cs	90	preserve	-	0.10.1.0			
+c503e4f937	Changelog.cs	91	translate	P2	Added ability to make emote offsets apply relative to equipment offsets.	Emotes=情感動作#Addon:780:0;Equipment=裝備#Addon:11333:0	新增讓情感動作偏移相對於裝備偏移套用的功能。	
+90c3d61328	Changelog.cs	92	translate	P2	This will allow an emote offset to apply a rotation, but keep the original offset from shoes you are wearing, for example.	Emotes=情感動作#Addon:780:0	例如，這能讓情感動作偏移套用旋轉，同時保留你所穿鞋子的原始偏移。	
+90c2eb98db	Changelog.cs	94	preserve	-	0.10.0.6			
+0a074539d9	Changelog.cs	94	translate	P2	Added ability to reapply temp offsets.		新增重新套用暫時偏移的功能。	
+8cbd6475e1	Changelog.cs	95	preserve	-	0.10.0.5			
+d9d9019f45	Changelog.cs	96	translate	P2	Added a button to allow mod developers to copy offset attributes to clipboard.		新增讓模組開發者將偏移屬性複製到剪貼簿的按鈕。	
+ba32519135	Changelog.cs	97	translate	P2	Disabled Simple Heels model attribute editor.		停用 Simple Heels 模型屬性編輯器。	
+2c8f0c1100	Changelog.cs	99	preserve	-	0.10.0.0			
+6783075fc4	Changelog.cs	99	translate	P2	Updated for Dawntrail	Updated=更新#Addon:11189:0;Dawntrail=黃金之章#Addon:8175:0	更新以支援黃金之章	
+5695cf010a	Changelog.cs	100	preserve	-	0.9.3.5			
+408fca8af8	Changelog.cs	100	translate	P2	Fix support for new worlds.	World=World#Addon:13634:0	修正對新 World 的支援。	
+f6c7d225a6	Changelog.cs	101	preserve	-	0.9.3.4			
+ec753dda78	Changelog.cs	101	translate	P2	Fixed issue causing other players to appear to teleport for a brief moment when using emotes with precise positioning.	!Fixed=固定#Addon:7982:0;Other Players=其他玩家#Addon:7979:0;Emotes=情感動作#Addon:780:0	修正在使用精確定位的情感動作時，其他玩家看起來會短暫瞬移的問題。	
+f8a3ad6061	Changelog.cs	102	preserve	-	0.9.3.1			
+22720aadcb	Changelog.cs	103	translate	P2	Added option to allow right clicking offset inputs to return to zero.		新增可右鍵點擊偏移輸入框以歸零的選項。	
+4f71a4041e	Changelog.cs	104	translate	P2	Added button to emote offsets to reset all values to zero.	Emotes=情感動作#Addon:780:0	情感動作偏移新增將所有數值重置為零的按鈕。	
+3ea0b871cd	Changelog.cs	105	translate	P2	Increased range for precise positioning.		增加精確定位的範圍。	
+a0bc4f95aa	Changelog.cs	107	preserve	-	0.9.3.0			
+628d98f73f	Changelog.cs	107	translate	P2	Added optional precise position sharing when performing looping emotes.	Emotes=情感動作#Addon:780:0	新增進行循環情感動作時可選的精確位置分享。	
+ef820517cc	Changelog.cs	108	preserve	-	0.9.2.0			
+b7edecf7e8	Changelog.cs	108	translate	P2	Added optional stationary minion position sharing.	Minion=寵物#Addon:8303:0	新增可選的靜止寵物位置分享。	
+3d4b6248fd	Changelog.cs	109	preserve	-	0.9.1.3			
+ed7c143bbc	Changelog.cs	109	translate	P2	Fix Plus/Minus buttons applying change multiple times per click.		修正加減按鈕每次點擊會套用多次變更的問題。	
+36ba1640a7	Changelog.cs	110	preserve	-	0.9.1.2			
+a5f56fd75d	Changelog.cs	110	translate	P2	Apply temp offsets from synced players to gpose clones.	GPose=集體動作#Addon:13138:0	將同步玩家的暫時偏移套用到集體動作的複製體。	
+ad7be7009d	Changelog.cs	111	preserve	-	0.9.1.0			
+c81fe08288	Changelog.cs	112	translate	P2	Added Temporary Offsets		新增暫時偏移	
+1760fc266b	Changelog.cs	113	translate	P2	Allows setting offsets that are not saved into configs.		可設定不會儲存到設定中的偏移。	
+9d044a082d	Changelog.cs	114	translate	P2	Overrides all other active offsets.		覆寫所有其他生效中的偏移。	
+7ead3bc7ae	Changelog.cs	115	translate	P2	Edited from overlay window.	overlay=覆蓋層#glossary	於覆蓋層視窗中編輯。	
+b6f7813068	Changelog.cs	116	preserve	-	/heels temp			
+748b4e2d06	Changelog.cs	117	translate	P2	Can lock and customize overlay window in the plugin settings.	plugin=插件#glossary;overlay=覆蓋層#glossary	可在插件設定中鎖定並自訂覆蓋層視窗。	
+b75b0ea0c7	Changelog.cs	119	preserve	-	0.9.0.8			
+e54321e25d	Changelog.cs	119	translate	P2	Fixed reporting emote offsets to other plugins.	!Fixed=固定#Addon:7982:0;Emotes=情感動作#Addon:780:0	修正向其他插件回報情感動作偏移的問題。	
+5867c4d96d	Changelog.cs	120	preserve	-	0.9.0.7			
+10edbccf47	Changelog.cs	121	translate	P2	Added an option to allow group offsets to partially apply to minions.	Minion=寵物#Addon:8303:0	新增允許群組偏移部分套用至寵物的選項。	
+3367bf8533	Changelog.cs	122	translate	P2	Removed legacy data from synced offsets.		移除同步偏移中的舊版資料。	
+7040302e3e	Changelog.cs	124	preserve	-	0.9.0.6			
+9564cc1d3f	Changelog.cs	124	translate	P2	Attempt to fix the positioning of other players in GPose.	Other Players=其他玩家#Addon:7979:0;GPose=集體動作#Addon:13138:0	嘗試修正其他玩家在集體動作中的定位。	
+f37f82fafb	Changelog.cs	125	preserve	-	0.9.0.5			
+72fbfed6bb	Changelog.cs	126	translate	P2	Dimmed character and group names in config window when disabled.		停用時，設定視窗中的角色與群組名稱會變暗。	
+1f32aae8a9	Changelog.cs	127	translate	P2	Fixed some UI not functioning correctly	!Fixed=固定#Addon:7982:0	修正部分介面無法正常運作的問題	
+68595b6fa3	Changelog.cs	129	preserve	-	0.9.0.2			
+65715663fc	Changelog.cs	129	translate	P2	Fixed applying offsets to GPose actors.	!Fixed=固定#Addon:7982:0;GPose=集體動作#Addon:13138:0	修正對集體動作角色套用偏移的問題。	
+7085a800b5	Changelog.cs	130	preserve	-	0.9.0.0			
+70d9c40854	Changelog.cs	131	translate	P2	Major rework of internals		大幅重寫內部機制	
+d2533c6583	Changelog.cs	132	translate	P2	Added 'Emote Offsets'	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增「情感動作偏移」	
+23956ff491	Changelog.cs	133	translate	P2	Allows Full 3D positioning while performing emotes.	Emotes=情感動作#Addon:780:0	可在進行情感動作時完整 3D 定位。	
+65d15b58b0	Changelog.cs	134	translate	P2	Allows rotation while performing emotes.	Emotes=情感動作#Addon:780:0	可在進行情感動作時旋轉。	
+260ad9bf57	Changelog.cs	135	translate	P2	Different Sitting and Sleeping poses can be assigned individual offsets.		不同的坐姿與睡姿可個別指定偏移。	
+2661d8be9a	Changelog.cs	136	preserve	-				
+b365d92047	Changelog.cs	138	preserve	-	0.8.5.0			
+22ec8ccc9e	Changelog.cs	139	translate	P2	Added ability to disable processing of config groups.		新增停用設定群組處理的功能。	
+a488711db1	Changelog.cs	140	translate	P2	Added ability to toggle visibility of the 'Move/Copy' UI in character configs.		新增切換角色設定中「移動／複製」介面顯示的功能。	
+8d72f65216	Changelog.cs	141	translate	P2	Fixed issue causing config window to be larger than intended on higher resolution screens.	!Fixed=固定#Addon:7982:0	修正設定視窗在高解析度螢幕上大於預期的問題。	
+59121c0099	Changelog.cs	142	translate	P2	The 'Create Group' option from an existing character config now requires holding SHIFT.	Character Config=角色設定#Lobby:654:4	從現有角色設定使用「建立群組」選項時，現在需要按住 SHIFT。	
+ce74d8ffa1	Changelog.cs	143	translate	P2	Improved 'active offset' displays for groups.		改善群組的「生效偏移」顯示。	
+0e22b679e0	Changelog.cs	144	translate	P2	Added option to prefer model paths over equipment ID when adding new entries.	!ID=編號#Addon:1897:0	新增在新增項目時優先使用模型路徑而非裝備 ID 的選項。	
+9a4f44e5dc	Changelog.cs	146	preserve	-	0.8.4.2			
+85ddc31087	Changelog.cs	146	translate	P2	Fixed an issue causing synced ground sitting offset from not appearing when chair sitting offsets are at zero.	!Fixed=固定#Addon:7982:0	修正椅子坐姿偏移為零時，同步的地面坐姿偏移不會出現的問題。	
+37ae2c61b1	Changelog.cs	147	preserve	-	0.8.4.1			
+beb7651312	Changelog.cs	147	translate	P2	Improved support for baked in model offsets, allowing mod developers to define offsets in TexTools.		改善對內建於模型中之偏移的支援，讓模組開發者能在 TexTools 中定義偏移。	
+737d107967	Changelog.cs	148	preserve	-	0.8.4.0			
+2cb322c3c0	Changelog.cs	149	translate	P2	Added a 'Default Offset' to apply to all unconfigured footwear.		新增套用至所有未設定鞋類的「預設偏移」。	
+c3e0b29489	Changelog.cs	150	translate	P2	Offset will no longer be applied while crafting.		製作時不再套用偏移。	
+8c2d57098a	Changelog.cs	152	preserve	-	0.8.3.0			
+d416b77888	Changelog.cs	152	translate	P2	Reapers will no longer have their offset changed while under the effect of Enshroud.	Reaper=奪魂者#ClassJob:39:0;Enshroud=夜遊魂衣#Action:24394:0	奪魂者在夜遊魂衣效果期間，偏移不再會改變。	
+576d70a1b3	Changelog.cs	153	preserve	-	0.8.2.0			
+bb6843d8a0	Changelog.cs	154	translate	P2	Added name filtering for groups.		群組新增名稱篩選。	
+1ab98c81ab	Changelog.cs	155	translate	P2	A character can appear in multiple groups, the top group will be applied first.		一個角色可出現在多個群組中，最上方的群組會優先套用。	
+6c9cde7467	Changelog.cs	157	preserve	-	0.8.1.1			
+d9dc5da6e2	Changelog.cs	157	translate	P2	Fixed offsets not applying in gpose and cutscenes.	!Fixed=固定#Addon:7982:0;GPose=集體動作#Addon:13138:0	修正偏移在集體動作與過場動畫中未套用的問題。	glossary: cutscene=過場動畫
+d6a6d50ba0	Changelog.cs	158	preserve	-	0.8.0.0			
+2f1ce67900	Changelog.cs	159	translate	P2	Added an option to create a group from a configured character.		新增從已設定角色建立群組的選項。	
+8dc566c18a	Changelog.cs	160	translate	P2	Added an option to ignore Dalamud's 'Hide UI while GPose is active' option.	GPose=集體動作#Addon:13138:0	新增忽略 Dalamud「集體動作時隱藏介面」選項的選項。	
+af7c529995	Changelog.cs	161	translate	P2	Added options to assign an offset for ground sitting and sleeping.		新增為地面坐姿與睡姿指定偏移的選項。	
+9b33e09d81	Changelog.cs	163	preserve	-	0.7.0.0			
+965dec9ba0	Changelog.cs	164	translate	P2	Defaulted new heel entries to enabled		新的鞋跟項目預設為啟用	
+44516bd88b	Changelog.cs	165	translate	P2	Improved UX		改善使用者體驗	
+c8624ac790	Changelog.cs	166	translate	P2	Made it more clear when no config is enabled		更清楚地顯示沒有啟用任何設定的情況	
+52283c6ad5	Changelog.cs	167	translate	P2	Made it more clear which entry is currently active.		更清楚地顯示目前生效的項目。	
+9c2c13cb6c	Changelog.cs	168	translate	P2	Added a note explaining conflicts when wearing multiple items that are configured		新增說明穿著多件已設定物品時衝突的註記	
+f63965f205	Changelog.cs	169	translate	P2	Entries can now be enabled or disabled when locked.		項目鎖定時現在也能啟用或停用。	
+49c78b411d	Changelog.cs	171	preserve	-	0.6.3.0			
+c79fd59008	Changelog.cs	172	translate	P2	Improved ordering method a bit		稍微改善排序方式	
+e1682abc75	Changelog.cs	173	translate	P2	Added a lock to entries		項目新增鎖定功能	
+4b082101a8	Changelog.cs	174	translate	P2	Added method of renaming or copying character configs.		新增重新命名或複製角色設定的方法。	
+fe02bc86a8	Changelog.cs	176	preserve	-	0.6.2.0			
+47127c1726	Changelog.cs	176	translate	P2	Added a way to reorder heel config entries.		新增重新排序鞋跟設定項目的方法。	
+d2cf5182ed	Changelog.cs	177	preserve	-	0.6.1.3			
+bfef714271	Changelog.cs	177	translate	P2	Another attempt to fix offset getting stuck for some people.		再次嘗試修正部分使用者偏移卡住的問題。	
+e70b70520a	Changelog.cs	178	preserve	-	0.6.1.2			
+27f0e1c463	Changelog.cs	178	translate	P2	Fixed plugin breaking when character is redrawn by Penumbra or Glamourer.	!Fixed=固定#Addon:7982:0;plugin=插件#glossary	修正角色被 Penumbra 或 Glamourer 重繪時插件故障的問題。	
+6a821497cc	Changelog.cs	179	preserve	-	0.6.1.1			
+d1fc4a95bf	Changelog.cs	179	translate	P2	Fixed 0 offset not being reported correctly to other plugins.	!Fixed=固定#Addon:7982:0	修正 0 偏移無法正確回報給其他插件的問題。	
+253b039996	Changelog.cs	180	preserve	-	0.6.1.0			
+932e0e39d0	Changelog.cs	180	translate	P2	Allow NPC characters to have their offsets assigned by groups.	NPC=NPC#glossary	允許由群組為 NPC 指定偏移。	
+9901483741	Changelog.cs	181	preserve	-	0.6.0.0			
+252ecdb5b1	Changelog.cs	182	translate	P2	Added Groups (		新增群組（	
+363bf68564	Changelog.cs	185	preserve	-	{0}			
+c60ddce7f8	Changelog.cs	188	translate	P1	) to allow setting offsets to a range of characters		），可為一批角色設定偏移	
+a2c7e825bc	Changelog.cs	190	preserve	-	0.5.1.1			
+9172f53ae0	Changelog.cs	190	translate	P2	Increased maximum offset value.		提高偏移最大值。	
+f59d3484ba	Changelog.cs	191	preserve	-	0.5.1.0			
+d05cf3c5a4	Changelog.cs	192	translate	P2	Now allows assigning sitting offset to characters that have only their standing offset assigned by IPC.		現在可為僅由 IPC 指定站立偏移的角色指定坐姿偏移。	
+7c6cea4ff7	Changelog.cs	193	translate	P2	Now applies offsets to GPose and Cutscene actors.	GPose=集體動作#Addon:13138:0;cutscene=過場動畫#glossary	現在會對集體動作與過場動畫中的角色套用偏移。	glossary: cutscene=過場動畫
+776a330dbd	Changelog.cs	194	translate	P2	Due to the way the game handles cutscenes, cutscenes featuring non-standing poses will be incorrect.	!the Game=遊戲開始#Action:8961:0	由於遊戲處理過場動畫的方式，含有非站立姿勢的過場動畫會不正確。	glossary: cutscene=過場動畫
+b47ef06b2b	Changelog.cs	196	preserve	-	0.5.0.0			
+1277564f81	Changelog.cs	197	translate	P2	Added support for assigning an offset when sitting in a chair.		新增坐在椅子上時指定偏移的支援。	
+bdf178e033	Changelog.cs	198	translate	P2	This will not be synced until support is added through Mare Synchronos		在 Mare Synchronos 加入支援之前，此項不會同步	
+affd8705fe	Changelog.cs	201	preserve	-	0.4.0.0			
+a1405c6444	Changelog.cs	201	translate	P2	Added support for Body and Legs equipment that hide shoes.	!Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;!Body=身體裝備#Addon:4952:0;!Body=・身體#Addon:11984:0;Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	新增支援會隱藏鞋子的身體與腿部裝備。	
+09e7f26db0	Changelog.cs	207	translate	P1	Changelog		更新日誌	
+b0e90fc8c8	Changelog.cs	211	translate	P1	Dismiss	!Dismiss=收回#Addon:644:0;!Dismiss=かえす#Addon:8350:0;!Dismiss=不採用#Addon:10661:0	關閉	
+e3d2ef8b6e	Changelog.cs	221	translate	P1	Old Versions		舊版本	
+4b52b6b761	Changelog.cs	224	preserve	-	{0}:			
+1611e341c3	Changelog.cs	237	preserve	-	- {0}			
+86e3f8ee10	Changelog.cs	239	preserve	-	- {0}			
+6a58cce9cf	ConfigWindow.cs	42	translate	P1	Smallclothes (Barefoot)	Smallclothes=內衣#Lobby:2067:3	內衣（赤腳）	
+a476d6db3d	ConfigWindow.cs	131	preserve	-	Penumbra.GetModDirectory			
+736e09275c	ConfigWindow.cs	134	log	-	Penumbra Folder: {0}			
+43cbfeaa6f	ConfigWindow.cs	148	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知 World#{0}	
+9272a8e196	ConfigWindow.cs	149	translate	P1	Current Identity:		目前身分：	
+52960068f0	ConfigWindow.cs	151	translate	P1	Reset		重置	
+fc6f6f1d94	ConfigWindow.cs	154	preserve	-	\t{0}\n\t\t@ {1}			
+570618caaa	ConfigWindow.cs	165	preserve	-	{0}			
+3a11fe267e	ConfigWindow.cs	169	preserve	-	{0}##{1}			
+b8f26a9c29	ConfigWindow.cs	189	translate	P1	Active Character	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	使用中的角色	
+16f3d0ce77	ConfigWindow.cs	194	translate	P1	Remove '{0} @ {1}' from Config		從設定中移除「{0} @ {1}」	
+9ff803df8b	ConfigWindow.cs	202	translate	P1	Identify as '{0} @ {1}'		將身分設為「{0} @ {1}」	
+0f83191a99	ConfigWindow.cs	214	translate	P1	[DEBUG] IPC Assignments		[DEBUG] IPC 指派	
+6e31784104	ConfigWindow.cs	229	preserve	-	{0}			
+ee15200070	ConfigWindow.cs	246	translate	P1	Group Assignments		群組指派	
+bf5c9ce864	ConfigWindow.cs	253	preserve	-	{0}			
+875418d06a	ConfigWindow.cs	264	internal-id	-	{0}			
+32cfcd56e1	ConfigWindow.cs	267	translate	P1	Move Up	Move Up=上移#Addon:1778:0;!Move Up=圖層上移#Addon:14081:0	上移	
+9d6b220466	ConfigWindow.cs	274	translate	P1	Move Down	Move Down=下移#Addon:1779:0;!Move Down=圖層下移#Addon:14082:0	下移	
+981493c70a	ConfigWindow.cs	284	translate	P1	Delete group '{0}'		刪除群組「{0}」	
+f5276b2abd	ConfigWindow.cs	291	translate	P1	Hold SHIFT to delete.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除。	
+472506163c	ConfigWindow.cs	303	translate	P2	DEBUG INFO		除錯資訊	
+3f716adfa7	ConfigWindow.cs	308	translate	P2	Character is not currently in world.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0;!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0	角色目前不在遊戲世界中。	
+5d52cdcbc0	ConfigWindow.cs	312	translate	P2	Character: {0:X8}	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	角色：{0:X8}	
+b09652825c	ConfigWindow.cs	313	preserve	-	{0:X}			
+705abb14a0	ConfigWindow.cs	321	translate	P2	Character is not currently being drawn.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	角色目前未被繪製。	
+72e6299b34	ConfigWindow.cs	327	translate	P2	Actual Y Position: {0}		實際 Y 座標：{0}	
+cb464702aa	ConfigWindow.cs	328	translate	P2	Drawn Y Position: {0}		繪製 Y 座標：{0}	
+ba7fd9ec2f	ConfigWindow.cs	330	preserve	-	{0:X}			
+69cc8961d8	ConfigWindow.cs	333	translate	P2	Active Offset: {0}		生效偏移：{0}	
+4e6ea5a485	ConfigWindow.cs	336	translate	P2	Height: {0}		高度：{0}	
+66d1617e3a	ConfigWindow.cs	337	translate	P2	Mode: {0}, {1}		模式：{0}, {1}	
+cf64d1c43b	ConfigWindow.cs	339	translate	P2	Object Type: {0}	!Object=對象#Addon:1216:0	物件類型：{0}	
+c9499ba346	ConfigWindow.cs	342	translate	P2	Model Type: {0}		模型類型：{0}	
+979828989c	ConfigWindow.cs	345	translate	P2	Active Models:		使用中的模型：	
+95cc1ec1a2	ConfigWindow.cs	347	translate	P2	Top:		上衣：	
+2d4978b3f2	ConfigWindow.cs	349	translate	P2	ID: {0}, {1}	!ID=編號#Addon:1897:0	ID：{0}, {1}	
+5016ff282a	ConfigWindow.cs	350	translate	P2	Name: {0}		名稱：{0}	
+1d48409519	ConfigWindow.cs	350	translate	P2	Does not replace feet		不取代腳部	
+3826bd9c76	ConfigWindow.cs	351	translate	P2	Path: {0}		路徑：{0}	
+226ebfb461	ConfigWindow.cs	353	translate	P2	Legs:	Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	腿部：	
+b3c606f765	ConfigWindow.cs	355	translate	P2	ID: {0}, {1}	!ID=編號#Addon:1897:0	ID：{0}, {1}	
+fc8ad2cb6d	ConfigWindow.cs	356	translate	P2	Name: {0}		名稱：{0}	
+0a2fa54584	ConfigWindow.cs	356	translate	P2	Does not replace feet		不取代腳部	
+f7474066d4	ConfigWindow.cs	357	translate	P2	Path: {0}		路徑：{0}	
+b0cb3bda72	ConfigWindow.cs	359	translate	P2	Feet:	Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0	腳部：	
+7df5ef727a	ConfigWindow.cs	361	translate	P2	ID: {0}, {1}	!ID=編號#Addon:1897:0	ID：{0}, {1}	
+608df56968	ConfigWindow.cs	362	translate	P2	Name: {0}		名稱：{0}	
+f7bf521918	ConfigWindow.cs	363	translate	P2	Path: {0}		路徑：{0}	
+ac06448004	ConfigWindow.cs	368	translate	P2	Player is not a 'Human'	Player=玩家#Addon:973:0	玩家不是「Human」	
+1f9cc4e823	ConfigWindow.cs	371	translate	P2	Player is not a 'Character'	Player=玩家#Addon:973:0;!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	玩家不是「Character」	'Character' is a game object type name
+5b2cf973a5	ConfigWindow.cs	393	translate	P1	{0} is currently disabled. No offsets will be applied.		{0} 目前已停用，不會套用任何偏移。	
+c400c13a43	ConfigWindow.cs	399	internal-id	-	character_select			
+21f0e5070c	ConfigWindow.cs	423	translate	P1	Add current character		新增目前角色	
+d5198f1125	ConfigWindow.cs	432	translate	P1	Add targeted character		新增目標角色	
+5394c53e25	ConfigWindow.cs	448	translate	P1	Create new group assignment	!Create New=新建肖像#Addon:14669:0	建立新的群組指派	
+cee1d0fdb4	ConfigWindow.cs	460	translate	P1	Plugin Options	plugin=插件#glossary	插件選項	
+d91926e3bd	ConfigWindow.cs	468	translate	P1	Manually Save Plugin Config	plugin=插件#glossary	手動儲存插件設定	
+ffbf0385cb	ConfigWindow.cs	470	translate	P1	This should not be necessary, but it might\nhelp in certain circumstances.		通常不需要這麼做，但在某些情況下\n可能有幫助。	
+3c56d86595	ConfigWindow.cs	479	translate	P1	Support	!Support=服務#Addon:1133:0	贊助	Ko-fi donation link
+43a17c60a5	ConfigWindow.cs	480	preserve	-	https://ko-fi.com/Caraxi			
+762fd96bbd	ConfigWindow.cs	484	translate	P1	Support on Ko-fi	!Support=服務#Addon:1133:0	在 Ko-fi 上贊助	
+524e0c0708	ConfigWindow.cs	493	internal-id	-	character_view			
+ce77985737	ConfigWindow.cs	498	translate	P1	Enable Offsets for Group		為群組啟用偏移	
+01def06f7b	ConfigWindow.cs	504	translate	P1	This config is disabled.		此設定已停用。	
+136cb89833	ConfigWindow.cs	507	translate	P1	Group Label		群組標籤	
+8ef74deb75	ConfigWindow.cs	509	translate	P1	Apply group to characters using:		將群組套用至使用以下模型的角色：	
+43616e4a15	ConfigWindow.cs	512	translate	P1	Masculine Model		男性模型	
+0b10b28e04	ConfigWindow.cs	518	translate	P1	Feminine Model		女性模型	
+d87dfd8233	ConfigWindow.cs	526	translate	P1	Apply group to characters of the clans:	Clan=部族#Lobby:102:3	將群組套用至以下部族的角色：	
+ce00d1df5e	ConfigWindow.cs	530	translate	P1	This group will apply to all characters{0} as no clan is selected.	Clan=部族#Lobby:102:3	由於未選擇部族，此群組將套用至所有{0}角色。	
+1c0422463d	ConfigWindow.cs	530	preserve	-				
+6976c06b58	ConfigWindow.cs	530	translate	P1	 using a feminine model		使用女性模型的	
+d90b4d6869	ConfigWindow.cs	530	translate	P1	 using a masculine model		使用男性模型的	
+cd88b976b5	ConfigWindow.cs	534	internal-id	-	clanTable			
+9dd07c1038	ConfigWindow.cs	543	preserve	-	{0}			
+36d3f7953f	ConfigWindow.cs	559	translate	P1	Name Matching		名稱比對	
+a2abf848be	ConfigWindow.cs	562	internal-id	-	group_character_{0}			
+a0ae0ced6e	ConfigWindow.cs	565	internal-id	-				
+ede436d75e	ConfigWindow.cs	569	internal-id	-				
+fd2a8a28bb	ConfigWindow.cs	569	translate	P1	Non Player	Player=玩家#Addon:973:0	非玩家	
+78fedd5b5d	ConfigWindow.cs	569	preserve	-	World#{0}	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		fallback label without words
+1e0dc64a75	ConfigWindow.cs	578	internal-id	-				
+a4c999c724	ConfigWindow.cs	578	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+c7fd306c2e	ConfigWindow.cs	582	internal-id	-	worldScroll			
+d1729349ee	ConfigWindow.cs	593	preserve	-	{0}			
+6f87e81ba8	ConfigWindow.cs	597	preserve	-	    {0}			
+fcbae5572b	ConfigWindow.cs	607	translate	P1	Non Player	Player=玩家#Addon:973:0	非玩家	
+524b692061	ConfigWindow.cs	625	internal-id	-	group_character_{0}			
+8bf5da63f5	ConfigWindow.cs	627	internal-id	-				
+a09a2f4bdc	ConfigWindow.cs	644	translate	P1	Add current character		新增目前角色	
+b5930dd240	ConfigWindow.cs	657	translate	P1	Add targeted character		新增目標角色	
+a9ef99865f	ConfigWindow.cs	669	translate	P1	SimpleHeels Options		SimpleHeels 選項	
+ff188c5449	ConfigWindow.cs	673	translate	P1	changelogs		更新日誌	
+be0cd7ebb3	ConfigWindow.cs	674	translate	P1	changelogs		更新日誌	
+54f9ff9177	ConfigWindow.cs	681	translate	P1	Enabled		已啟用	
+ff7fe815bd	ConfigWindow.cs	686	translate	P1	Can be toggled using commands:\n\t/heels toggle\n\t/heels enable\n\t/heels disable		可使用以下指令切換：\n\t/heels toggle\n\t/heels enable\n\t/heels disable	
+c47031d10e	ConfigWindow.cs	687	translate	P1	Hide Ko-fi Support button	!Support=服務#Addon:1133:0	隱藏 Ko-fi 贊助按鈕	
+963c2640c7	ConfigWindow.cs	688	translate	P1	Use model assigned offsets		使用模型指定的偏移	
+0cf569ae7a	ConfigWindow.cs	693	translate	P1	Allows mod developers to assign an offset to a modded item.\nClick this for more information.		讓模組開發者為模組物品指定偏移。\n點擊此處以取得更多資訊。	
+49b444c783	ConfigWindow.cs	695	preserve	-	https://github.com/Caraxi/SimpleHeels/blob/master/modguide.md			
+45bfcbf300	ConfigWindow.cs	702	translate	P1	Enable 'Copy Attribute' button for model offsets.	!Attribute=目標屬性#Addon:2457:0;!Attribute=屬性#Addon:2479:0;!Attribute=性能#Addon:4430:0	為模型偏移啟用「複製屬性」按鈕。	model attribute, not the game's 屬性
+ecb7a991d0	ConfigWindow.cs	705	translate	P1	Apply offsets to minions	Minion=寵物#Addon:8303:0	將偏移套用至寵物	
+c1ddc34e65	ConfigWindow.cs	707	translate	P1	Allows group offsets to be applied to minions.\nThis only functions if the minion has been converted to a human using another plugin such as Glamourer.\nEmote offsets and syncing will not function on minions.	plugin=插件#glossary;!Emote=做出動作#Addon:635:0;Minion=寵物#Addon:8303:0;Emotes=情感動作#Addon:780:0	允許將群組偏移套用至寵物。\n僅在寵物已透過 Glamourer 等其他插件轉換為人類時才有作用。\n情感動作偏移與同步不會對寵物生效。	
+efcb570737	ConfigWindow.cs	709	translate	P1	Share static minion positions	Minion=寵物#Addon:8303:0	分享靜止寵物的位置	
+cb2b42a533	ConfigWindow.cs	711	translate	P1	Allows the sending and recieving of static minion positions when syncing your offset with Mare.\nThis option must be enabled on both sides to have an effect on position.\nOnly works on minions that do not move, such as the Plush Cushion and Wanderers Campfire	plush cushion=軟軟墊子#Item:7559:0;Minion=寵物#Addon:8303:0;Wanderer's Campfire=浪人的篝火#Item:33696:0	與 Mare 同步偏移時，允許傳送與接收靜止寵物的位置。\n雙方都必須啟用此選項，位置才會生效。\n僅適用於不會移動的寵物，例如軟軟墊子與浪人的篝火	
+185b97f681	ConfigWindow.cs	713	translate	P1	Enable Gizmo for Minion Positions	Minion=寵物#Addon:8303:0	啟用寵物位置操控器	glossary: gizmo=操控器
+37b27e8934	ConfigWindow.cs	716	translate	P1	Gizmo will be displayed while the temp offset window is open, and the		暫時偏移視窗開啟且按住	glossary: gizmo=操控器; sentence continues after the hotkey widget
+f252bb23ea	ConfigWindow.cs	718	internal-id	-	##MinionGizmoDisplayHotkey			
+912e29d2bd	ConfigWindow.cs	722	translate	P1	binding is held.		按鍵時，會顯示操控器。	glossary: gizmo=操控器
+674adc4738	ConfigWindow.cs	724	translate	P1	Use precise positioning for emotes	Emotes=情感動作#Addon:780:0	情感動作使用精確定位	
+ccb6b83536	ConfigWindow.cs	726	translate	P1	Adjusts offsets of other players to better match the position they see themself in.\n\nBy default, the game does not have a good deal of precision in showing where other players are, this option helps line up emotes that aren't bound to a chair or bed.	Other Players=其他玩家#Addon:7979:0;!the Game=遊戲開始#Action:8961:0;!Line Up=紛爭前線參戰次數#ContentsNote:35:11;Emotes=情感動作#Addon:780:0	調整其他玩家的偏移，使其更接近他們自己看到的位置。\n\n遊戲預設在顯示其他玩家位置時精確度不高，此選項有助於對齊未綁定椅子或床的情感動作。	
+6066b99e3a	ConfigWindow.cs	728	translate	P1	Prefer model paths when creating new entries		建立新項目時優先使用模型路徑	
+261eefa416	ConfigWindow.cs	730	translate	P1	Show Plus/Minus buttons for offset adjustments		顯示調整偏移的加減按鈕	
+7920f835fb	ConfigWindow.cs	734	translate	P1	Plus/Minus Button Delta		加減按鈕增量	
+0f374fe969	ConfigWindow.cs	734	preserve	-	%.4f			
+fe5f93bc0f	ConfigWindow.cs	737	translate	P1	SHIFT + Right click offset inputs to reset values		SHIFT + 右鍵點擊偏移輸入框以重置數值	
+4683e44bca	ConfigWindow.cs	738	translate	P1	Show character Rename and Copy UI		顯示角色重新命名與複製介面	
+184acf310b	ConfigWindow.cs	741	translate	P1	Bypass Dalamud's plugin UI hiding:	plugin=插件#glossary	略過 Dalamud 的插件介面隱藏：	
+8b6b2ec9f0	ConfigWindow.cs	743	translate	P1	In GPose	GPose=集體動作#Addon:13138:0	集體動作中	
+5badd33882	ConfigWindow.cs	747	translate	P1	In Cutscene	cutscene=過場動畫#glossary	過場動畫中	glossary: cutscene=過場動畫
+01f85b2150	ConfigWindow.cs	753	translate	P1	Temporary Offsets		暫時偏移	
+31f614d050	ConfigWindow.cs	763	translate	P1	Temporary Offsets allow adjusting your current offset without permanently changing the config. Offsets will automatically be reset when you begin or end a looped emote, or if manually reset with the 'Reset Offset' button.	Emotes=情感動作#Addon:780:0	暫時偏移可調整目前的偏移，而不會永久變更設定。開始或結束循環情感動作時，或以「重置偏移」按鈕手動重置時，偏移會自動重置。	
+4229becc2e	ConfigWindow.cs	769	internal-id	-	TempOffsets			
+36986af856	ConfigWindow.cs	770	translate	P1	Show Editing Window		顯示編輯視窗	
+7941640ea1	ConfigWindow.cs	772	translate	P1	Toggle with command		以指令切換	
+e653bbca60	ConfigWindow.cs	774	preserve	-	/heels temp			
+24c6317349	ConfigWindow.cs	775	translate	P1	Show Tooltips		顯示提示	
+e663b4e460	ConfigWindow.cs	776	translate	P1	Lock Window		鎖定視窗	
+a9f1fd6c5d	ConfigWindow.cs	777	translate	P1	Restrict window to FFXIV Window		將視窗限制在 FFXIV 視窗內	
+72d61a58d3	ConfigWindow.cs	779	translate	P1	Transparent		透明	
+003f033b55	ConfigWindow.cs	782	translate	P1	Show Plus/Minus Buttons		顯示加減按鈕	
+d38bd0d8f7	ConfigWindow.cs	783	translate	P1	Enable Pitch/Roll		啟用俯仰／翻滾	
+90548b46b7	ConfigWindow.cs	785	translate	P1	Show Gizmo		顯示操控器	glossary: gizmo=操控器
+dd1be9b090	ConfigWindow.cs	788	translate	P1	Gizmo will be displayed while the temp offset window is open, and the		暫時偏移視窗開啟且按住	glossary: gizmo=操控器; sentence continues after the hotkey widget
+e45d61a460	ConfigWindow.cs	790	internal-id	-	##GizmoDisplayHotkey			
+759d008f7d	ConfigWindow.cs	794	translate	P1	binding is held.		按鍵時，會顯示操控器。	glossary: gizmo=操控器
+e6efba6853	ConfigWindow.cs	802	preserve	-	Live-Posing			LivePose module section name
+688db28645	ConfigWindow.cs	812	translate	P1	TODO: Live Posing Help		TODO：Live Posing 說明	
+5cdac2b8e6	ConfigWindow.cs	818	internal-id	-	LivePoseConfig			
+1f452eccad	ConfigWindow.cs	820	translate	P1	Enable LivePose		啟用 LivePose	
+3d553b9b4f	ConfigWindow.cs	833	translate	P1	[DEBUG] Open config window on startup		[DEBUG] 啟動時開啟設定視窗	
+afb8c6a0fe	ConfigWindow.cs	837	translate	P1	DEBUG		除錯	
+fc05999093	ConfigWindow.cs	839	preserve	-	Dalamud: {0}- ClientStructs: {1}[{2}]			version string without words
+67a845eae5	ConfigWindow.cs	841	translate	P1	Last Reported Data:		最後回報的資料：	
+e2a43d8845	ConfigWindow.cs	849	translate	P1	PERFORMANCE		效能	
+93882202b0	ConfigWindow.cs	867	preserve	-	{0}			
+e4c8df8be0	ConfigWindow.cs	869	translate	P1	This is a very simple editor that allows setting the offset for a mdl file.		這是一個非常簡單的編輯器，可設定 mdl 檔案的偏移。	
+f264cc5fb0	ConfigWindow.cs	871	translate	P1	- Select a file		- 選擇檔案	
+ebad64c30c	ConfigWindow.cs	872	translate	P1	- Set Offset		- 設定偏移	
+939967c885	ConfigWindow.cs	873	translate	P1	- Save the modified file		- 儲存修改後的檔案	
+2e9c35798e	ConfigWindow.cs	879	internal-id	-				
+49fb25790b	ConfigWindow.cs	882	translate	P1	Loaded File		已載入的檔案	
+6812678c71	ConfigWindow.cs	883	translate	P1	Use TexTools safe attribute		使用 TexTools 安全屬性	
+9d87f0193a	ConfigWindow.cs	885	translate	P1	Heels Offset		鞋跟偏移	
+120ddd5507	ConfigWindow.cs	885	preserve	-	%.5f			
+7d6d8ebcbc	ConfigWindow.cs	886	parser	-	heels_offset			
+6592562eeb	ConfigWindow.cs	888	translate	P1	Model has no offset assigned.		模型未指定偏移。	
+2a44509dc7	ConfigWindow.cs	890	parser	-	n_			
+52735e0b21	ConfigWindow.cs	890	parser	-	-			
+4322c6f7e2	ConfigWindow.cs	891	translate	P1	Current Offset: {0}		目前偏移：{0}	
+17c9cc0c20	ConfigWindow.cs	893	translate	P1	Current Offset: {0}		目前偏移：{0}	
+ad04a0b369	ConfigWindow.cs	896	translate	P1	Save MDL File		儲存 MDL 檔案	
+62237956af	ConfigWindow.cs	903	translate	P1	Save MDL File...		儲存 MDL 檔案...	
+d467226287	ConfigWindow.cs	903	preserve	-	MDL File{.mdl}			file dialog filter spec
+823d789763	ConfigWindow.cs	903	preserve	-	output.mdl			
+337ef049ae	ConfigWindow.cs	903	preserve	-	.mdl			
+c38c75dc4f	ConfigWindow.cs	904	parser	-	heels_offset			
+17968257b9	ConfigWindow.cs	906	parser	-	-			
+bc1abaf9c7	ConfigWindow.cs	906	parser	-	n_			
+8d4dabf7ad	ConfigWindow.cs	906	parser	-	.			
+b34f8a3d17	ConfigWindow.cs	906	parser	-	_			
+e6edba2add	ConfigWindow.cs	906	parser	-	0			
+ab9105e28c	ConfigWindow.cs	906	parser	-	a			
+2f95fce2b0	ConfigWindow.cs	906	parser	-	1			
+7a6e2be8e3	ConfigWindow.cs	906	parser	-	b			
+2abfd6f0bb	ConfigWindow.cs	906	parser	-	2			
+c8f5ab09bc	ConfigWindow.cs	906	parser	-	c			
+3a4f94a526	ConfigWindow.cs	906	parser	-	3			
+a975d2b73a	ConfigWindow.cs	906	parser	-	d			
+04d00abaef	ConfigWindow.cs	906	parser	-	4			
+99598975cd	ConfigWindow.cs	906	parser	-	e			
+786284133c	ConfigWindow.cs	906	parser	-	5			
+539646a236	ConfigWindow.cs	906	parser	-	f			
+5c801034a1	ConfigWindow.cs	906	parser	-	6			
+9dd3410ac3	ConfigWindow.cs	906	parser	-	g			
+a546392182	ConfigWindow.cs	906	parser	-	7			
+5956a2494d	ConfigWindow.cs	906	parser	-	h			
+99bca561e8	ConfigWindow.cs	906	parser	-	8			
+435cc34935	ConfigWindow.cs	906	parser	-	i			
+1f577cd7ba	ConfigWindow.cs	906	parser	-	9			
+5c56fd77df	ConfigWindow.cs	906	parser	-	j			
+afe1886bbe	ConfigWindow.cs	908	internal-id	-	heels_offset_{0}			model attribute written to the mdl file
+3710246937	ConfigWindow.cs	910	internal-id	-	heels_offset={0}			model attribute written to the mdl file
+84dcba0beb	ConfigWindow.cs	923	translate	P1	Cancel		取消	
+1f39ce97e8	ConfigWindow.cs	927	translate	P1	Select MDL File		選擇 MDL 檔案	
+7a84317e7c	ConfigWindow.cs	934	translate	P1	Select MDL File...		選擇 MDL 檔案...	
+feccdf159a	ConfigWindow.cs	934	preserve	-	MDL File{.mdl}			file dialog filter spec
+3d57c56a1a	ConfigWindow.cs	937	log	-	Loading MDL: {0}			
+45d17f2e23	ConfigWindow.cs	943	parser	-	heels_offset			
+4626ceb4d3	ConfigWindow.cs	950	parser	-	n_			
+3a9129f2de	ConfigWindow.cs	950	parser	-	-			
+fff83263bf	ConfigWindow.cs	988	translate	P1	Preview displays based on {0} ({1})		預覽依據 {0}（{1}）顯示	
+19f2d907b6	ConfigWindow.cs	990	translate	P1	Preview displays based on {0} (NPC)	NPC=NPC#glossary	預覽依據 {0}（NPC）顯示	
+8aeb408024	ConfigWindow.cs	1010	translate	P1	This character's config has been assigned by another plugin.	plugin=插件#glossary	此角色的設定已由其他插件指派。	
+f19d893b1b	ConfigWindow.cs	1013	translate	P1	Clear IPC		清除 IPC	
+442ffcd620	ConfigWindow.cs	1024	translate	P1	Character Name	Character Name=角色名#Addon:14055:0;!Character Name=姓名#Lobby:2038:3	角色名	
+84252d0c79	ConfigWindow.cs	1026	translate	P1	World	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	World	
+91a4c91e33	ConfigWindow.cs	1034	preserve	-	  {0}			
+ea8304c965	ConfigWindow.cs	1043	translate	P1	Create Group		建立群組	
+797762c6f8	ConfigWindow.cs	1044	preserve	-	Group from {0}@{1}			default group label stored in configuration
+391a96773f	ConfigWindow.cs	1058	translate	P1	Hold SHIFT\n\nCreates a new Group Assignment from this character's config.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT\n\n以此角色的設定建立新的群組指派。	
+870821cdaa	ConfigWindow.cs	1067	translate	P1	Rename Character Config	Character Config=角色設定#Lobby:654:4	重新命名角色設定	
+efbb00479b	ConfigWindow.cs	1085	translate	P1	Copy Character Config	Character Config=角色設定#Lobby:654:4	複製角色設定	
+11d5c2ae89	ConfigWindow.cs	1095	translate	P1	Change which character this character configuration is assigned to.	Character Configuration=角色設定#Addon:7500:0	變更此角色設定所指派的角色。	
+809f7eca03	ConfigWindow.cs	1095	translate	P1	Copy this character config to another character.	Character Config=角色設定#Lobby:654:4	將此角色設定複製到其他角色。	
+df90838cd7	ConfigWindow.cs	1097	translate	P1	Change the name or world in the boxes above.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	在上方欄位中變更名稱或 World。	
+6c03de574e	ConfigWindow.cs	1099	translate	P1	The new character already has a configuration.	!New Character=創建新角色#Lobby:30:3	新角色已有設定。	
+ec3bff44e7	ConfigWindow.cs	1106	translate	P1	Character already exists in config.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	設定中已存在此角色。	
+e000589dc2	ConfigWindow.cs	1120	translate	P1	All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets.		此角色目前已停用所有鞋跟設定選項。勾選「啟用」標題下的核取方塊以啟用項目，開始套用鞋跟偏移。	
+759fe4e5be	ConfigWindow.cs	1134	preserve	-	n_root			
+9ded75896b	ConfigWindow.cs	1139	translate	P1	Customize Plus is modifying the root node of '{0}'		Customize Plus 正在修改「{0}」的根節點	
+c4da2e8f0c	ConfigWindow.cs	1140	translate	P1	Simple Heels WILL NOT work for this character.		Simple Heels 將無法對此角色運作。	
+990dc70b57	ConfigWindow.cs	1148	translate	P1	Enable offsets for {0}		為 {0} 啟用偏移	
+f6ffcbb364	ConfigWindow.cs	1154	translate	P1	This config is disabled.		此設定已停用。	
+e5d672b11e	ConfigWindow.cs	1159	translate	P1	Equipment Offsets	Equipment=裝備#Addon:11333:0	裝備偏移	
+1322d1ae2c	ConfigWindow.cs	1170	internal-id	-	OffsetsTable			
+e9c33a9850	ConfigWindow.cs	1171	translate	P1	Enable		啟用	
+a1ce855aca	ConfigWindow.cs	1172	translate	P1	Label		標籤	
+8a9e8f9e21	ConfigWindow.cs	1173	translate	P1	Offset		偏移	
+d72013c735	ConfigWindow.cs	1174	translate	P1	Clothing		服裝	
+f5600cab21	ConfigWindow.cs	1175	preserve	-				
+7753909c79	ConfigWindow.cs	1181	internal-id	-	heels_{0}			
+c2513996a9	ConfigWindow.cs	1190	preserve	-	{0}			
+54b3c14028	ConfigWindow.cs	1198	translate	P1	Unlock Entry	!Entry=入場許可#Addon:15392:0	解鎖項目	
+7f53970635	ConfigWindow.cs	1200	translate	P1	Hold SHIFT to unlock	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以解鎖	
+7eaae545db	ConfigWindow.cs	1202	translate	P1	Lock Entry	!Entry=入場許可#Addon:15392:0	鎖定項目	
+0ce51ede00	ConfigWindow.cs	1217	preserve	-	{0}			
+ea2d5dff58	ConfigWindow.cs	1223	translate	P1	Hold SHIFT to delete.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除。	
+bf6039d705	ConfigWindow.cs	1229	preserve	-	{0}			
+13045b19b7	ConfigWindow.cs	1239	internal-id	-				
+46eaeec4fb	ConfigWindow.cs	1257	translate	P1	Click to disable heel config entry.		點擊以停用鞋跟設定項目。	
+334f4a217b	ConfigWindow.cs	1259	translate	P1	Click to enable heel config entry.		點擊以啟用鞋跟設定項目。	
+549b3c6187	ConfigWindow.cs	1263	translate	P1	'{0}' will be disabled as it affects the same items.		「{0}」影響相同的物品，因此將被停用。	
+f557dd0ca1	ConfigWindow.cs	1265	translate	P1	An entry affecting the same items will be disabled.		影響相同物品的項目將被停用。	
+4f0356ff80	ConfigWindow.cs	1277	internal-id	-				
+eb176e562e	ConfigWindow.cs	1282	internal-id	-	##offset			
+890b191f5b	ConfigWindow.cs	1282	preserve	-	%.5f			
+7ba2ff8a45	ConfigWindow.cs	1290	parser	-	-			
+50b0597ba2	ConfigWindow.cs	1290	parser	-	n_			
+3ee7c5cb53	ConfigWindow.cs	1290	parser	-	.			
+4549d110f6	ConfigWindow.cs	1290	parser	-	_			
+a92994da6b	ConfigWindow.cs	1290	parser	-	0			
+c80455d085	ConfigWindow.cs	1290	parser	-	a			
+9d7c1a2a90	ConfigWindow.cs	1290	parser	-	1			
+8a9eefb787	ConfigWindow.cs	1290	parser	-	b			
+81d4055223	ConfigWindow.cs	1290	parser	-	2			
+22a84acf81	ConfigWindow.cs	1290	parser	-	c			
+0d8a127fd6	ConfigWindow.cs	1290	parser	-	3			
+a31385d2ce	ConfigWindow.cs	1290	parser	-	d			
+e1c5255a12	ConfigWindow.cs	1290	parser	-	4			
+a0afb76a1a	ConfigWindow.cs	1290	parser	-	e			
+b288f251f5	ConfigWindow.cs	1290	parser	-	5			
+e004f308f8	ConfigWindow.cs	1290	parser	-	f			
+d948281eaa	ConfigWindow.cs	1290	parser	-	6			
+c6b8267247	ConfigWindow.cs	1290	parser	-	g			
+c4f5d1f494	ConfigWindow.cs	1290	parser	-	7			
+d1b5e87faf	ConfigWindow.cs	1290	parser	-	h			
+d70f5f0418	ConfigWindow.cs	1290	parser	-	8			
+f406d009d1	ConfigWindow.cs	1290	parser	-	i			
+30d948cec3	ConfigWindow.cs	1290	parser	-	9			
+9e1ec4bb00	ConfigWindow.cs	1290	parser	-	j			
+ddabf2fa99	ConfigWindow.cs	1291	internal-id	-	heels_offset_{0}			clipboard attribute for mod developers
+93cff11897	ConfigWindow.cs	1295	parser	-	-			
+666df54151	ConfigWindow.cs	1295	parser	-	n_			
+8a99887e4b	ConfigWindow.cs	1295	parser	-	.			
+e2c6ce5e4a	ConfigWindow.cs	1295	parser	-	_			
+554424d0a4	ConfigWindow.cs	1295	parser	-	0			
+b77550d23c	ConfigWindow.cs	1295	parser	-	a			
+76a21b6484	ConfigWindow.cs	1295	parser	-	1			
+02bb35b9c2	ConfigWindow.cs	1295	parser	-	b			
+de16668f91	ConfigWindow.cs	1295	parser	-	2			
+fed6fe9758	ConfigWindow.cs	1295	parser	-	c			
+91d627632f	ConfigWindow.cs	1295	parser	-	3			
+f48450ed79	ConfigWindow.cs	1295	parser	-	d			
+d26bfd2115	ConfigWindow.cs	1295	parser	-	4			
+1d0b21bb7f	ConfigWindow.cs	1295	parser	-	e			
+3f6e49820e	ConfigWindow.cs	1295	parser	-	5			
+868c514504	ConfigWindow.cs	1295	parser	-	f			
+f6118f01dc	ConfigWindow.cs	1295	parser	-	6			
+e9bb16c050	ConfigWindow.cs	1295	parser	-	g			
+bdc737dae2	ConfigWindow.cs	1295	parser	-	7			
+837e8ace9b	ConfigWindow.cs	1295	parser	-	h			
+345bd78b52	ConfigWindow.cs	1295	parser	-	8			
+d8577c930a	ConfigWindow.cs	1295	parser	-	i			
+d451154b7c	ConfigWindow.cs	1295	parser	-	9			
+f7078bb4eb	ConfigWindow.cs	1295	parser	-	j			
+26f20a373d	ConfigWindow.cs	1296	translate	P1	Copy Attribute Offset:\nheels_offset_{0}	!Attribute=目標屬性#Addon:2457:0;!Attribute=屬性#Addon:2479:0;!Attribute=性能#Addon:4430:0	複製屬性偏移：\nheels_offset_{0}	
+409477efe1	ConfigWindow.cs	1309	preserve	-	[Penumbra] 			product name
+5fc5ec7157	ConfigWindow.cs	1309	preserve	-	[{0}] 			
+d813c8c5fb	ConfigWindow.cs	1309	preserve	-				
+ec017f8d2e	ConfigWindow.cs	1311	preserve	-	[{0}] 			
+947f8d2102	ConfigWindow.cs	1311	preserve	-				
+fd85469a0c	ConfigWindow.cs	1315	internal-id	-				
+344c444180	ConfigWindow.cs	1316	internal-id	-				
+fbaa03bbdb	ConfigWindow.cs	1318	translate	P1	Model ID	!ID=編號#Addon:1897:0	模型 ID	
+de3e5f94d2	ConfigWindow.cs	1324	translate	P1	Model Path		模型路徑	
+1e4645bd0c	ConfigWindow.cs	1324	translate	P1	Model ID	!ID=編號#Addon:1897:0	模型 ID	
+fe6adde77e	ConfigWindow.cs	1324	internal-id	-				
+810cedb6eb	ConfigWindow.cs	1327	translate	P1	Assign offset based on the file path of the model, this can be a game path or a penumbra mod path.	!Assign=委託#Addon:2353:0	依據模型的檔案路徑指定偏移，可以是遊戲路徑或 Penumbra 模組路徑。	
+a28664b7bf	ConfigWindow.cs	1328	translate	P1	File Path:		檔案路徑：	
+41cc7b5992	ConfigWindow.cs	1330	internal-id	-				
+5cc08e0634	ConfigWindow.cs	1332	translate	P1	Equip Slot:	Equip=裝備#Addon:96:0;!Equip=變更裝備#Addon:757:0;!Equip=僱員裝備#Addon:778:0;!Equip=應用#Addon:3193:0	裝備欄位：	
+9e982edaab	ConfigWindow.cs	1334	internal-id	-				
+61d11cb385	ConfigWindow.cs	1334	preserve	-	{0}			
+040b5c689e	ConfigWindow.cs	1335	preserve	-	{0}			
+68b7153c3d	ConfigWindow.cs	1336	preserve	-	{0}			
+74765fbd4c	ConfigWindow.cs	1337	preserve	-	{0}			
+c466a060f1	ConfigWindow.cs	1348	translate	P1	Current Model Path		目前的模型路徑	
+d9cea9cbed	ConfigWindow.cs	1363	internal-id	-				
+a1b52ed09c	ConfigWindow.cs	1363	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+5cbc7a523b	ConfigWindow.cs	1365	internal-id	-				
+9bae58ee01	ConfigWindow.cs	1368	translate	P1	Unknown#{0}		未知#{0}	
+3c89da585d	ConfigWindow.cs	1373	preserve	-	{0}			
+2bc9cb97ed	ConfigWindow.cs	1392	translate	P1	Model Path		模型路徑	
+fec4d0241b	ConfigWindow.cs	1408	translate	P1	Currently Wearing		目前穿著中	
+92e6a2b6be	ConfigWindow.cs	1431	translate	P1	You are wearing items that match multiple enabled config entries.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	你穿著的物品符合多個已啟用的設定項目。	
+85a77d60ff	ConfigWindow.cs	1437	translate	P1	Offsets will be applied to: 		偏移將套用至：	
+1659bae462	ConfigWindow.cs	1438	translate	P1	 - The first enabled '[Top]' option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 你穿著的第一個已啟用的「[上衣]」選項。	
+2c63b6b382	ConfigWindow.cs	1439	translate	P1	 - Then the first enabled '[Legs]' option you are wearing.	!The First=第一世界#PlaceName:3701:0;Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	 - 接著是你穿著的第一個已啟用的「[腿部]」選項。	
+9155570146	ConfigWindow.cs	1440	translate	P1	 - Finally the first enabled feet option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 最後是你穿著的第一個已啟用的腳部選項。	
+b53793daad	ConfigWindow.cs	1463	translate	P1	Add an Entry for {0}	!Entry=入場許可#Addon:15392:0	為 {0} 新增項目	
+85423b5e9f	ConfigWindow.cs	1478	preserve	-	[Penumbra] 			product name
+310aa3244b	ConfigWindow.cs	1478	preserve	-	[{0}] 			
+f647e303f4	ConfigWindow.cs	1478	preserve	-				
+870bceba45	ConfigWindow.cs	1480	preserve	-	[{0}] 			
+13bff03a90	ConfigWindow.cs	1480	preserve	-				
+cbd7b0bb44	ConfigWindow.cs	1483	translate	P1	Add Path: {0}		新增路徑：{0}	
+42d869eed1	ConfigWindow.cs	1488	preserve	-	{0}			
+c332e61125	ConfigWindow.cs	1497	translate	P1	Add New Entry	!Entry=入場許可#Addon:15392:0	新增項目	
+8c2243af5b	ConfigWindow.cs	1513	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
+bd4f504121	ConfigWindow.cs	1515	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
+6945a472b8	ConfigWindow.cs	1520	internal-id	-	emoteOffsets			
+180602ce09	ConfigWindow.cs	1523	translate	P1	Enable		啟用	
+0bef9466fd	ConfigWindow.cs	1524	translate	P1	Label		標籤	
+f2df041774	ConfigWindow.cs	1526	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
+5b9f008f62	ConfigWindow.cs	1527	translate	P1	Rel.		相對	column header abbreviation of Relative
+0e09317324	ConfigWindow.cs	1529	translate	P1	Offset Height		高度偏移	
+55854b7140	ConfigWindow.cs	1530	translate	P1	Offset Forward		前方偏移	
+bba267dac6	ConfigWindow.cs	1531	translate	P1	Offset Side		側向偏移	
+09a9213af8	ConfigWindow.cs	1532	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉	
+baf1e3d664	ConfigWindow.cs	1534	translate	P1	Offset		偏移	
+40fd6b3311	ConfigWindow.cs	1537	preserve	-				
+4075bf1b76	ConfigWindow.cs	1550	internal-id	-	emoteConfig_{0}			
+c8b1e21735	ConfigWindow.cs	1570	translate	P1	Hold SHIFT to reset all values to zero	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以將所有數值重置為零	
+fc7a356c77	ConfigWindow.cs	1582	translate	P1	Hold SHIFT to delete	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除	
+8accaa82ad	ConfigWindow.cs	1594	internal-id	-				
+f532379d3a	ConfigWindow.cs	1599	internal-id	-				
+9cecffc2e5	ConfigWindow.cs	1605	preserve	-	{0} (+ {1} other{2})			composed with an English plural suffix; left in English
+9340b58945	ConfigWindow.cs	1605	preserve	-	s			plural suffix of the preserved preview text
+2719d4648d	ConfigWindow.cs	1605	preserve	-				
+e4109bf792	ConfigWindow.cs	1609	internal-id	-				
+cda875f505	ConfigWindow.cs	1614	internal-id	-	##height			
+a8a7b66ac3	ConfigWindow.cs	1617	internal-id	-	##forward			
+bd27dca398	ConfigWindow.cs	1620	internal-id	-	##side			
+dcc2778eeb	ConfigWindow.cs	1625	internal-id	-	##rotation			
+6aa4bd7349	ConfigWindow.cs	1625	preserve	-	%.0f			
+1bc2afa6c6	ConfigWindow.cs	1633	translate	P1	  Rotation  	!Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	  旋轉  	width measure for the Rotation editor label
+8ed16cb889	ConfigWindow.cs	1634	translate	P1	Height		高度	
+a75ebf8dd6	ConfigWindow.cs	1635	translate	P1	Forward		前方	
+de905390b1	ConfigWindow.cs	1636	translate	P1	Side		側向	
+3c0c9b89a2	ConfigWindow.cs	1638	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉	
+f66d9b8a70	ConfigWindow.cs	1638	preserve	-	%.0f			
+0570397ece	ConfigWindow.cs	1650	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
+ddafbb73a5	ConfigWindow.cs	1655	internal-id	-	linkedEmote_{0}			
+b9352edff3	ConfigWindow.cs	1663	preserve	-	{0}			
+28b2b719e9	ConfigWindow.cs	1671	translate	P1	Unlink Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	取消連結情感動作	
+fbcb5eb44a	ConfigWindow.cs	1671	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
+b375de7eeb	ConfigWindow.cs	1678	translate	P1	Remove Linked Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	移除已連結的情感動作	
+a08e9046fa	ConfigWindow.cs	1678	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
+1cc1882baf	ConfigWindow.cs	1687	preserve	-	{0}			
+0fb186cc0c	ConfigWindow.cs	1698	preserve	-	{0}			
+d617424f1a	ConfigWindow.cs	1703	translate	P1	Linked Emotes use the same offset as their base.	Emotes=情感動作#Addon:780:0	已連結的情感動作使用與其基礎動作相同的偏移。	
+ea8553785b	ConfigWindow.cs	1716	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
+03d036cd37	ConfigWindow.cs	1736	translate	P1	Link Active Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作	
+0e77bfe31b	ConfigWindow.cs	1738	translate	P1	Link Active Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作：\n{0}	
+eff52c6c0b	ConfigWindow.cs	1746	internal-id	-				
+c6bb8cef07	ConfigWindow.cs	1746	translate	P1	Link Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結情感動作...	
+4b80786b73	ConfigWindow.cs	1753	internal-id	-				
+8c813326c2	ConfigWindow.cs	1753	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+31deacd140	ConfigWindow.cs	1755	internal-id	-				
+d911571e78	ConfigWindow.cs	1802	translate	P1	Add Current Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作	
+4a7cb4d907	ConfigWindow.cs	1804	translate	P1	Add Current Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作：\n{0}	
+039a6c1242	ConfigWindow.cs	1810	internal-id	-				
+d69ede51ac	ConfigWindow.cs	1810	translate	P1	Add Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增情感動作...	
+d76590a839	ConfigWindow.cs	1817	internal-id	-				
+85ab1879be	ConfigWindow.cs	1817	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+2a71fe5694	ConfigWindow.cs	1818	internal-id	-				
+8c19b8f470	ConfigWindow.cs	1840	translate	P1	Default Offset		預設偏移	
+33b76a4e97	ConfigWindow.cs	1842	translate	P1	The default offset will be used for all footwear that has not been configured.		所有未設定的鞋類都會使用預設偏移。	
+2ce9c4d7cd	ConfigWindow.cs	1844	translate	P1	Default offset is active		預設偏移生效中	
+01c03b8114	ConfigWindow.cs	1848	translate	P1	Debug Information		除錯資訊	
+1cfb51349f	ConfigWindow.cs	1849	translate	P1	Active Offset		生效偏移	
+213f45d978	ConfigWindow.cs	1851	translate	P1	No Active Offset		無生效偏移	
+4a2283b377	ConfigWindow.cs	1853	translate	P1	Using Default Offset: {0}		使用預設偏移：{0}	
+92a1d7f15c	ConfigWindow.cs	1860	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
+8e3f436dbd	ConfigWindow.cs	1863	translate	P1	None		無	
+798f8fa24c	ConfigWindow.cs	1875	translate	P1	IPC Data		IPC 資料	
+ccc18b0e92	ConfigWindow.cs	1877	translate	P1	Position Error:		位置錯誤：	
+dcbc3271d5	ConfigWindow.cs	1886	translate	P1	Position: {0}		位置：{0}	
+b935101a01	ConfigWindow.cs	1887	translate	P1	Rotation: {0}	!Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉：{0}	
+5a06b48654	ConfigWindow.cs	1903	translate	P1	Data		資料	root label of the IPC data viewer
+460d349cc8	ConfigWindow.cs	1933	translate	P1	This entry is {0}		此項目{0}	
+66df952a65	ConfigWindow.cs	1933	translate	P1	ACTIVE		生效中	
+c84e7a1af4	ConfigWindow.cs	1933	translate	P1	INACTIVE		未生效	
+917b5231b3	ConfigWindow.cs	1936	translate	P1	Another entry is being applied first.		另一個項目會優先套用。	
+aa6ae794a5	ConfigWindow.cs	1938	translate	P1	This entry has been disabled.		此項目已停用。	
+c0af372386	ConfigWindow.cs	1981	translate	P1	Smallclothes	Smallclothes=內衣#Lobby:2067:3	內衣	
+d98857cd9a	ConfigWindow.cs	1981	translate	P1	 (Barefoot)		（赤腳）	
+ee7a3114df	ConfigWindow.cs	1981	preserve	-				
+34d648729b	ConfigWindow.cs	1984	translate	P1	Unknown#{0}		未知#{0}	
+10460854fc	ConfigWindow.cs	1987	translate	P1	Unknown#{0}		未知#{0}	
+c9e6c2e814	ConfigWindow.cs	1995	translate	P1	Smallclothes (Barefoot)	Smallclothes=內衣#Lobby:2067:3	內衣（赤腳）	
+0509587a9c	ConfigWindow.cs	2001	preserve	-	{0}			
+ae62135812	ConfigWindow.cs	2004	translate	P1	Unknown Item (Model#{0})	Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0	未知道具（Model#{0}）	
+37870a4e8b	ConfigWindow.cs	2026	internal-id	-	TableHeader_{0}			
+3010352831	ConfigWindow.cs	2033	preserve	-				
+ed8738b0fa	ConfigWindow.cs	2040	preserve	-				
+5f65e38f27	ConfigWindow.cs	2068	preserve	-	[			
+3f5dbcdec2	ConfigWindow.cs	2069	preserve	-	{0}			
+50b7d6296c	ConfigWindow.cs	2070	translate	P0	] The config window is currently hidden		] 設定視窗目前已隱藏	
+745211a3dc	ConfigWindow.cs	2073	translate	P0	 in GPose. 	GPose=集體動作#Addon:13138:0	，因為正在使用集體動作。	
+1933d1144b	ConfigWindow.cs	2076	translate	P0	Click Here		點擊此處	
+33f7cfad2e	ConfigWindow.cs	2079	translate	P0	 to allow the config window to be shown in GPose.	GPose=集體動作#Addon:13138:0	以允許在集體動作中顯示設定視窗。	
+5af23f2348	ConfigWindow.cs	2081	translate	P0	 in cutscenes. 		，因為正在播放過場動畫。	glossary: cutscene=過場動畫
+d535a308d3	ConfigWindow.cs	2084	translate	P0	Click Here		點擊此處	
+14e39df555	ConfigWindow.cs	2087	translate	P0	 to allow the config window to be shown in cutscenes.		以允許在過場動畫中顯示設定視窗。	glossary: cutscene=過場動畫
+f18de4eddf	ConfigWindow.cs	2112	translate	P1	Unknwon#{0}		未知#{0}	
+ab500d00c2	ConfigWindow.cs	2114	translate	P1	 and 		與	
+4ead36f84a	ConfigWindow.cs	2115	translate	P1	{0} & {1} others.		{0} 與其他 {1} 件。	
+f7b2c70fb6	ConfigWindow.cs	2116	preserve	-	, 			
+6fdd6072e4	ConfigWindow.cs	2121	translate	P1	[Legs] {0}	Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	[腿部] {0}	
+39d2d0cc53	ConfigWindow.cs	2125	translate	P1	[Top] {0}		[上衣] {0}	
+9d487c6128	Debug/DebugUtil.cs	17	preserve	-	{0}			
+8c79c0fd2d	Debug/DebugUtil.cs	22	preserve	-	{0}			
+32e157988b	Debug/DebugUtil.cs	26	preserve	-	{0:X}			
+0943e42fef	Debug/DebugUtil.cs	38	preserve	-	{0:X}			
+55eea9ff3f	Debug/DebugUtil.cs	55	preserve	-	ffxiv_dx11.exe+{0:X}			address format
+75e5e044c8	Debug/DebugUtil.cs	57	preserve	-	{0:X}			
+edcde4da98	Debug/DebugUtil.cs	85	internal-id	-	Dalamud.Service`1			reflection type name
+e6bc1ea70d	Debug/DebugUtil.cs	86	log	-	Failed to get Service<T> Type			
+21d293bf98	Debug/DebugUtil.cs	87	preserve	-	Dalamud.Plugin.Internal.PluginManager			
+5f1bd1d013	Debug/DebugUtil.cs	88	log	-	Failed to get PluginManager Type			
+f64a9ad0d3	Debug/DebugUtil.cs	91	internal-id	-	Get			reflection member name
+a524d42e2d	Debug/DebugUtil.cs	92	log	-	Failed to get Get<Service<PluginManager>> method			
+a835e5220e	Debug/DebugUtil.cs	96	log	-	Failed to get PluginManager instance			
+a4ea638ce3	Debug/DebugUtil.cs	98	preserve	-	installedPluginsList			
+2811a0d9fe	Debug/DebugUtil.cs	99	log	-	Failed to get installedPluginsList field			
+26069d963e	Debug/DebugUtil.cs	102	log	-	Failed to get installedPluginsList value			
+44dd23d6b8	Debug/DebugUtil.cs	108	preserve	-	InternalName			
+01a1e722a6	Debug/DebugUtil.cs	115	parser	-	LocalPlugin			
+d70f496d18	Debug/DebugUtil.cs	116	internal-id	-	instance			reflection member name
+c34cee7c5e	Debug/DebugUtil.cs	127	preserve	-	SimpleTweaksPlugin			
+28df09220a	Debug/DebugUtil.cs	129	preserve	-	SimpleTweaksPlugin.Debugging.DebugManager			
+937a2229cc	Debug/DebugUtil.cs	129	parser	-	PrintOutObject			
+bf5e9fdf33	Debug/DebugUtil.cs	134	parser	-	ShowStruct			
+b30080857b	Debug/ExtraDebug.cs	26	preserve	-	SimpleHeels Extended Debugging	Extended=較大#Addon:8188:0		window name
+ec052c5836	Debug/ExtraDebug.cs	28	parser	-	Tab			
+768b94dc5a	Debug/ExtraDebug.cs	43	translate	P2	Last Reported IPC		最後回報的 IPC	
+6608bbc298	Debug/ExtraDebug.cs	47	translate	P2	Time Since Report: {0:hh\\:mm\\:ss}		距上次回報：{0:hh\\:mm\\:ss}	
+e3184a0749	Debug/ExtraDebug.cs	68	translate	P2	Sync All		全部同步	
+7aa7f32b84	Debug/ExtraDebug.cs	69	internal-id	-	Emote Timings			
+13aa7d47bc	Debug/ExtraDebug.cs	70	translate	P2	Character	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	角色	
+54b04f2a41	Debug/ExtraDebug.cs	71	translate	P2	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
+1d50bd7504	Debug/ExtraDebug.cs	72	translate	P2	Position		位置	
+0b6b986828	Debug/ExtraDebug.cs	73	translate	P2	Length		長度	
+c4e96d2412	Debug/ExtraDebug.cs	74	internal-id	-				
+990d47440c	Debug/ExtraDebug.cs	86	translate	P2	Not Visible		不可見	
+8e4b9cc962	Debug/ExtraDebug.cs	91	translate	P2	Model Invalid		模型無效	
+3c13457f3d	Debug/ExtraDebug.cs	97	translate	P2	Non-Human		非人類	
+ba37308992	Debug/ExtraDebug.cs	102	translate	P2	No Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	無情感動作	
+23110c2185	Debug/ExtraDebug.cs	109	translate	P2	No Skeleton		無骨架	
+d2a02c78f4	Debug/ExtraDebug.cs	116	preserve	-	{0}			
+d898e3712d	Debug/ExtraDebug.cs	150	preserve	-	{0:F3}			
+beaed91b8b	Debug/ExtraDebug.cs	152	preserve	-	{0:F3}			
+f1bf1a97c8	Debug/ExtraDebug.cs	163	translate	P2	Detailed		詳細	
+46e84fb047	Debug/ExtraDebug.cs	168	preserve	-	Object#{0} => {1}	Object=對象#Addon:1216:0		debug object index listing
+21ad53b0a2	Debug/ExtraDebug.cs	173	internal-id	-	Static Minions			
+c335cc21f5	Debug/ExtraDebug.cs	174	translate	P2	Player	Player=玩家#Addon:973:0	玩家	
+52ec731ed2	Debug/ExtraDebug.cs	175	translate	P2	Minion	Minion=寵物#Addon:8303:0	寵物	
+c0228aa035	Debug/ExtraDebug.cs	176	preserve	-	X			
+77a8a3adac	Debug/ExtraDebug.cs	177	preserve	-	Y			
+04a6d071fa	Debug/ExtraDebug.cs	178	preserve	-	Z			
+9ca73e5a93	Debug/ExtraDebug.cs	179	translate	P2	Yaw		偏航	
+8a6f20b571	Debug/ExtraDebug.cs	180	translate	P2	Pitch		俯仰	
+65228e217c	Debug/ExtraDebug.cs	181	translate	P2	Roll		翻滾	
+7914e50426	Debug/ExtraDebug.cs	182	translate	P2	Data		資料	
+b66dcc91d1	Debug/ExtraDebug.cs	192	internal-id	-	chr_{0:X}			
+011a03680c	Debug/ExtraDebug.cs	197	preserve	-	{0}			
+42f1d73ce6	Debug/ExtraDebug.cs	208	internal-id	-				
+56fadc95db	Debug/ExtraDebug.cs	211	internal-id	-				
+a2dccacc62	Debug/ExtraDebug.cs	214	internal-id	-				
+74675c73f2	Debug/ExtraDebug.cs	220	internal-id	-				
+29988a5cd2	Debug/ExtraDebug.cs	230	internal-id	-				
+1718d971fd	Debug/ExtraDebug.cs	240	internal-id	-				
+4e79dc0d70	Debug/ExtraDebug.cs	264	preserve	-	[{0} ({1})] {2}.{3} - {4}			
+c23e0e965c	Debug/ExtraDebug.cs	267	translate	P2	Address: {0:X}	!Address=地址#Addon:6369:0	位址：{0:X}	
+e9a42898e3	Debug/ExtraDebug.cs	268	preserve	-	{0:X}			
+29412bba8e	Debug/ExtraDebug.cs	270	translate	P2	Name: '{0}'		名稱：'{0}'	
+4e16471e76	Debug/ExtraDebug.cs	271	translate	P2	HomeWorld: '{0}'	Home World=原始 World#Addon:4728:0	原始 World：'{0}'	
+e52600a835	Debug/ExtraDebug.cs	273	translate	P2	Mode: {0}		模式：{0}	
+7f6b9ec041	Debug/ExtraDebug.cs	274	translate	P2	ModeParam: {0}		模式參數：{0}	
+9cf083f5ea	Debug/ExtraDebug.cs	276	translate	P2	Feet Model: {0}	Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0	腳部模型：{0}	
+237b2fa870	Debug/ExtraDebug.cs	278	translate	P2	Draw Offset: {0}	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製偏移：{0}	
+7cd918d0b0	Debug/ExtraDebug.cs	279	translate	P2	Height: {0}		高度：{0}	
+43ca312301	Debug/ExtraDebug.cs	281	translate	P2	Character Data:	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	角色資料：	
+ebc8b7f32d	Debug/ExtraDebug.cs	285	translate	P2	Reaper Shroud:	Reaper=奪魂者#ClassJob:39:0	奪魂者 Shroud：	
+7700532c65	Debug/ExtraDebug.cs	289	translate	P2	Clone of {0} @ {1}		{0} @ {1} 的複製體	
+6f38c3c630	Debug/ExtraDebug.cs	292	translate	P2	Draw Offset	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製偏移	
+eda7e3374d	Debug/ExtraDebug.cs	298	translate	P2	Offset Provider: 		偏移提供者：	
+03253df1e6	Debug/ExtraDebug.cs	300	translate	P2	Expected Offset: {0}		預期偏移：{0}	
+9d18fd2b52	Debug/ExtraDebug.cs	303	preserve	-	IsManaged: {0}			property name
+1e5065cead	Debug/ExtraDebug.cs	304	preserve	-	IsCharacter: {0}			property name
+753b3557e7	Debug/ExtraDebug.cs	305	preserve	-	PoseIdentifier: {0}			property name
+9c73188147	Debug/ExtraDebug.cs	319	translate	P2	Emote Override	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作覆寫	
+0006065afd	Debug/ExtraDebug.cs	322	translate	P2	Select Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	選擇情感動作	
+593921f71a	Debug/ExtraDebug.cs	329	internal-id	-				
+ca1758010a	Debug/ExtraDebug.cs	329	preserve	-	Search...			
+aabeac2838	Debug/ExtraDebug.cs	330	internal-id	-				
+8a6ec088c8	Debug/ExtraDebug.cs	350	translate	P2	Set Override for Self	Self=自己#Addon:3991:0;!Self=自身#Addon:4127:0	為自己設定覆寫	
+6ebb1dccd4	Debug/ExtraDebug.cs	356	translate	P2	Clear Override for Self	Self=自己#Addon:3991:0;!Self=自身#Addon:4127:0	清除自己的覆寫	
+6485888c2c	Debug/ExtraDebug.cs	364	translate	P2	Set Override for Target	Target=目標#Addon:1030:0	為目標設定覆寫	
+acd98efebe	Debug/ExtraDebug.cs	369	translate	P2	Clear Override for Target	Target=目標#Addon:1030:0	清除目標的覆寫	
+83b55e305c	Debug/ExtraDebug.cs	378	internal-id	-	tabs			
+5861e3c603	Debug/ExtraDebug.cs	380	preserve	-	{0}			
+95c68c746b	EmoteIdentifier.cs	12	external-schema	-	e			
+3a5686f81f	EmoteIdentifier.cs	12	external-schema	-	c			
+a10460bd83	EmoteIdentifier.cs	31	translate	P1	Mounted	!Mounted=騎乘狀態#Addon:179:0;Mounted=騎乘中#Addon:4976:0;!Mounted=搭乘中#Addon:11328:0	騎乘中	
+d2633d435f	EmoteIdentifier.cs	41	preserve	-	EmoteMode#{0}			fallback for a missing EmoteMode row
+210ce0669f	EmoteIdentifier.cs	43	preserve	-	EmoteMode#{0}			fallback for a missing EmoteMode row
+11cb03c96d	EmoteIdentifier.cs	67	translate	P1	{0} Pose {1}	!Pose=動作#Addon:14690:0	{0} 姿勢 {1}	
+9f2865998b	Files/MdlFile.cs	213	internal-id	-	Flags1			mdl file field name
+018f94bfae	Files/MdlFile.cs	216	internal-id	-	Flags2			mdl file field name
+2bc559a162	Files/MdlFile.cs	222	internal-id	-	Unknown5			mdl file field name
+c5897d3c51	GizmoOverlay.cs	27	internal-id	-	#{0}			
+b967eefaad	GizmoOverlayForMinion.cs	43	internal-id	-	#Minion_{0}			
+cc82b23381	GroupConfig.cs	16	preserve	-	New Group			default group label stored in configuration
+948ac7172d	HotkeyHelper.cs	17	preserve	-	0			
+faecae161e	HotkeyHelper.cs	18	preserve	-	1			
+0bc503d689	HotkeyHelper.cs	19	preserve	-	2			
+f06f18446a	HotkeyHelper.cs	20	preserve	-	3			
+79df33c4fd	HotkeyHelper.cs	21	preserve	-	4			
+ad90f410da	HotkeyHelper.cs	22	preserve	-	5			
+628dbdf33c	HotkeyHelper.cs	23	preserve	-	6			
+ae863a81aa	HotkeyHelper.cs	24	preserve	-	7			
+700296e859	HotkeyHelper.cs	25	preserve	-	8			
+4de91f3220	HotkeyHelper.cs	26	preserve	-	9			
+733e101cf3	HotkeyHelper.cs	27	preserve	-	Ctrl			keyboard key name
+756c238051	HotkeyHelper.cs	28	preserve	-	Alt			keyboard key name
+f333a2718c	HotkeyHelper.cs	29	preserve	-	Shift			keyboard key name
+01b637d9f6	HotkeyHelper.cs	30	preserve	-	CapsLock			
+d3a1db46f5	HotkeyHelper.cs	57	parser	-	###			
+72ea8c4006	HotkeyHelper.cs	57	preserve	-	{0}			
+3314c108bc	HotkeyHelper.cs	57	internal-id	-	###			
+9af06954cd	HotkeyHelper.cs	58	preserve	-	+			
+b2f790466a	HotkeyHelper.cs	93	preserve	-	+			
+2e14ba71d1	HotkeyHelper.cs	111	translate	P1	Confirm		確定	
+b766ae0095	HotkeyHelper.cs	111	translate	P1	Cancel		取消	
+30941c08fd	HotkeyHelper.cs	138	translate	P1	Set Keybind	Keybind=鍵位設定#Addon:1300:0	鍵位設定	
+25e97b4186	IPC.cs	31	preserve	-	CustomizePlus.General.GetApiVersion			
+8c77a0b6ac	IPC.cs	32	preserve	-	CustomizePlus.General.IsValid			
+403274b16d	IPC.cs	33	preserve	-	CustomizePlus.Profile.GetActiveProfileIdOnCharacter			
+28049c4bca	IPC.cs	34	preserve	-	CustomizePlus.Profile.GetByUniqueId			
+2b31ef6cf2	IPC.cs	76	preserve	-	IPC.GetCustomizePlusProfile			
+b4413717c5	IPC.cs	80	preserve	-	{}			
+668bb35508	ImGuiExt.cs	24	internal-id	-	iconTextFrame_{0}_{1}			
+1e47407721	ImGuiExt.cs	38	preserve	-				
+77b16b96d9	ImGuiExt.cs	38	preserve	-				
+4c5a7f80cf	ImGuiExt.cs	58	preserve	-	%.5f			
+346c3676ed	ImGuiExt.cs	67	internal-id	-				
+3517394294	ImGuiExt.cs	79	internal-id	-				
+75d2f11816	ImGuiExt.cs	88	internal-id	-				
+af698d089f	ImGuiExt.cs	95	internal-id	-	##			
+9941cad08a	IpcCharacterConfig.cs	25	log	-	No Player			
+d2e6dd76e3	IpcCharacterConfig.cs	106	log	-	Error decoding IPC Character Config			
+1228bb74cc	PerformanceMonitors.cs	22	preserve	-	{0}			
+b312aa66d5	PerformanceMonitors.cs	23	preserve	-	{0: 0.000}ms			number format
+4417a36d81	PerformanceMonitors.cs	24	preserve	-	{0}			
+122e8e9d4e	PerformanceMonitors.cs	27	preserve	-	{0}			
+4e2c884a56	PerformanceMonitors.cs	31	translate	P1	Reset All		全部重置	
+1096ca717c	PerformanceMonitors.cs	35	translate	P1	Display Type	!Display Type=名牌樣式#Addon:7704:0	顯示類型	
+66555fde11	PerformanceMonitors.cs	35	preserve	-	{0}			
+53450abb35	PerformanceMonitors.cs	37	preserve	-	{0}			
+d3a1a7db47	PerformanceMonitors.cs	42	internal-id	-	performanceTable			
+5df2eee1e0	PerformanceMonitors.cs	43	translate	P1	Reset		重置	
+44e4b78890	PerformanceMonitors.cs	44	translate	P1	Key		鍵值	
+ca1d4b7ac9	PerformanceMonitors.cs	45	translate	P1	Last Check		上次檢查	
+532fa08be6	PerformanceMonitors.cs	46	translate	P1	Average	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均	
+7400a78ae7	PerformanceMonitors.cs	47	translate	P1	Maximum		最大值	
+1045bec6cf	PerformanceMonitors.cs	48	translate	P1	Per Second		每秒	
+cda301f91b	PerformanceMonitors.cs	49	translate	P1	Count		次數	
+00317b6f85	PerformanceMonitors.cs	50	translate	P1	Hits per Second		每秒次數	
+e35b5511ff	PerformanceMonitors.cs	57	translate	P1	Reset		重置	
+f1cb74df19	PerformanceMonitors.cs	59	preserve	-	{0}			
+d394c6cd10	PerformanceMonitors.cs	69	preserve	-	{0}			
+4b167aafcc	PerformanceMonitors.cs	71	preserve	-	{0:F2}			
+9e51f85029	Plugin.cs	49	preserve	-	E8 ?? ?? ?? ?? 8B 87 ?? ?? ?? ?? 85 C0 74 24			
+80b95cdbb3	Plugin.cs	56	preserve	-	E8 ?? ?? ?? ?? 0F 28 74 24 ?? 80 3D			
+d8b61e8775	Plugin.cs	59	preserve	-	E8 ?? ?? ?? ?? 83 FE 01 75 0D			
+aecf63248a	Plugin.cs	62	preserve	-	48 89 5C 24 ?? 57 48 83 EC 20 80 89 ?? ?? ?? ?? ?? 48 8B D9			
+0f2a6c0776	Plugin.cs	65	preserve	-	E8 ?? ?? ?? ?? 45 84 FF 75 40			
+22c6b0bd20	Plugin.cs	68	preserve	-	E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 59 70			
+f3da798842	Plugin.cs	107	internal-id	-	Plugin Startup	plugin=插件#glossary		PerformanceMonitors key
+1a6a75762a	Plugin.cs	111	log	-	Starting SimpleHeels - D: {0}- CS: {1}[{2}]			
+2090e2d038	Plugin.cs	123	preserve	-	{0} | Config			window name
+0943dab090	Plugin.cs	133	preserve	-	{0} | Temp Offset			window name
+74fd077a10	Plugin.cs	139	preserve	-	/heels			
+5054df1537	Plugin.cs	140	translate	P0	Open the {0} config window.\n		開啟 {0} 設定視窗。\n	
+b7716442ab	Plugin.cs	141	translate	P0	"/heels renamechar ""<source char name>|<source world>"" ""<target char name>|<target world>"" → Rename existing character config to new character config"	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Character Config=角色設定#Lobby:654:4	"/heels renamechar ""<來源角色名稱>|<來源 World>"" ""<目標角色名稱>|<目標 World>"" → 將現有的角色設定重新命名為新的角色設定"	
+84f1dcc6be	Plugin.cs	163	log	-	Unloading LivePose Module.			
+9f4618dc5b	Plugin.cs	164	translate	P0	Unloading LivePose module.		正在卸載 LivePose 模組。	
+e17465322f	Plugin.cs	175	parser	-	LivePose			
+4f2b2c38c8	Plugin.cs	176	translate	P0	Refusing to Load LivePose module. Please uninstall the LivePose plugin.	plugin=插件#glossary	拒絕載入 LivePose 模組。請解除安裝 LivePose 插件。	
+45baa6c9e7	Plugin.cs	181	log	-	Delaying LivePose until out of GPose			
+946c86e451	Plugin.cs	191	log	-	Starting LivePose Module.			
+ea98fb64d8	Plugin.cs	192	translate	P0	Loading LivePose module.		正在載入 LivePose 模組。	
+ca15a39ed7	Plugin.cs	198	log	-	Exception while setting up LivePose			
+3d049a4424	Plugin.cs	206	parser	-	LivePose			
+7118e3fa41	Plugin.cs	211	preserve	-	Simple Heels			plugin name
+849ce2b135	Plugin.cs	243	log	-	Dispose			
+7a527b943f	Plugin.cs	248	preserve	-	/heels			
+1a470c37d2	Plugin.cs	306	log	-	Managed Character#{0} Destroyed			
+cdb3cdebb9	Plugin.cs	329	log	-	Error handling SetMode			
+53a8083712	Plugin.cs	345	preserve	-	TryGetCharacterConfig			
+f37492f78b	Plugin.cs	373	preserve	-	TryGetMinionCharacterConfig			
+49ef3f923c	Plugin.cs	402	log	-	Error within SetDrawOffsetDetour			
+9d250e360b	Plugin.cs	470	log	-	Game cloned Actor#{0} to Actor#{1} [{2} @ {3}]			
+c71dd44d97	Plugin.cs	472	log	-	Error handling CloneActor			
+1a18f69f23	Plugin.cs	483	internal-id	-	backups			backup folder name
+a9a1ba4726	Plugin.cs	483	preserve	-	SimpleHeels			
+9037794ff5	Plugin.cs	486	log	-	Backup Directory does not exist			
+fac90a313c	Plugin.cs	488	preserve	-	SimpleHeels.latest.json			
+f3a84480b2	Plugin.cs	503	internal-id	-	SimpleHeels.{0}{1:00}{2:00}{3:00}{4:00}{5:00}.json			backup file name
+bcd949eec9	Plugin.cs	507	parser	-	SimpleHeels.2			
+0528fedae9	Plugin.cs	507	parser	-	.json			
+d5f2a39316	Plugin.cs	509	log	-	Removing Oldest Backup: {0}			
+cf99e5df70	Plugin.cs	514	log	-	Backup Skipped			
+caf7901aa7	Plugin.cs	526	preserve	-	UpdateCompanionObject			
+a0a82a7bb3	Plugin.cs	527	preserve	-	UpdateObject			
+97c480f2dc	Plugin.cs	528	internal-id	-	UpdateObject:{0}			PerformanceMonitors key
+5a91c201ed	Plugin.cs	552	internal-id	-	Set Offset:{0}			PerformanceMonitors key
+30147bd870	Plugin.cs	553	internal-id	-	Set Offset			PerformanceMonitors key
+9d29665f0f	Plugin.cs	602	preserve	-	UpdateObject			
+32573a42eb	Plugin.cs	603	internal-id	-	UpdateObject:{0}			PerformanceMonitors key
+1bd5ef9894	Plugin.cs	634	log	-	Clearing Temp Offset for Object#{0} - Emote Changed			
+ec59bef8be	Plugin.cs	663	internal-id	-	Calculate Precise Position Offset:{0}			PerformanceMonitors key
+ebe8f30864	Plugin.cs	664	internal-id	-	Calculate Precise Position Offset			PerformanceMonitors key
+4e6d82c293	Plugin.cs	668	log	-	Apply Precise Position to Object#{0}			
+f8f46b7b04	Plugin.cs	685	internal-id	-	Set Offset:{0}			PerformanceMonitors key
+9035fe6dcb	Plugin.cs	686	internal-id	-	Set Offset			PerformanceMonitors key
+126ad4ba8d	Plugin.cs	702	internal-id	-	Framework Update			PerformanceMonitors key
+2addc27a64	Plugin.cs	767	parser	-	delay			
+5156001ef4	Plugin.cs	769	translate	P0	Invalid Argument Syntax: delay <seconds>		引數語法無效：delay <秒數>	
+c458a821dd	Plugin.cs	774	translate	P0	Invalid Argument Syntax: delay <seconds>		引數語法無效：delay <秒數>	
+3c87a929a0	Plugin.cs	781	parser	-	random			
+2b61e1dd2a	Plugin.cs	785	parser	-	force			
+e37bb6cdd7	Plugin.cs	790	translate	P0	Invalid Argument: {0}		無效的引數：{0}	
+dd71f4f153	Plugin.cs	796	log	-	Error parsing EmoteSync command.			
+e773f7c4a1	Plugin.cs	807	parser	-	"[\\""].+?[\\""]|[^ ]+"			
+1f0f131004	Plugin.cs	814	preserve	-	debug			
+f3fa350b2f	Plugin.cs	817	preserve	-	debug2			
+bfb69e833b	Plugin.cs	820	preserve	-	enable			
+0cc21f509b	Plugin.cs	824	preserve	-	disable			
+ea3b28d4ef	Plugin.cs	828	preserve	-	toggle			
+f74167bb75	Plugin.cs	832	preserve	-	clearemoteoverride			
+0e1f238f85	Plugin.cs	833	preserve	-	clearemoteoverrides			
+35590f941b	Plugin.cs	836	preserve	-	livepose			
+124e0313d7	Plugin.cs	838	translate	P0	LivePose is not enabled.		LivePose 未啟用。	
+b11ca215da	Plugin.cs	844	preserve	-	temp			
+d4e97132cf	Plugin.cs	853	translate	P0	{0} temp {1} <options...> [silent]		{0} temp {1} <選項...> [silent]	
+747170229e	Plugin.cs	853	preserve	-	add			command argument token
+a94740c01b	Plugin.cs	853	preserve	-	set			command argument token
+5153fdf4c4	Plugin.cs	855	translate	P0	- You can set multiple options in a single command.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	- 你可以在單一指令中設定多個選項。	
+0cc846919f	Plugin.cs	857	translate	P0	- Options are a type and a value.		- 選項由類型與數值組成。	
+dd58fd4c35	Plugin.cs	859	translate	P0	- Values are added to your existing offset.		- 數值會加到你現有的偏移上。	
+bed7bf219c	Plugin.cs	859	translate	P0	- Values will be set disregarding your existing offset.		- 數值會直接設定，不考慮你現有的偏移。	
+d2db99e3dd	Plugin.cs	861	translate	P0	- Types: 		- 類型：	
+28812c08e3	Plugin.cs	862	preserve	-	up			command argument token
+e4955d4a07	Plugin.cs	863	preserve	-	, 			
+e78795855c	Plugin.cs	864	preserve	-	down			command argument token
+0217da8580	Plugin.cs	865	preserve	-	, 			
+4159f8a1af	Plugin.cs	866	preserve	-	forward			command argument token
+40f297a464	Plugin.cs	867	preserve	-	, 			
+dc28c30399	Plugin.cs	868	preserve	-	backward			command argument token
+a7c66ed314	Plugin.cs	869	preserve	-	, 			
+da5f85da3c	Plugin.cs	870	preserve	-	left			command argument token
+318d127363	Plugin.cs	871	preserve	-	, 			
+6d111feaac	Plugin.cs	872	preserve	-	right			command argument token
+390c649ece	Plugin.cs	873	preserve	-	, 			
+3580dd7e1f	Plugin.cs	874	preserve	-	rotate			command argument token
+74fffa787b	Plugin.cs	876	preserve	-	, 			
+df94973d8a	Plugin.cs	877	preserve	-	pitch			command argument token
+ad189d96e4	Plugin.cs	878	preserve	-	, 			
+52fdd04b13	Plugin.cs	879	preserve	-	roll			command argument token
+07ac2b85ec	Plugin.cs	883	translate	P0	- Example: 		- 範例：	
+b57f4e7442	Plugin.cs	884	preserve	-	{0} temp {1} height 0.2 right 0.5 rotate 90			example command
+eacd6c1841	Plugin.cs	884	preserve	-	add			command argument token
+0726a9518a	Plugin.cs	884	preserve	-	set			command argument token
+7c1ddf883a	Plugin.cs	890	preserve	-	a			
+f8ac6629c5	Plugin.cs	891	preserve	-	add			
+fbaf45efb7	Plugin.cs	892	preserve	-	s			
+ce27fc48c5	Plugin.cs	893	preserve	-	set			
+dc9423441f	Plugin.cs	913	translate	P0	{0} is not a valid value.		{0} 不是有效的數值。	
+e5bc99c4bf	Plugin.cs	919	preserve	-	height			
+ed2139650e	Plugin.cs	919	preserve	-	up			
+0abb0c5459	Plugin.cs	927	preserve	-	down			
+9f235156a8	Plugin.cs	935	preserve	-	forward			
+2f08e6f170	Plugin.cs	942	preserve	-	backward			
+0f78c2b50f	Plugin.cs	949	preserve	-	left			
+69b939707e	Plugin.cs	956	preserve	-	right			
+a68454773a	Plugin.cs	963	preserve	-	rotate			
+0a362e30ec	Plugin.cs	963	preserve	-	yaw			
+82f6224556	Plugin.cs	970	preserve	-	pitch			
+e29d8f7134	Plugin.cs	977	preserve	-	roll			
+2363eb7c50	Plugin.cs	988	preserve	-	silent			
+804e3b3885	Plugin.cs	992	preserve	-	up			
+b6182f9138	Plugin.cs	992	preserve	-	down			
+9f9d8ec927	Plugin.cs	992	preserve	-	height			
+7ef1bf08f1	Plugin.cs	992	preserve	-	forward			
+fae18bd48a	Plugin.cs	992	preserve	-	backward			
+ee6d11f84e	Plugin.cs	992	preserve	-	left			
+90dbd422ff	Plugin.cs	992	preserve	-	right			
+cc964ec5e5	Plugin.cs	992	preserve	-	rotate			
+838dceaa03	Plugin.cs	993	preserve	-	pitch			
+6f7b2f6b20	Plugin.cs	993	preserve	-	roll			
+2686f63576	Plugin.cs	997	translate	P0	Invalid option: {0}		無效的選項：{0}	
+dc0d5c746b	Plugin.cs	1010	translate	P0	Unable to apply offset. Not performing a looping emote.	Emotes=情感動作#Addon:780:0	無法套用偏移。目前並未進行循環情感動作。	
+21f432db91	Plugin.cs	1021	translate	P0	Offset applied.		已套用偏移。	
+3a918aaa48	Plugin.cs	1032	preserve	-	r			
+834cae68aa	Plugin.cs	1033	preserve	-	reset			
+d1c303ce3e	Plugin.cs	1041	preserve	-	help			
+1e1152e415	Plugin.cs	1043	translate	P0	Temp offset commands:		暫時偏移指令：	
+97fdedd5a4	Plugin.cs	1045	translate	P0	{0} temp set <options...> [silent]		{0} temp set <選項...> [silent]	
+9daed2551c	Plugin.cs	1047	preserve	-	{0} temp reset			command syntax
+d7f1a49302	Plugin.cs	1054	translate	P0	{0} {1} is not a valid command.		{0} {1} 不是有效的指令。	
+2afa900f83	Plugin.cs	1055	translate	P0	Try {0} temp help		請嘗試 {0} temp help	
+0f913b16b3	Plugin.cs	1060	preserve	-	syncemote			
+fb1f3ae769	Plugin.cs	1061	preserve	-	emotesync			
+ad9f641917	Plugin.cs	1064	preserve	-	renamechar			
+ded647ae80	Plugin.cs	1070	preserve	-	""""			
+0cf5de3e50	Plugin.cs	1071	preserve	-	|			
+5618dcf932	Plugin.cs	1073	preserve	-	""""			
+4cac7d9b59	Plugin.cs	1074	preserve	-	|			
+65c44fa69a	Plugin.cs	1105	preserve	-	identity			
+da3669d5ce	Plugin.cs	1107	preserve	-	/heels identity set 			
+ca725294ba	Plugin.cs	1107	translate	P0	<name>		<名稱>	
+a7dd304a36	Plugin.cs	1107	preserve	-	 | 			
+a65f4ac41c	Plugin.cs	1107	translate	P0	[server]	World=World#Addon:13634:0	[World]	
+aef7235b3c	Plugin.cs	1111	preserve	-	/heels identity reset			
+63b60c188f	Plugin.cs	1121	preserve	-	reset			
+e174f01e67	Plugin.cs	1125	preserve	-	set			
+3f294216e6	Plugin.cs	1132	preserve	-	 			
+dc2e7f09b4	Plugin.cs	1146	translate	P0	World not found: '{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：'{0}'	
+ce0b7bf11e	Plugin.cs	1153	translate	P0	World not found: 'World#{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：'World#{0}'	
+f468b6f254	Plugin.cs	1195	parser	-	heels_offset=			
+b9a5d44ceb	Plugin.cs	1197	parser	-	heels_offset_			
+b23930749d	Plugin.cs	1198	parser	-	n_			
+589ab49324	Plugin.cs	1198	parser	-	-			
+d820d84558	Plugin.cs	1210	preserve	-	GetOffsetFromModels			
+045f80d65a	Plugin.cs	1256	log	-	Change Companion: {0}			
+0462b4b0e8	Plugin.cs	1271	log	-	Saving Plugin Config			
+6a2ec3f34d	Plugin.cs	1274	translate	P0	Failed to save config: {0}.		無法儲存設定：{0}。	
+7b3f850236	Plugin.cs	1274	preserve	-	Simple Heels			chat message tag: plugin name
+53ff913431	Plugin.cs	1275	log	-	Failed to save config.			
+3376dadd21	SimpleHeels.json	5	hardcoded	P0	Adjust the position of your character model		調整你的角色模型位置	
+76f75b072a	SimpleHeels.json	5	hardcoded	P0	Adjust the position of your character model		調整你的角色模型位置	
+822d54ce8d	TempOffset.cs	24	preserve	-	[{0}, {1}, {2}, {3}, {4}, {5}]			
+bb80971582	TempOffsetOverlay.cs	101	internal-id	-	##height			
+3a85d0de44	TempOffsetOverlay.cs	102	translate	P1	Height		高度	
+e65f16fb9c	TempOffsetOverlay.cs	105	internal-id	-	##forward			
+bb871e8068	TempOffsetOverlay.cs	106	translate	P1	Forward / Backward		前方／後方	
+97e90aa135	TempOffsetOverlay.cs	107	internal-id	-	##side			
+8e514dac68	TempOffsetOverlay.cs	108	translate	P1	Left / Right		左／右	
+5f20530c5b	TempOffsetOverlay.cs	111	internal-id	-	##rotation			
+1ec882a2c6	TempOffsetOverlay.cs	111	preserve	-	%.0f			
+432aa640cf	TempOffsetOverlay.cs	117	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉	
+54c3211fb9	TempOffsetOverlay.cs	122	internal-id	-	##pitch			
+0fc88e95bc	TempOffsetOverlay.cs	122	preserve	-	%.0f			
+7c1afa9178	TempOffsetOverlay.cs	128	translate	P1	Pitch		俯仰	
+f5cef0d604	TempOffsetOverlay.cs	132	internal-id	-	##roll			
+b61bbe29dc	TempOffsetOverlay.cs	132	preserve	-	%.0f			
+58b7b34ff4	TempOffsetOverlay.cs	138	translate	P1	Roll		翻滾	
+f289c8bd98	TempOffsetOverlay.cs	146	translate	P1	Reapply		重新套用	
+1a9931cb9d	TempOffsetOverlay.cs	146	translate	P1	Reapply Offset		重新套用偏移	
+7432ae9e60	TempOffsetOverlay.cs	153	translate	P1	Reset		重置	
+5b21bb1c05	TempOffsetOverlay.cs	153	translate	P1	Reset Offset		重置偏移	
+fb1cacf7b0	TempOffsetOverlay.cs	192	preserve	-	Simple Heels			plugin name
+5dcfee2ad8	Utility/SimpleJsonViewer.cs	28	preserve	-	{0}			
+afd686f321	Utility/SimpleJsonViewer.cs	30	preserve	-	{0}			
+4b917e6394	Utility/SimpleJsonViewer.cs	32	internal-id	-	obj_{0}			
+25e58aef2b	Utility/SimpleJsonViewer.cs	67	preserve	-	[{0}] {1}: {2}			
+75c1bd6c34	Utility/SimpleJsonViewer.cs	68	internal-id	-	popup_{0}			
+d6b00dfb97	Utility/SimpleJsonViewer.cs	69	translate	P1	Copy Value		複製數值	
+21d0964654	Utility/SimpleJsonViewer.cs	70	preserve	-	{0}			
+10af0a1501	Utility/SimpleJsonViewer.cs	83	preserve	-	{0}			
+9c8fb4e07a	Utility/SimpleJsonViewer.cs	86	preserve	-	{0}			
+741e27f0e8	Utility/SimpleJsonViewer.cs	93	preserve	-				
+f3f14945eb	Utility/SimpleJsonViewer.cs	95	preserve	-				
+a4d06a374a	Utility/SimpleJsonViewer.cs	97	preserve	-	{0}			

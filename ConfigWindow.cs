@@ -39,7 +39,7 @@ public class ConfigWindow : Window {
     private readonly Plugin plugin;
 
     private readonly Lazy<Dictionary<(ushort, ModelSlot), ShoeModel>> shoeModelList = new(() => {
-        var dict = new Dictionary<(ushort, ModelSlot), ShoeModel> { [(0, ModelSlot.Feet)] = new() { Id = 0, Name = "Smallclothes (Barefoot)" } };
+        var dict = new Dictionary<(ushort, ModelSlot), ShoeModel> { [(0, ModelSlot.Feet)] = new() { Id = 0, Name = Loc.T("Smallclothes (Barefoot)") } };
 
         foreach (var item in PluginService.Data.GetExcelSheet<Item>().Where(i => i.EquipSlotCategory.Value.Feet != 0)) {
             if (item.ItemUICategory.RowId is not (35 or 36 or 38)) continue;
@@ -145,10 +145,10 @@ public class ConfigWindow : Window {
         if (config.IdentifyAs.TryGetValue(PluginService.ClientState.LocalContentId, out var identity)) {
             highlightName = identity.Item1;
             highlightWorld = identity.Item2;
-            var worldName = PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(identity.Item2)?.Name.ExtractText() ?? $"UnknownWorld#{identity.Item2}";
-            ImGui.Text("Current Identity:");
+            var worldName = PluginService.Data.GetExcelSheet<World>().GetRowOrDefault(identity.Item2)?.Name.ExtractText() ?? Loc.F("UnknownWorld#{0}", identity.Item2);
+            ImGui.Text(Loc.T("Current Identity:"));
             ImGui.SameLine();
-            if (ImGui.SmallButton("Reset")) {
+            if (ImGui.SmallButton(Loc.T("Reset"))) {
                 config.IdentifyAs.Remove(PluginService.ClientState.LocalContentId);
             } else {
                 ImGui.Text($"\t{identity.Item1}\n\t\t@ {worldName}");
@@ -186,12 +186,12 @@ public class ConfigWindow : Window {
                     }
 
                     if (ImGui.IsItemHovered()) {
-                        ImGui.SetTooltip("Active Character");
+                        ImGui.SetTooltip(Loc.T("Active Character"));
                     }
                 }
                 
                 if (ImGui.BeginPopupContextItem(id)) {
-                    if (ImGui.Selectable($"Remove '{name} @ {world.Value.Name.ExtractText()}' from Config")) {
+                    if (ImGui.Selectable(Loc.F("Remove '{0} @ {1}' from Config", name, world.Value.Name.ExtractText()))) {
                         characters.Remove(name);
                         if (selectedCharacter == characterConfig) selectedCharacter = null;
                         if (characters.Count == 0) {
@@ -199,7 +199,7 @@ public class ConfigWindow : Window {
                         }
                     }
                     
-                    if (PluginService.ClientState.LocalContentId != 0 && ImGui.Selectable($"Identify as '{name} @ {world.Value.Name.ExtractText()}'")) {
+                    if (PluginService.ClientState.LocalContentId != 0 && ImGui.Selectable(Loc.F("Identify as '{0} @ {1}'", name, world.Value.Name.ExtractText()))) {
                         config.IdentifyAs[PluginService.ClientState.LocalContentId] = (name, world.Value.RowId);
                     }
 
@@ -211,7 +211,7 @@ public class ConfigWindow : Window {
         }
 
         if (Plugin.IsDebug && Plugin.IpcAssignedData.Count > 0) {
-            ImGui.TextDisabled("[DEBUG] IPC Assignments");
+            ImGui.TextDisabled(Loc.T("[DEBUG] IPC Assignments"));
             ImGuiExt.Separator();
 
             foreach (var (objectId, ipcCharacterConfig) in Plugin.IpcAssignedData) {
@@ -243,7 +243,7 @@ public class ConfigWindow : Window {
         }
 
         if (config.Groups.Count > 0) {
-            ImGui.TextDisabled($"Group Assignments");
+            ImGui.TextDisabled(Loc.T($"Group Assignments"));
             ImGuiExt.Separator();
             var arr = config.Groups.ToArray();
 
@@ -264,14 +264,14 @@ public class ConfigWindow : Window {
                 if (ImGui.BeginPopupContextItem($"{filterConfig.Label}##filterConfig_{i}")) {
                     if (config.Groups.Count > 1) {
                         if (i > 0) {
-                            if (ImGui.Selectable($"Move Up")) {
+                            if (ImGui.Selectable(Loc.T($"Move Up"))) {
                                 config.Groups.Remove(filterConfig);
                                 config.Groups.Insert(i - 1, filterConfig);
                             }
                         }
 
                         if (i < config.Groups.Count - 1) {
-                            if (ImGui.Selectable($"Move Down")) {
+                            if (ImGui.Selectable(Loc.T($"Move Down"))) {
                                 config.Groups.Remove(filterConfig);
                                 config.Groups.Insert(i + 1, filterConfig);
                             }
@@ -281,14 +281,14 @@ public class ConfigWindow : Window {
                     }
 
                     ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetColorU32(ImGui.GetIO().KeyShift ? ImGuiCol.Text : ImGuiCol.TextDisabled));
-                    if (ImGui.Selectable($"Delete group '{filterConfig.Label}'") && ImGui.GetIO().KeyShift) {
+                    if (ImGui.Selectable(Loc.F("Delete group '{0}'", filterConfig.Label)) && ImGui.GetIO().KeyShift) {
                         if (selectedGroup == filterConfig) selectedGroup = null;
                         config.Groups.Remove(filterConfig);
                     }
 
                     ImGui.PopStyleColor();
                     if (!ImGui.GetIO().KeyShift && ImGui.IsItemHovered()) {
-                        ImGui.SetTooltip("Hold SHIFT to delete.");
+                        ImGui.SetTooltip(Loc.T("Hold SHIFT to delete."));
                     }
 
                     ImGui.EndPopup();
@@ -300,16 +300,16 @@ public class ConfigWindow : Window {
     }
 
     private void ShowDebugInfo() {
-        if (Plugin.IsDebug && ImGui.TreeNode("DEBUG INFO")) {
+        if (Plugin.IsDebug && ImGui.TreeNode(Loc.T("DEBUG INFO"))) {
             try {
                 var activePlayer = PluginService.Objects.FirstOrDefault(t => t is IPlayerCharacter playerCharacter && playerCharacter.Name.TextValue == selectedName && playerCharacter.HomeWorld.RowId == selectedWorld);
 
                 if (activePlayer is not IPlayerCharacter pc) {
-                    ImGui.TextDisabled("Character is not currently in world.");
+                    ImGui.TextDisabled(Loc.T("Character is not currently in world."));
                     return;
                 }
 
-                ImGui.TextDisabled($"Character: {pc:X8}");
+                ImGui.TextDisabled(Loc.F("Character: {0:X8}", pc));
                 if (ImGui.IsItemClicked()) ImGui.SetClipboardText($"{pc.Address:X}");
 
                 unsafe {
@@ -318,57 +318,57 @@ public class ConfigWindow : Window {
                     Util.ShowStruct(character);
                     var realPosition = obj->Position;
                     if (obj->DrawObject == null) {
-                        ImGui.TextDisabled("Character is not currently being drawn.");
+                        ImGui.TextDisabled(Loc.T("Character is not currently being drawn."));
                         return;
                     }
 
                     var drawPosition = obj->DrawObject->Object.Position;
 
-                    ImGui.Text($"Actual Y Position: {realPosition.Y}");
-                    ImGui.Text($"Drawn Y Position: {drawPosition.Y}");
+                    ImGui.Text(Loc.F("Actual Y Position: {0}", realPosition.Y));
+                    ImGui.Text(Loc.F("Drawn Y Position: {0}", drawPosition.Y));
                     if (ImGui.IsItemClicked()) {
                         ImGui.SetClipboardText($"{(ulong)(&obj->DrawObject->Object.Position.Y):X}");
                     }
 
-                    ImGui.Text($"Active Offset: {drawPosition.Y - realPosition.Y}");
+                    ImGui.Text(Loc.F("Active Offset: {0}", drawPosition.Y - realPosition.Y));
                     // ImGui.Text($"Expected Offset: {plugin.GetOffset(obj)}");
 
-                    ImGui.Text($"Height: {obj->GetHeight()}");
-                    ImGui.Text($"Mode: {character->Mode}, {character->ModeParam}");
+                    ImGui.Text(Loc.F("Height: {0}", obj->GetHeight()));
+                    ImGui.Text(Loc.F("Mode: {0}, {1}", character->Mode, character->ModeParam));
 
-                    ImGui.Text($"Object Type: {obj->DrawObject->Object.GetObjectType()}");
+                    ImGui.Text(Loc.F("Object Type: {0}", obj->DrawObject->Object.GetObjectType()));
                     if (obj->DrawObject->Object.GetObjectType() == ObjectType.CharacterBase) {
                         var characterBase = (CharacterBase*)obj->DrawObject;
-                        ImGui.Text($"Model Type: {characterBase->GetModelType()}");
+                        ImGui.Text(Loc.F("Model Type: {0}", characterBase->GetModelType()));
                         if (characterBase->GetModelType() == CharacterBase.ModelType.Human) {
                             var human = (Human*)obj->DrawObject;
-                            ImGui.Text("Active Models:");
+                            ImGui.Text(Loc.T("Active Models:"));
                             ImGui.Indent();
-                            ImGui.Text("Top:");
+                            ImGui.Text(Loc.T("Top:"));
                             ImGui.Indent();
-                            ImGui.Text($"ID: {human->Top.Id}, {human->Top.Variant}");
-                            ImGui.Text($"Name: {GetModelName(human->Top.Id, ModelSlot.Top, true) ?? "Does not replace feet"}");
-                            ImGui.Text($"Path: {Plugin.GetModelPath(human, ModelSlot.Top)}");
+                            ImGui.Text(Loc.F("ID: {0}, {1}", human->Top.Id, human->Top.Variant));
+                            ImGui.Text(Loc.F("Name: {0}", GetModelName(human->Top.Id, ModelSlot.Top, true) ?? Loc.T("Does not replace feet")));
+                            ImGui.Text(Loc.F("Path: {0}", Plugin.GetModelPath(human, ModelSlot.Top) ?? string.Empty));
                             ImGui.Unindent();
-                            ImGui.Text("Legs:");
+                            ImGui.Text(Loc.T("Legs:"));
                             ImGui.Indent();
-                            ImGui.Text($"ID: {human->Legs.Id}, {human->Legs.Variant}");
-                            ImGui.Text($"Name: {GetModelName(human->Legs.Id, ModelSlot.Legs, true) ?? "Does not replace feet"}");
-                            ImGui.Text($"Path: {Plugin.GetModelPath(human, ModelSlot.Legs)}");
+                            ImGui.Text(Loc.F("ID: {0}, {1}", human->Legs.Id, human->Legs.Variant));
+                            ImGui.Text(Loc.F("Name: {0}", GetModelName(human->Legs.Id, ModelSlot.Legs, true) ?? Loc.T("Does not replace feet")));
+                            ImGui.Text(Loc.F("Path: {0}", Plugin.GetModelPath(human, ModelSlot.Legs) ?? string.Empty));
                             ImGui.Unindent();
-                            ImGui.Text("Feet:");
+                            ImGui.Text(Loc.T("Feet:"));
                             ImGui.Indent();
-                            ImGui.Text($"ID: {human->Feet.Id}, {human->Feet.Variant}");
-                            ImGui.Text($"Name: {GetModelName(human->Feet.Id, ModelSlot.Feet)}");
-                            ImGui.Text($"Path: {Plugin.GetModelPath(human, ModelSlot.Feet)}");
+                            ImGui.Text(Loc.F("ID: {0}, {1}", human->Feet.Id, human->Feet.Variant));
+                            ImGui.Text(Loc.F("Name: {0}", GetModelName(human->Feet.Id, ModelSlot.Feet) ?? string.Empty));
+                            ImGui.Text(Loc.F("Path: {0}", Plugin.GetModelPath(human, ModelSlot.Feet) ?? string.Empty));
                             ImGui.Unindent();
 
                             ImGui.Unindent();
                         } else {
-                            ImGui.TextDisabled("Player is not a 'Human'");
+                            ImGui.TextDisabled(Loc.T("Player is not a 'Human'"));
                         }
                     } else {
-                        ImGui.TextDisabled("Player is not a 'Character'");
+                        ImGui.TextDisabled(Loc.T("Player is not a 'Character'"));
                     }
                 }
             } finally {
@@ -390,7 +390,7 @@ public class ConfigWindow : Window {
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.DalamudRed * new Vector4(1, 1, 1, 0.3f));
             ImGui.PushStyleColor(ImGuiCol.ButtonActive, ImGuiColors.DalamudRed * new Vector4(1, 1, 1, 0.3f));
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGuiColors.DalamudRed * new Vector4(1, 1, 1, 0.3f));
-            ImGui.Button($"{plugin.Name} is currently disabled. No offsets will be applied.", new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
+            ImGui.Button(Loc.F("{0} is currently disabled. No offsets will be applied.", plugin.Name), new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
             ImGui.PopStyleColor(3);
         }
 
@@ -420,7 +420,7 @@ public class ConfigWindow : Window {
                     }
                 }
 
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add current character");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add current character"));
 
                 ImGui.SameLine();
                 if (ImGuiComponents.IconButton(FontAwesomeIcon.DotCircle)) {
@@ -429,7 +429,7 @@ public class ConfigWindow : Window {
                     }
                 }
 
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add targeted character");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add targeted character"));
                 ImGui.SameLine();
             }
 
@@ -445,7 +445,7 @@ public class ConfigWindow : Window {
                 }
             }
 
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Create new group assignment");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Create new group assignment"));
             ImGui.SameLine();
 
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Cog)) {
@@ -457,7 +457,7 @@ public class ConfigWindow : Window {
                 selectedGroup = null;
             }
 
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Plugin Options");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Plugin Options"));
             ImGui.SameLine();
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Save)) { 
                 Plugin.SaveConfig();
@@ -465,9 +465,9 @@ public class ConfigWindow : Window {
 
             if (ImGui.IsItemHovered()) {
                 using (ImRaii.Tooltip()) {
-                    ImGui.Text("Manually Save Plugin Config");
+                    ImGui.Text(Loc.T("Manually Save Plugin Config"));
                     ImGui.Separator();
-                    ImGui.Text("This should not be necessary, but it might\nhelp in certain circumstances.");
+                    ImGui.Text(Loc.T("This should not be necessary, but it might\nhelp in certain circumstances."));
                 }
             }
 
@@ -476,12 +476,12 @@ public class ConfigWindow : Window {
             if (!config.HideKofi) {
                 ImGui.SameLine();
                 if (kofiButtonOffset > 0) ImGui.SetCursorPosX(MathF.Max(ImGui.GetCursorPosX(), charaListPos - kofiButtonOffset + ImGui.GetStyle().WindowPadding.X));
-                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Coffee, "Support", new Vector4(1, 0.35f, 0.35f, 1f), new Vector4(1, 0.35f, 0.35f, 0.9f), new Vector4(1, 0.35f, 0.35f, 75f))) {
+                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Coffee, Loc.T("Support"), new Vector4(1, 0.35f, 0.35f, 1f), new Vector4(1, 0.35f, 0.35f, 0.9f), new Vector4(1, 0.35f, 0.35f, 75f))) {
                     Util.OpenLink("https://ko-fi.com/Caraxi");
                 }
 
                 if (ImGui.IsItemHovered()) {
-                    ImGui.SetTooltip("Support on Ko-fi");
+                    ImGui.SetTooltip(Loc.T("Support on Ko-fi"));
                 }
 
                 kofiButtonOffset = ImGui.GetItemRectSize().X;
@@ -495,27 +495,27 @@ public class ConfigWindow : Window {
                 ShowDebugInfo();
                 DrawCharacterView(selectedCharacter);
             } else if (selectedGroup != null) {
-                if (ImGui.Checkbox($"Enable Offsets for Group", ref selectedGroup.Enabled)) {
+                if (ImGui.Checkbox(Loc.T($"Enable Offsets for Group"), ref selectedGroup.Enabled)) {
                     Plugin.RequestUpdateAll();
                 }
 
                 if (selectedGroup is { Enabled: false }) {
                     ImGui.SameLine();
-                    ImGui.TextColored(ImGuiColors.DalamudRed, "This config is disabled.");
+                    ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("This config is disabled."));
                 }
 
-                ImGui.InputText("Group Label", ref selectedGroup.Label, 50);
+                ImGui.InputText(Loc.T("Group Label"), ref selectedGroup.Label, 50);
                 ImGuiExt.Separator();
-                ImGui.Text("Apply group to characters using:");
+                ImGui.Text(Loc.T("Apply group to characters using:"));
                 ImGui.Indent();
 
-                if (ImGui.Checkbox("Masculine Model", ref selectedGroup.MatchMasculine)) {
+                if (ImGui.Checkbox(Loc.T("Masculine Model"), ref selectedGroup.MatchMasculine)) {
                     if (selectedGroup is { MatchFeminine: false, MatchMasculine: false }) {
                         selectedGroup.MatchFeminine = true;
                     }
                 }
 
-                if (ImGui.Checkbox("Feminine Model", ref selectedGroup.MatchFeminine)) {
+                if (ImGui.Checkbox(Loc.T("Feminine Model"), ref selectedGroup.MatchFeminine)) {
                     if (selectedGroup is { MatchFeminine: false, MatchMasculine: false }) {
                         selectedGroup.MatchMasculine = true;
                     }
@@ -523,11 +523,11 @@ public class ConfigWindow : Window {
 
                 ImGui.Unindent();
 
-                ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(selectedGroup.Clans.Count == 0 ? ImGui.GetColorU32(ImGuiCol.TextDisabled) : ImGui.GetColorU32(ImGuiCol.Text)), "Apply group to characters of the clans:");
+                ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(selectedGroup.Clans.Count == 0 ? ImGui.GetColorU32(ImGuiCol.TextDisabled) : ImGui.GetColorU32(ImGuiCol.Text)), Loc.T("Apply group to characters of the clans:"));
 
                 if (selectedGroup.Clans.Count == 0) {
                     ImGui.SameLine();
-                    ImGuiComponents.HelpMarker($"This group will apply to all characters{(selectedGroup.MatchFeminine && selectedGroup.MatchMasculine ? "" : selectedGroup.MatchFeminine ? " using a feminine model" : " using a masculine model")} as no clan is selected.");
+                    ImGuiComponents.HelpMarker(Loc.F("This group will apply to all characters{0} as no clan is selected.", selectedGroup.MatchFeminine && selectedGroup.MatchMasculine ? "" : selectedGroup.MatchFeminine ? Loc.T(" using a feminine model") : Loc.T(" using a masculine model")));
                 }
 
                 ImGui.Indent();
@@ -556,7 +556,7 @@ public class ConfigWindow : Window {
 
                 ImGui.Unindent();
 
-                if (ImGui.CollapsingHeader("Name Matching")) {
+                if (ImGui.CollapsingHeader(Loc.T("Name Matching"))) {
                     var nameMatchCharacter = -1;
                     foreach (var c in selectedGroup.Characters.ToArray()) {
                         ImGui.PushID($"group_character_{++nameMatchCharacter}");
@@ -566,7 +566,7 @@ public class ConfigWindow : Window {
 
                         ImGui.SameLine();
                         ImGui.SetNextItemWidth(ImGuiHelpers.GlobalScale * 140);
-                        if (ImGui.BeginCombo("##world", c.World == ushort.MaxValue ? "Non Player" : PluginService.Data.GetExcelSheet<World>()?.GetRowOrDefault(c.World)?.Name.ExtractText() ?? $"World#{c.World}", ImGuiComboFlags.HeightLargest)) {
+                        if (ImGui.BeginCombo("##world", c.World == ushort.MaxValue ? Loc.T("Non Player") : PluginService.Data.GetExcelSheet<World>()?.GetRowOrDefault(c.World)?.Name.ExtractText() ?? $"World#{c.World}", ImGuiComboFlags.HeightLargest)) {
                             var appearing = ImGui.IsWindowAppearing();
 
                             if (appearing) {
@@ -575,7 +575,7 @@ public class ConfigWindow : Window {
                             }
 
                             ImGui.SetNextItemWidth(ImGuiHelpers.GlobalScale * 140);
-                            ImGui.InputTextWithHint("##search", "Search...", ref groupNameMatchingWorldSearch, 25);
+                            ImGui.InputTextWithHint("##search", Loc.T("Search..."), ref groupNameMatchingWorldSearch, 25);
                             var s = ImGui.GetItemRectSize();
                             ImGuiExt.Separator();
 
@@ -604,7 +604,7 @@ public class ConfigWindow : Window {
                                     }
                                 }
 
-                                World("Non Player", ushort.MaxValue);
+                                World(Loc.T("Non Player"), ushort.MaxValue);
                                 foreach (var w in PluginService.Data.GetExcelSheet<World>()!.Where(w => w.IsPlayerWorld()).OrderBy(w => w.DataCenter.Value.Name.ExtractText()).ThenBy(w => w.Name.ExtractText())) {
                                     World(w.Name.ExtractText(), w.RowId, w.DataCenter.Value);
                                 }
@@ -641,7 +641,7 @@ public class ConfigWindow : Window {
                             }
                         }
 
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add current character");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add current character"));
 
                         ImGui.SameLine();
                         if (ImGuiComponents.IconButton(FontAwesomeIcon.DotCircle)) {
@@ -654,7 +654,7 @@ public class ConfigWindow : Window {
                             }
                         }
 
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Add targeted character");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Loc.T("Add targeted character"));
                         ImGui.SameLine();
                     }
                     
@@ -666,31 +666,31 @@ public class ConfigWindow : Window {
             } else {
                 var changelogVisible = Changelog.Show(config);
 
-                ImGui.Text("SimpleHeels Options");
+                ImGui.Text(Loc.T("SimpleHeels Options"));
 
                 if (!changelogVisible) {
                     ImGui.SameLine();
-                    ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize("changelogs").X - ImGui.GetStyle().FramePadding.X * 2);
-                    if (ImGui.SmallButton("changelogs")) {
+                    ImGui.SetCursorPosX(ImGui.GetContentRegionMax().X - ImGui.CalcTextSize(Loc.T("changelogs")).X - ImGui.GetStyle().FramePadding.X * 2);
+                    if (ImGui.SmallButton(Loc.T("changelogs"))) {
                         config.DismissedChangelog = 0f;
                     }
                 }
 
                 ImGuiExt.Separator();
 
-                if (ImGui.Checkbox("Enabled", ref config.Enabled)) {
+                if (ImGui.Checkbox(Loc.T("Enabled"), ref config.Enabled)) {
                     Plugin.RequestUpdateAll();
                 }
 
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Can be toggled using commands:\n\t/heels toggle\n\t/heels enable\n\t/heels disable");
-                ImGui.Checkbox("Hide Ko-fi Support button", ref config.HideKofi);
-                if (ImGui.Checkbox("Use model assigned offsets", ref config.UseModelOffsets)) {
+                ImGuiComponents.HelpMarker(Loc.T("Can be toggled using commands:\n\t/heels toggle\n\t/heels enable\n\t/heels disable"));
+                ImGui.Checkbox(Loc.T("Hide Ko-fi Support button"), ref config.HideKofi);
+                if (ImGui.Checkbox(Loc.T("Use model assigned offsets"), ref config.UseModelOffsets)) {
                     Plugin.RequestUpdateAll();
                 }
 
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Allows mod developers to assign an offset to a modded item.\nClick this for more information.");
+                ImGuiComponents.HelpMarker(Loc.T("Allows mod developers to assign an offset to a modded item.\nClick this for more information."));
                 if (ImGui.IsItemClicked()) {
                     Util.OpenLink("https://github.com/Caraxi/SimpleHeels/blob/master/modguide.md");
                 }
@@ -699,58 +699,58 @@ public class ConfigWindow : Window {
                     ImGui.SameLine();
                     ImGui.Dummy(new Vector2(15, 1) * ImGuiHelpers.GlobalScale);
                     ImGui.SameLine();
-                    ImGui.Checkbox("Enable 'Copy Attribute' button for model offsets.", ref config.CopyAttributeButton);
+                    ImGui.Checkbox(Loc.T("Enable 'Copy Attribute' button for model offsets."), ref config.CopyAttributeButton);
                 }
 
-                ImGui.Checkbox("Apply offsets to minions", ref config.ApplyToMinions);
+                ImGui.Checkbox(Loc.T("Apply offsets to minions"), ref config.ApplyToMinions);
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Allows group offsets to be applied to minions.\nThis only functions if the minion has been converted to a human using another plugin such as Glamourer.\nEmote offsets and syncing will not function on minions.");
+                ImGuiComponents.HelpMarker(Loc.T("Allows group offsets to be applied to minions.\nThis only functions if the minion has been converted to a human using another plugin such as Glamourer.\nEmote offsets and syncing will not function on minions."));
 
-                ImGui.Checkbox("Share static minion positions", ref config.ApplyStaticMinionPositions);
+                ImGui.Checkbox(Loc.T("Share static minion positions"), ref config.ApplyStaticMinionPositions);
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Allows the sending and recieving of static minion positions when syncing your offset with Mare.\nThis option must be enabled on both sides to have an effect on position.\nOnly works on minions that do not move, such as the Plush Cushion and Wanderers Campfire");
+                ImGuiComponents.HelpMarker(Loc.T("Allows the sending and recieving of static minion positions when syncing your offset with Mare.\nThis option must be enabled on both sides to have an effect on position.\nOnly works on minions that do not move, such as the Plush Cushion and Wanderers Campfire"));
 
-                ImGui.Checkbox("Enable Gizmo for Minion Positions", ref config.MinionGizmo);
+                ImGui.Checkbox(Loc.T("Enable Gizmo for Minion Positions"), ref config.MinionGizmo);
                 ImGui.SameLine();
 
-                ImGui.TextDisabled("Gizmo will be displayed while the temp offset window is open, and the");
+                ImGui.TextDisabled(Loc.T("Gizmo will be displayed while the temp offset window is open, and the"));
                 ImGui.SameLine();
                 if (HotkeyHelper.DrawHotkeyConfigEditor("##MinionGizmoDisplayHotkey", config.MinionGizmoHotkey, out var newMinionGizmoHotkey)) {
                     config.MinionGizmoHotkey = newMinionGizmoHotkey;
                 }
                 ImGui.SameLine();
-                ImGui.TextDisabled("binding is held.");
+                ImGui.TextDisabled(Loc.T("binding is held."));
                 
-                ImGui.Checkbox("Use precise positioning for emotes", ref config.UsePrecisePositioning);
+                ImGui.Checkbox(Loc.T("Use precise positioning for emotes"), ref config.UsePrecisePositioning);
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Adjusts offsets of other players to better match the position they see themself in.\n\nBy default, the game does not have a good deal of precision in showing where other players are, this option helps line up emotes that aren't bound to a chair or bed.");
+                ImGuiComponents.HelpMarker(Loc.T("Adjusts offsets of other players to better match the position they see themself in.\n\nBy default, the game does not have a good deal of precision in showing where other players are, this option helps line up emotes that aren't bound to a chair or bed."));
                 
-                ImGui.Checkbox("Prefer model paths when creating new entries", ref config.PreferModelPath);
+                ImGui.Checkbox(Loc.T("Prefer model paths when creating new entries"), ref config.PreferModelPath);
 
-                ImGui.Checkbox("Show Plus/Minus buttons for offset adjustments", ref config.ShowPlusMinusButtons);
+                ImGui.Checkbox(Loc.T("Show Plus/Minus buttons for offset adjustments"), ref config.ShowPlusMinusButtons);
                 using (ImRaii.Disabled(!config.ShowPlusMinusButtons))
                 using (ImRaii.PushIndent()) {
                     ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
-                    ImGui.SliderFloat("Plus/Minus Button Delta", ref config.PlusMinusDelta, 0.0001f, 0.01f, "%.4f", ImGuiSliderFlags.AlwaysClamp);
+                    ImGui.SliderFloat(Loc.T("Plus/Minus Button Delta"), ref config.PlusMinusDelta, 0.0001f, 0.01f, "%.4f", ImGuiSliderFlags.AlwaysClamp);
                 }
 
-                ImGui.Checkbox("SHIFT + Right click offset inputs to reset values", ref config.RightClickResetValue);
-                ImGui.Checkbox("Show character Rename and Copy UI", ref config.ShowCopyUi);
+                ImGui.Checkbox(Loc.T("SHIFT + Right click offset inputs to reset values"), ref config.RightClickResetValue);
+                ImGui.Checkbox(Loc.T("Show character Rename and Copy UI"), ref config.ShowCopyUi);
 
                 ImGuiExt.Separator();
-                ImGui.Text("Bypass Dalamud's plugin UI hiding:");
+                ImGui.Text(Loc.T("Bypass Dalamud's plugin UI hiding:"));
                 ImGui.Indent();
-                if (ImGui.Checkbox("In GPose", ref config.ConfigInGpose)) {
+                if (ImGui.Checkbox(Loc.T("In GPose"), ref config.ConfigInGpose)) {
                     PluginService.PluginInterface.UiBuilder.DisableGposeUiHide = config.ConfigInGpose;
                 }
 
-                if (ImGui.Checkbox("In Cutscene", ref config.ConfigInCutscene)) {
+                if (ImGui.Checkbox(Loc.T("In Cutscene"), ref config.ConfigInCutscene)) {
                     PluginService.PluginInterface.UiBuilder.DisableCutsceneUiHide = config.ConfigInCutscene;
                 }
 
                 ImGui.Unindent();
                 ImGuiExt.Separator();
-                ImGui.Text("Temporary Offsets");
+                ImGui.Text(Loc.T("Temporary Offsets"));
                 ImGui.SameLine();
                 using (ImRaii.PushFont(UiBuilder.IconFont)) {
                     ImGui.TextColored(ImGuiColors.DalamudWhite, FontAwesomeIcon.InfoCircle.ToIconString());
@@ -760,38 +760,38 @@ public class ConfigWindow : Window {
                     
                     ImGui.BeginTooltip();
                     
-                    ImGui.TextWrapped("Temporary Offsets allow adjusting your current offset without permanently changing the config. Offsets will automatically be reset when you begin or end a looped emote, or if manually reset with the 'Reset Offset' button.");
+                    ImGui.TextWrapped(Loc.T("Temporary Offsets allow adjusting your current offset without permanently changing the config. Offsets will automatically be reset when you begin or end a looped emote, or if manually reset with the 'Reset Offset' button."));
                     ImGuiHelpers.ScaledDummy(350, 1);
                     ImGui.EndTooltip();
                 }
                 
                 using (ImRaii.PushIndent())
                 using (ImRaii.PushId("TempOffsets")) {
-                    ImGui.Checkbox("Show Editing Window", ref config.TempOffsetWindowOpen);
+                    ImGui.Checkbox(Loc.T("Show Editing Window"), ref config.TempOffsetWindowOpen);
                     ImGui.SameLine();
-                    ImGui.TextDisabled("Toggle with command");
+                    ImGui.TextDisabled(Loc.T("Toggle with command"));
                     ImGui.SameLine();
                     ImGui.TextColored(ImGuiColors.DalamudViolet, "/heels temp");
-                    ImGui.Checkbox("Show Tooltips", ref config.TempOffsetWindowTooltips);
-                    ImGui.Checkbox("Lock Window", ref config.TempOffsetWindowLock);
-                    ImGui.Checkbox("Restrict window to FFXIV Window", ref config.TempOffsetWindowLockInViewport);
+                    ImGui.Checkbox(Loc.T("Show Tooltips"), ref config.TempOffsetWindowTooltips);
+                    ImGui.Checkbox(Loc.T("Lock Window"), ref config.TempOffsetWindowLock);
+                    ImGui.Checkbox(Loc.T("Restrict window to FFXIV Window"), ref config.TempOffsetWindowLockInViewport);
                     using (ImRaii.Disabled(config.TempOffsetWindowLock == false)) {
-                        ImGui.Checkbox("Transparent", ref config.TempOffsetWindowTransparent);
+                        ImGui.Checkbox(Loc.T("Transparent"), ref config.TempOffsetWindowTransparent);
                     }
 
-                    ImGui.Checkbox("Show Plus/Minus Buttons", ref config.TempOffsetWindowPlusMinus);
-                    ImGui.Checkbox("Enable Pitch/Roll", ref config.TempOffsetPitchRoll);
+                    ImGui.Checkbox(Loc.T("Show Plus/Minus Buttons"), ref config.TempOffsetWindowPlusMinus);
+                    ImGui.Checkbox(Loc.T("Enable Pitch/Roll"), ref config.TempOffsetPitchRoll);
                     
-                    ImGui.Checkbox("Show Gizmo", ref config.TempOffsetShowGizmo);
+                    ImGui.Checkbox(Loc.T("Show Gizmo"), ref config.TempOffsetShowGizmo);
                     ImGui.SameLine();
 
-                    ImGui.TextDisabled("Gizmo will be displayed while the temp offset window is open, and the");
+                    ImGui.TextDisabled(Loc.T("Gizmo will be displayed while the temp offset window is open, and the"));
                     ImGui.SameLine();
                     if (HotkeyHelper.DrawHotkeyConfigEditor("##GizmoDisplayHotkey", config.TempOffsetGizmoHotkey, out var newHotkey)) {
                         config.TempOffsetGizmoHotkey = newHotkey;
                     }
                     ImGui.SameLine();
-                    ImGui.TextDisabled("binding is held.");
+                    ImGui.TextDisabled(Loc.T("binding is held."));
                     
                 }
                 
@@ -809,7 +809,7 @@ public class ConfigWindow : Window {
                     
                     ImGui.BeginTooltip();
                     
-                    ImGui.TextWrapped("TODO: Live Posing Help");
+                    ImGui.TextWrapped(Loc.T("TODO: Live Posing Help"));
                     ImGuiHelpers.ScaledDummy(350, 1);
                     ImGui.EndTooltip();
                 }
@@ -817,7 +817,7 @@ public class ConfigWindow : Window {
                 using (ImRaii.PushIndent())
                 using (ImRaii.PushId("LivePoseConfig")) {
 
-                    if (ImGui.Checkbox("Enable LivePose", ref config.LivePoseEnabled)) {
+                    if (ImGui.Checkbox(Loc.T("Enable LivePose"), ref config.LivePoseEnabled)) {
                         plugin.SetupLivePose();
                     }
                 }
@@ -830,15 +830,15 @@ public class ConfigWindow : Window {
                 
 
 #if DEBUG
-                ImGui.Checkbox("[DEBUG] Open config window on startup", ref config.DebugOpenOnStartup);
+                ImGui.Checkbox(Loc.T("[DEBUG] Open config window on startup"), ref config.DebugOpenOnStartup);
 #endif
 
                 if (Plugin.IsDebug) {
-                    if (ImGui.TreeNode("DEBUG")) {
+                    if (ImGui.TreeNode(Loc.T("DEBUG"))) {
                         
                         ImGui.Text($"Dalamud: {Util.GetGitHash()}- ClientStructs: {FFXIVClientStructs.ThisAssembly.Git.Commit}[{FFXIVClientStructs.ThisAssembly.Git.Commits}]");
                         
-                        ImGui.Text("Last Reported Data:");
+                        ImGui.Text(Loc.T("Last Reported Data:"));
                         ImGui.Indent();
                         ImGui.Text(ApiProvider.LastReportedData);
                         ImGui.Unindent();
@@ -846,7 +846,7 @@ public class ConfigWindow : Window {
                         ImGui.TreePop();
                     }
 
-                    if (ImGui.TreeNode("PERFORMANCE")) {
+                    if (ImGui.TreeNode(Loc.T("PERFORMANCE"))) {
                         PerformanceMonitors.DrawTable();
                         ImGui.TreePop();
                     }
@@ -866,11 +866,11 @@ public class ConfigWindow : Window {
         if (mdlEditorException != null) {
             ImGui.TextColored(ImGuiColors.DalamudRed, $"{mdlEditorException}");
         } else {
-            ImGui.TextWrapped("This is a very simple editor that allows setting the offset for a mdl file.");
+            ImGui.TextWrapped(Loc.T("This is a very simple editor that allows setting the offset for a mdl file."));
             ImGui.Spacing();
-            ImGui.Text("- Select a file");
-            ImGui.Text("- Set Offset");
-            ImGui.Text("- Save the modified file");
+            ImGui.Text(Loc.T("- Select a file"));
+            ImGui.Text(Loc.T("- Set Offset"));
+            ImGui.Text(Loc.T("- Save the modified file"));
             ImGui.Spacing();
 
             if (loadedFile != null) {
@@ -879,28 +879,28 @@ public class ConfigWindow : Window {
                 ImGui.InputText("##loadedFile", ref loadedFilePath, 2048, ImGuiInputTextFlags.ReadOnly);
                 var s = ImGui.GetItemRectSize();
                 ImGui.SameLine();
-                ImGui.Text("Loaded File");
-                ImGui.Checkbox("Use TexTools safe attribute", ref useTextoolSafeAttribute);
+                ImGui.Text(Loc.T("Loaded File"));
+                ImGui.Checkbox(Loc.T("Use TexTools safe attribute"), ref useTextoolSafeAttribute);
 
-                ImGuiExt.FloatEditor("Heels Offset", ref mdlEditorOffset, 0.001f, -1, 1, "%.5f", ImGuiSliderFlags.AlwaysClamp);
+                ImGuiExt.FloatEditor(Loc.T("Heels Offset"), ref mdlEditorOffset, 0.001f, -1, 1, "%.5f", ImGuiSliderFlags.AlwaysClamp);
                 var offset = attributes.FirstOrDefault(a => a.Length > 13 && a.StartsWith("heels_offset") && a[12] is '_' or '=');
                 if (offset == null) {
-                    ImGui.Text("Model has no offset assigned.");
+                    ImGui.Text(Loc.T("Model has no offset assigned."));
                 } else if (offset[12] == '_') {
                     var str = offset[13..].Replace("n_", "-").Replace('a', '0').Replace('b', '1').Replace('c', '2').Replace('d', '3').Replace('e', '4').Replace('f', '5').Replace('g', '6').Replace('h', '7').Replace('i', '8').Replace('j', '9').Replace('_', '.');
-                    ImGui.Text($"Current Offset: {str}");
+                    ImGui.Text(Loc.F("Current Offset: {0}", str));
                 } else {
-                    ImGui.Text($"Current Offset: {offset[13..]}");
+                    ImGui.Text(Loc.F("Current Offset: {0}", offset[13..]));
                 }
 
-                if (ImGui.Button("Save MDL File")) {
+                if (ImGui.Button(Loc.T("Save MDL File"))) {
                     if (_fileDialogManager == null) {
                         _fileDialogManager = new FileDialogManager();
                         PluginService.PluginInterface.UiBuilder.Draw += _fileDialogManager.Draw;
                     }
 
                     try {
-                        _fileDialogManager.SaveFileDialog("Save MDL File...", "MDL File{.mdl}", "output.mdl", ".mdl", (b, files) => {
+                        _fileDialogManager.SaveFileDialog(Loc.T("Save MDL File..."), "MDL File{.mdl}", "output.mdl", ".mdl", (b, files) => {
                             attributes.RemoveAll(a => a.StartsWith("heels_offset"));
                             if (useTextoolSafeAttribute) {
                                 var valueStr = mdlEditorOffset.ToString(CultureInfo.InvariantCulture).Replace("-", "n_").Replace(".", "_").Replace("0", "a").Replace("1", "b").Replace("2", "c").Replace("3", "d").Replace("4", "e").Replace("5", "f").Replace("6", "g").Replace("7", "h").Replace("8", "i").Replace("9", "j");
@@ -920,18 +920,18 @@ public class ConfigWindow : Window {
                     }
                 }
 
-                if (ImGui.Button("Cancel")) {
+                if (ImGui.Button(Loc.T("Cancel"))) {
                     loadedFile = null;
                 }
             } else {
-                if (ImGui.Button("Select MDL File")) {
+                if (ImGui.Button(Loc.T("Select MDL File"))) {
                     if (_fileDialogManager == null) {
                         _fileDialogManager = new FileDialogManager();
                         PluginService.PluginInterface.UiBuilder.Draw += _fileDialogManager.Draw;
                     }
 
                     try {
-                        _fileDialogManager.OpenFileDialog("Select MDL File...", "MDL File{.mdl}", (b, files) => {
+                        _fileDialogManager.OpenFileDialog(Loc.T("Select MDL File..."), "MDL File{.mdl}", (b, files) => {
                             if (files.Count != 1) return;
                             loadedFilePath = files[0];
                             PluginService.Log.Info($"Loading MDL: {loadedFilePath}");
@@ -985,9 +985,9 @@ public class ConfigWindow : Window {
                 activeCharacterAsCharacter = (Character*)activeCharacter;
                 activeHeelConfig = characterConfig.GetFirstMatch(activeCharacterAsCharacter);
                 if (target is IPlayerCharacter pc) {
-                    ImGui.TextDisabled($"Preview displays based on {target.Name.TextValue} ({pc.HomeWorld.Value.Name.ExtractText()})");
+                    ImGui.TextDisabled(Loc.F("Preview displays based on {0} ({1})", target.Name.TextValue, pc.HomeWorld.Value.Name.ExtractText()));
                 } else {
-                    ImGui.TextDisabled($"Preview displays based on {target.Name.TextValue} (NPC)");
+                    ImGui.TextDisabled(Loc.F("Preview displays based on {0} (NPC)", target.Name.TextValue));
                 }
 
                 Plugin.RequestUpdateAll();
@@ -1007,10 +1007,10 @@ public class ConfigWindow : Window {
         }
 
         if (characterConfig is IpcCharacterConfig) {
-            ImGui.TextColored(ImGuiColors.DalamudYellow, "This character's config has been assigned by another plugin.");
+            ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.T("This character's config has been assigned by another plugin."));
             if (Plugin.IsDebug && activeCharacter != null) {
                 ImGui.SameLine();
-                if (ImGui.SmallButton("Clear IPC")) {
+                if (ImGui.SmallButton(Loc.T("Clear IPC"))) {
                     Plugin.IpcAssignedData.Remove(activeCharacter->EntityId);
                     selectedCharacter = null;
                     selectedWorld = 0;
@@ -1021,9 +1021,9 @@ public class ConfigWindow : Window {
         }
 
         if (characterConfig is not IpcCharacterConfig && config.ShowCopyUi && newWorld != 0) {
-            ImGui.InputText("Character Name", ref newName, 64);
+            ImGui.InputText(Loc.T("Character Name"), ref newName, 64);
             var worldName = PluginService.Data.GetExcelSheet<World>()!.GetRow(newWorld)!.Name.ToDalamudString().TextValue;
-            if (ImGui.BeginCombo("World", worldName)) {
+            if (ImGui.BeginCombo(Loc.T("World"), worldName)) {
                 var lastDc = string.Empty;
                 foreach (var world in PluginService.Data.GetExcelSheet<World>()!.Where(w => w.IsPlayerWorld()).OrderBy(w => w.DataCenter.Value.Name.ExtractText() ?? string.Empty).ThenBy(w => w.Name.ToDalamudString().TextValue, StringComparer.OrdinalIgnoreCase)) {
                     if (lastDc != world.DataCenter.Value.Name.ExtractText()) {
@@ -1040,7 +1040,7 @@ public class ConfigWindow : Window {
             }
 
             using (ImRaii.Disabled(!ImGui.GetIO().KeyShift)) {
-                if (ImGui.Button("Create Group") && selectedCharacter != null) {
+                if (ImGui.Button(Loc.T("Create Group")) && selectedCharacter != null) {
                     if (new GroupConfig { Label = $"Group from {selectedName}@{worldName}", HeelsConfig = selectedCharacter.HeelsConfig, EmoteConfigs = selectedCharacter.EmoteConfigs, Enabled = false }.Initialize() is GroupConfig group) {
                         var copy = JsonConvert.DeserializeObject<GroupConfig>(JsonConvert.SerializeObject(group));
                         if (copy != null) {
@@ -1055,7 +1055,7 @@ public class ConfigWindow : Window {
             }
 
             if (!ImGui.GetIO().KeyShift && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
-                ImGui.SetTooltip("Hold SHIFT\n\nCreates a new Group Assignment from this character's config.");
+                ImGui.SetTooltip(Loc.T("Hold SHIFT\n\nCreates a new Group Assignment from this character's config."));
             }
 
             ImGui.SameLine();
@@ -1064,7 +1064,7 @@ public class ConfigWindow : Window {
                 var newAlreadyExists = config.WorldCharacterDictionary.ContainsKey(newWorld) && config.WorldCharacterDictionary[newWorld].ContainsKey(newName);
 
                 using (ImRaii.Disabled(isModified == false || newAlreadyExists)) {
-                    if (ImGui.Button("Rename Character Config")) {
+                    if (ImGui.Button(Loc.T("Rename Character Config"))) {
                         if (selectedCharacter != null && config.TryAddCharacter(newName, newWorld)) {
                             config.WorldCharacterDictionary[newWorld][newName] = selectedCharacter;
                             config.WorldCharacterDictionary[selectedWorld].Remove(selectedName);
@@ -1082,7 +1082,7 @@ public class ConfigWindow : Window {
 
                 ImGui.SameLine();
                 using (ImRaii.Disabled(isModified == false || newAlreadyExists)) {
-                    if (ImGui.Button("Copy Character Config")) {
+                    if (ImGui.Button(Loc.T("Copy Character Config"))) {
                         if (config.TryAddCharacter(newName, newWorld)) {
                             var j = JsonConvert.SerializeObject(selectedCharacter);
                             config.WorldCharacterDictionary[newWorld][newName] = (JsonConvert.DeserializeObject<CharacterConfig>(j) ?? new CharacterConfig()).Initialize();
@@ -1092,18 +1092,18 @@ public class ConfigWindow : Window {
 
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) || moveHovered) {
                     using (ImRaii.Tooltip()) {
-                        ImGui.Text(moveHovered ? "Change which character this character configuration is assigned to." : "Copy this character config to another character.");
+                        ImGui.Text(moveHovered ? Loc.T("Change which character this character configuration is assigned to.") : Loc.T("Copy this character config to another character."));
                         if (!isModified) {
-                            ImGui.TextColored(ImGuiColors.DalamudYellow, "Change the name or world in the boxes above.");
+                            ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.T("Change the name or world in the boxes above."));
                         } else if (newAlreadyExists) {
-                            ImGui.TextColored(ImGuiColors.DalamudOrange, "The new character already has a configuration.");
+                            ImGui.TextColored(ImGuiColors.DalamudOrange, Loc.T("The new character already has a configuration."));
                         }
                     }
                 }
 
                 if (isModified && newAlreadyExists) {
                     ImGui.SameLine();
-                    ImGui.TextDisabled("Character already exists in config.");
+                    ImGui.TextDisabled(Loc.T("Character already exists in config."));
                 }
             }
 
@@ -1117,7 +1117,7 @@ public class ConfigWindow : Window {
             ImGui.Text(FontAwesomeIcon.ExclamationTriangle.ToIconString());
             ImGui.PopFont();
             ImGui.SameLine();
-            ImGui.TextWrapped("All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets.");
+            ImGui.TextWrapped(Loc.T("All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets."));
             ImGui.PopStyleColor();
             ImGui.EndGroup();
 
@@ -1136,8 +1136,8 @@ public class ConfigWindow : Window {
                     ImGui.PushStyleColor(ImGuiCol.ButtonActive, ImGuiColors.DalamudRed * new Vector4(1, 1, 1, 0.3f));
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGuiColors.DalamudRed * new Vector4(1, 1, 1, 0.3f));
                     ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(0, 0));
-                    ImGui.Button($"Customize Plus is modifying the root node of '{activeCharacter->NameString}'", new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
-                    ImGui.Button($"Simple Heels WILL NOT work for this character.", new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
+                    ImGui.Button(Loc.F("Customize Plus is modifying the root node of '{0}'", activeCharacter->NameString), new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
+                    ImGui.Button(Loc.T($"Simple Heels WILL NOT work for this character."), new Vector2(ImGui.GetContentRegionAvail().X, 32 * ImGuiHelpers.GlobalScale));
                     ImGui.PopStyleVar();
                     ImGui.PopStyleColor(3);
                 }
@@ -1145,18 +1145,18 @@ public class ConfigWindow : Window {
         }
 
         using (ImRaii.Disabled(characterConfig is IpcCharacterConfig)) {
-            if (characterConfig is not (IpcCharacterConfig or GroupConfig) && ImGui.Checkbox($"Enable offsets for {selectedName}", ref characterConfig.Enabled)) {
+            if (characterConfig is not (IpcCharacterConfig or GroupConfig) && ImGui.Checkbox(Loc.F("Enable offsets for {0}", selectedName), ref characterConfig.Enabled)) {
                 Plugin.RequestUpdateAll();
             }
 
             if (selectedCharacter is { Enabled: false }) {
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudRed, "This config is disabled.");
+                ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("This config is disabled."));
             }
 
             ImGuiExt.Separator();
 
-            if (characterConfig is not IpcCharacterConfig && ImGui.CollapsingHeader("Equipment Offsets", ImGuiTreeNodeFlags.DefaultOpen)) {
+            if (characterConfig is not IpcCharacterConfig && ImGui.CollapsingHeader(Loc.T("Equipment Offsets"), ImGuiTreeNodeFlags.DefaultOpen)) {
                 var activeFootwear = GetModelIdForPlayer(activeCharacter, ModelSlot.Feet);
                 var activeFootwearPath = GetModelPathForPlayer(activeCharacter, ModelSlot.Feet);
 
@@ -1168,10 +1168,10 @@ public class ConfigWindow : Window {
 
                 var windowMax = ImGui.GetWindowPos() + ImGui.GetWindowSize();
                 if (ImGui.BeginTable("OffsetsTable", 5, ImGuiTableFlags.Resizable)) {
-                    ImGui.TableSetupColumn("Enable", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3 * ImGuiHelpers.GlobalScale);
-                    ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthFixed, 120 * ImGuiHelpers.GlobalScale);
-                    ImGui.TableSetupColumn("Offset", ImGuiTableColumnFlags.WidthFixed, (90 + (config.ShowPlusMinusButtons ? 50 : 0)) * ImGuiHelpers.GlobalScale);
-                    ImGui.TableSetupColumn("Clothing", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn(Loc.T("Enable"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3 * ImGuiHelpers.GlobalScale);
+                    ImGui.TableSetupColumn(Loc.T("Label"), ImGuiTableColumnFlags.WidthFixed, 120 * ImGuiHelpers.GlobalScale);
+                    ImGui.TableSetupColumn(Loc.T("Offset"), ImGuiTableColumnFlags.WidthFixed, (90 + (config.ShowPlusMinusButtons ? 50 : 0)) * ImGuiHelpers.GlobalScale);
+                    ImGui.TableSetupColumn(Loc.T("Clothing"), ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed, checkboxSize);
 
                     TableHeaderRow(TableHeaderAlign.Right, TableHeaderAlign.Center, TableHeaderAlign.Center, TableHeaderAlign.Left);
@@ -1195,11 +1195,11 @@ public class ConfigWindow : Window {
                         if (ImGui.IsItemHovered()) {
                             ImGui.PopFont();
                             if (heelConfig.Locked && ImGui.GetIO().KeyShift) {
-                                ImGui.SetTooltip("Unlock Entry");
+                                ImGui.SetTooltip(Loc.T("Unlock Entry"));
                             } else if (heelConfig.Locked) {
-                                ImGui.SetTooltip("Hold SHIFT to unlock");
+                                ImGui.SetTooltip(Loc.T("Hold SHIFT to unlock"));
                             } else {
-                                ImGui.SetTooltip("Lock Entry");
+                                ImGui.SetTooltip(Loc.T("Lock Entry"));
                             }
 
                             ImGui.PushFont(UiBuilder.IconFont);
@@ -1220,7 +1220,7 @@ public class ConfigWindow : Window {
 
                         if (ImGui.IsItemHovered() && !ImGui.GetIO().KeyShift) {
                             ImGui.PopFont();
-                            ImGui.SetTooltip("Hold SHIFT to delete.");
+                            ImGui.SetTooltip(Loc.T("Hold SHIFT to delete."));
                             ImGui.PushFont(UiBuilder.IconFont);
                         }
 
@@ -1254,15 +1254,15 @@ public class ConfigWindow : Window {
                             ImGui.BeginTooltip();
 
                             if (heelConfig.Enabled) {
-                                ImGui.Text("Click to disable heel config entry.");
+                                ImGui.Text(Loc.T("Click to disable heel config entry."));
                             } else {
-                                ImGui.Text("Click to enable heel config entry.");
+                                ImGui.Text(Loc.T("Click to enable heel config entry."));
                                 var match = characterConfig.GetDuplicates(heelConfig, true).FirstOrDefault();
                                 if (match != null) {
                                     if (!string.IsNullOrWhiteSpace(match.Label)) {
-                                        ImGui.TextDisabled($"'{match.Label}' will be disabled as it affects the same items.");
+                                        ImGui.TextDisabled(Loc.F("'{0}' will be disabled as it affects the same items.", match.Label));
                                     } else {
-                                        ImGui.TextDisabled($"An entry affecting the same items will be disabled.");
+                                        ImGui.TextDisabled(Loc.T($"An entry affecting the same items will be disabled."));
                                     }
                                 }
                             }
@@ -1293,7 +1293,7 @@ public class ConfigWindow : Window {
 
                             if (ImGui.IsItemHovered()) {
                                 var valueStr = heelConfig.Offset.ToString(CultureInfo.InvariantCulture).Replace("-", "n_").Replace(".", "_").Replace("0", "a").Replace("1", "b").Replace("2", "c").Replace("3", "d").Replace("4", "e").Replace("5", "f").Replace("6", "g").Replace("7", "h").Replace("8", "i").Replace("9", "j");
-                                ImGui.SetTooltip($"Copy Attribute Offset:\nheels_offset_{valueStr}");
+                                ImGui.SetTooltip(Loc.F("Copy Attribute Offset:\nheels_offset_{0}", valueStr));
                             }
                             
                             ImGui.SameLine();
@@ -1315,21 +1315,21 @@ public class ConfigWindow : Window {
                         if (ImGui.BeginCombo("##footwear", pathMode ? pathDisplay : GetModelName(heelConfig.ModelId, heelConfig.Slot), ImGuiComboFlags.HeightLargest)) {
                             if (ImGui.BeginTabBar("##footwear_tabs")) {
                                 if (pathMode) {
-                                    if (ImGui.TabItemButton("Model ID")) {
+                                    if (ImGui.TabItemButton(Loc.T("Model ID"))) {
                                         heelConfig.PathMode = false;
                                         (heelConfig.Slot, heelConfig.RevertSlot) = (heelConfig.RevertSlot, heelConfig.Slot);
                                     }
                                 }
 
-                                if (ImGui.BeginTabItem((pathMode ? "Model Path" : "Model ID") + "###currentConfigType")) {
+                                if (ImGui.BeginTabItem((pathMode ? Loc.T("Model Path") : Loc.T("Model ID")) + "###currentConfigType")) {
                                     if (pathMode) {
                                         heelConfig.Path ??= string.Empty;
-                                        ImGui.TextWrapped("Assign offset based on the file path of the model, this can be a game path or a penumbra mod path.");
-                                        ImGui.TextDisabled("File Path:");
+                                        ImGui.TextWrapped(Loc.T("Assign offset based on the file path of the model, this can be a game path or a penumbra mod path."));
+                                        ImGui.TextDisabled(Loc.T("File Path:"));
                                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                                         ImGui.InputText("##pathInput", ref heelConfig.Path, 1024);
 
-                                        ImGui.TextDisabled("Equip Slot:");
+                                        ImGui.TextDisabled(Loc.T("Equip Slot:"));
                                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                                         if (ImGui.BeginCombo("##slotInput", $"{heelConfig.Slot}")) {
                                             if (ImGui.Selectable($"{ModelSlot.Top}", heelConfig.Slot == ModelSlot.Top)) heelConfig.Slot = ModelSlot.Top;
@@ -1345,7 +1345,7 @@ public class ConfigWindow : Window {
                                         };
 
                                         if (activeSlotPath != null) {
-                                            if (ImGui.Button("Current Model Path")) {
+                                            if (ImGui.Button(Loc.T("Current Model Path"))) {
                                                 heelConfig.Path = activeSlotPath;
                                             }
 
@@ -1360,12 +1360,12 @@ public class ConfigWindow : Window {
                                             ImGui.SetKeyboardFocusHere();
                                         }
 
-                                        ImGui.InputTextWithHint("##footwearSearch", "Search...", ref footwearSearch, 100);
+                                        ImGui.InputTextWithHint("##footwearSearch", Loc.T("Search..."), ref footwearSearch, 100);
 
                                         if (ImGui.BeginChild("##footwearSelectScroll", new Vector2(-1, 200))) {
                                             foreach (var shoeModel in shoeModelList.Value.Values) {
                                                 if (!string.IsNullOrWhiteSpace(footwearSearch)) {
-                                                    if (!((ushort.TryParse(footwearSearch, out var searchId) && searchId == shoeModel.Id) || (shoeModel.Name ?? $"Unknown#{shoeModel.Id}").Contains(footwearSearch, StringComparison.InvariantCultureIgnoreCase) || shoeModel.Items.Any(shoeItem => shoeItem.Name.ToDalamudString().TextValue.Contains(footwearSearch, StringComparison.InvariantCultureIgnoreCase)))) {
+                                                    if (!((ushort.TryParse(footwearSearch, out var searchId) && searchId == shoeModel.Id) || (shoeModel.Name ?? Loc.F("Unknown#{0}", shoeModel.Id)).Contains(footwearSearch, StringComparison.InvariantCultureIgnoreCase) || shoeModel.Items.Any(shoeItem => shoeItem.Name.ToDalamudString().TextValue.Contains(footwearSearch, StringComparison.InvariantCultureIgnoreCase)))) {
                                                         continue;
                                                     }
                                                 }
@@ -1389,7 +1389,7 @@ public class ConfigWindow : Window {
                                 }
 
                                 if (!pathMode) {
-                                    if (ImGui.TabItemButton("Model Path")) {
+                                    if (ImGui.TabItemButton(Loc.T("Model Path"))) {
                                         heelConfig.PathMode = true;
                                         (heelConfig.Slot, heelConfig.RevertSlot) = (heelConfig.RevertSlot, heelConfig.Slot);
                                     }
@@ -1405,7 +1405,7 @@ public class ConfigWindow : Window {
                         ImGui.EndDisabled();
 
                         if ((heelConfig.Slot == ModelSlot.Feet && ((heelConfig.PathMode == false && activeFootwear == heelConfig.ModelId) || (heelConfig.PathMode && activeFootwearPath != null && activeFootwearPath.Equals(heelConfig.Path, StringComparison.OrdinalIgnoreCase)))) || (heelConfig.Slot == ModelSlot.Legs && ((heelConfig.PathMode == false && activeLegs == heelConfig.ModelId) || (heelConfig.PathMode && activeLegsPath != null && activeLegsPath.Equals(heelConfig.Path, StringComparison.OrdinalIgnoreCase)))) || (heelConfig.Slot == ModelSlot.Top && ((heelConfig.PathMode == false && activeTop == heelConfig.ModelId) || (heelConfig.PathMode && activeTopPath != null && activeTopPath.Equals(heelConfig.Path, StringComparison.OrdinalIgnoreCase))))) {
-                            ShowActiveOffsetMarker(activeCharacterAsCharacter != null, heelConfig.Enabled, activeHeelConfig?.Is(heelConfig) ?? false, "Currently Wearing");
+                            ShowActiveOffsetMarker(activeCharacterAsCharacter != null, heelConfig.Enabled, activeHeelConfig?.Is(heelConfig) ?? false, Loc.T("Currently Wearing"));
                             if (heelConfig.Enabled) {
                                 wearingMatchCount++;
                                 usingDefault = false;
@@ -1428,16 +1428,16 @@ public class ConfigWindow : Window {
                         ImGui.Text(FontAwesomeIcon.InfoCircle.ToIconString());
                         ImGui.PopFont();
                         ImGui.SameLine();
-                        ImGui.TextWrapped("You are wearing items that match multiple enabled config entries.");
+                        ImGui.TextWrapped(Loc.T("You are wearing items that match multiple enabled config entries."));
                         ImGui.PopStyleColor();
                         ImGui.EndGroup();
                         if (ImGui.IsItemHovered()) {
                             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
                             ImGui.BeginTooltip();
-                            ImGui.Text("Offsets will be applied to: ");
-                            ImGui.Text(" - The first enabled '[Top]' option you are wearing.");
-                            ImGui.Text(" - Then the first enabled '[Legs]' option you are wearing.");
-                            ImGui.Text(" - Finally the first enabled feet option you are wearing.");
+                            ImGui.Text(Loc.T("Offsets will be applied to: "));
+                            ImGui.Text(Loc.T(" - The first enabled '[Top]' option you are wearing."));
+                            ImGui.Text(Loc.T(" - Then the first enabled '[Legs]' option you are wearing."));
+                            ImGui.Text(Loc.T(" - Finally the first enabled feet option you are wearing."));
                             ImGui.EndTooltip();
                         }
                     }
@@ -1460,7 +1460,7 @@ public class ConfigWindow : Window {
 
                     bool ShowAddButton(ushort id, ModelSlot slot) {
                         if (shoeModelList.Value.ContainsKey((id, slot))) {
-                            if (ImGui.Button($"Add an Entry for {GetModelName(id, slot)}")) {
+                            if (ImGui.Button(Loc.F("Add an Entry for {0}", GetModelName(id, slot) ?? string.Empty))) {
                                 characterConfig.HeelsConfig.Add(new HeelConfig() { ModelId = id, Slot = slot, Enabled = !characterConfig.HeelsConfig.Any(h => h is { PathMode: false } && h.ModelId == id) });
                             }
 
@@ -1480,7 +1480,7 @@ public class ConfigWindow : Window {
                             pathDisplay = (slot != ModelSlot.Feet ? $"[{slot}] " : "") + pathDisplay;
                         }
 
-                        if (ImGui.Button($"Add Path: {pathDisplay}")) {
+                        if (ImGui.Button(Loc.F("Add Path: {0}", pathDisplay))) {
                             characterConfig.HeelsConfig.Add(new HeelConfig() { PathMode = true, Path = path, Slot = slot, Enabled = !characterConfig.HeelsConfig.Any(h => h is { PathMode: true } && string.Equals(h.Path, path, StringComparison.OrdinalIgnoreCase)) });
                         }
 
@@ -1494,7 +1494,7 @@ public class ConfigWindow : Window {
                             ShowAddPathButton(ImGui.GetIO().KeyCtrl ? activeLegsPath : ImGui.GetIO().KeyAlt ? activeTopPath : activeFootwearPath, ImGui.GetIO().KeyCtrl ? ModelSlot.Legs : ImGui.GetIO().KeyAlt ? ModelSlot.Top : ModelSlot.Feet);
                         } else {
                             if (!(ShowAddButton(activeTop, ModelSlot.Top) || ShowAddButton(activeLegs, ModelSlot.Legs) || ShowAddButton(activeFootwear, ModelSlot.Feet))) {
-                                if (ImGui.Button($"Add New Entry")) {
+                                if (ImGui.Button(Loc.T($"Add New Entry"))) {
                                     characterConfig.HeelsConfig.Add(new HeelConfig() { ModelId = 0, Slot = ModelSlot.Feet, Enabled = !characterConfig.HeelsConfig.Any(h => h is { PathMode: false, ModelId: 0 }) });
                                 }
                             }
@@ -1510,9 +1510,9 @@ public class ConfigWindow : Window {
             var emoteOffsetsOpen = true;
 
             if (characterConfig is IpcCharacterConfig) {
-                ImGui.CollapsingHeader("Emote Offsets##ipcCharacterConfig", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.Leaf);
+                ImGui.CollapsingHeader(Loc.T("Emote Offsets##ipcCharacterConfig"), ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.Leaf);
             } else {
-                emoteOffsetsOpen = ImGui.CollapsingHeader("Emote Offsets", ImGuiTreeNodeFlags.DefaultOpen);
+                emoteOffsetsOpen = ImGui.CollapsingHeader(Loc.T("Emote Offsets"), ImGuiTreeNodeFlags.DefaultOpen);
             }
 
             if (emoteOffsetsOpen && characterConfig.EmoteConfigs != null) {
@@ -1520,18 +1520,18 @@ public class ConfigWindow : Window {
                 if (ImGui.BeginTable("emoteOffsets", (characterConfig is IpcCharacterConfig ? 7 : 9) - (space < 1000 ? 3 : 0), ImGuiTableFlags.NoClip | (space < 1000 ? ImGuiTableFlags.None : ImGuiTableFlags.Resizable))) {
                     
                     if (characterConfig is not IpcCharacterConfig) {
-                        ImGui.TableSetupColumn("Enable", ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3 * ImGuiHelpers.GlobalScale);
-                        ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthStretch, 0.15f);
+                        ImGui.TableSetupColumn(Loc.T("Enable"), ImGuiTableColumnFlags.WidthFixed, checkboxSize * 4 + 3 * ImGuiHelpers.GlobalScale);
+                        ImGui.TableSetupColumn(Loc.T("Label"), ImGuiTableColumnFlags.WidthStretch, 0.15f);
                     }
-                    ImGui.TableSetupColumn("Emote", ImGuiTableColumnFlags.WidthStretch, 0.3f);
-                    ImGui.TableSetupColumn("Rel.", ImGuiTableColumnFlags.WidthFixed, checkboxSize);
+                    ImGui.TableSetupColumn(Loc.T("Emote"), ImGuiTableColumnFlags.WidthStretch, 0.3f);
+                    ImGui.TableSetupColumn(Loc.T("Rel."), ImGuiTableColumnFlags.WidthFixed, checkboxSize);
                     if (space >= 1000) {
-                        ImGui.TableSetupColumn("Offset Height", ImGuiTableColumnFlags.WidthStretch, 0.1625f);
-                        ImGui.TableSetupColumn("Offset Forward", ImGuiTableColumnFlags.WidthStretch, 0.1625f);
-                        ImGui.TableSetupColumn("Offset Side", ImGuiTableColumnFlags.WidthStretch, 0.1625f);
-                        ImGui.TableSetupColumn("Rotation", ImGuiTableColumnFlags.WidthStretch, 0.1625f);
+                        ImGui.TableSetupColumn(Loc.T("Offset Height"), ImGuiTableColumnFlags.WidthStretch, 0.1625f);
+                        ImGui.TableSetupColumn(Loc.T("Offset Forward"), ImGuiTableColumnFlags.WidthStretch, 0.1625f);
+                        ImGui.TableSetupColumn(Loc.T("Offset Side"), ImGuiTableColumnFlags.WidthStretch, 0.1625f);
+                        ImGui.TableSetupColumn(Loc.T("Rotation"), ImGuiTableColumnFlags.WidthStretch, 0.1625f);
                     } else {
-                        ImGui.TableSetupColumn("Offset", ImGuiTableColumnFlags.WidthStretch, 0.65f);
+                        ImGui.TableSetupColumn(Loc.T("Offset"), ImGuiTableColumnFlags.WidthStretch, 0.65f);
                     }
                     
                     ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed, checkboxSize);
@@ -1567,7 +1567,7 @@ public class ConfigWindow : Window {
                                 }
                                 
                                 if (e.Locked == false && !ImGui.GetIO().KeyShift && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
-                                    ImGui.SetTooltip("Hold SHIFT to reset all values to zero");
+                                    ImGui.SetTooltip(Loc.T("Hold SHIFT to reset all values to zero"));
                                 }
                                 
                                 ImGui.SameLine();
@@ -1579,7 +1579,7 @@ public class ConfigWindow : Window {
                                 }
 
                                 if (e.Locked == false && !ImGui.GetIO().KeyShift && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) {
-                                    ImGui.SetTooltip("Hold SHIFT to delete");
+                                    ImGui.SetTooltip(Loc.T("Hold SHIFT to delete"));
                                 }
 
                                 ImGui.SameLine();
@@ -1630,12 +1630,12 @@ public class ConfigWindow : Window {
                         } else {
                             ImGui.TableNextColumn();
 
-                            using (ImRaii.ItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize("  Rotation  ").X)) {
-                                ImGuiExt.FloatEditor("Height", ref e.Offset.Y, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
-                                ImGuiExt.FloatEditor("Forward", ref e.Offset.Z, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
-                                ImGuiExt.FloatEditor("Side", ref e.Offset.X, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
+                            using (ImRaii.ItemWidth(ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(Loc.T("  Rotation  ")).X)) {
+                                ImGuiExt.FloatEditor(Loc.T("Height"), ref e.Offset.Y, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
+                                ImGuiExt.FloatEditor(Loc.T("Forward"), ref e.Offset.Z, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
+                                ImGuiExt.FloatEditor(Loc.T("Side"), ref e.Offset.X, 0.0001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
                                 var rot = e.Rotation * 180f / MathF.PI;
-                                if (ImGuiExt.FloatEditor("Rotation", ref rot, format: "%.0f", allowPlusMinus: characterConfig is not IpcCharacterConfig, customPlusMinus: 1, resetValue: 0f)) {
+                                if (ImGuiExt.FloatEditor(Loc.T("Rotation"), ref rot, format: "%.0f", allowPlusMinus: characterConfig is not IpcCharacterConfig, customPlusMinus: 1, resetValue: 0f)) {
                                     if (rot < 0) rot += 360;
                                     if (rot >= 360) rot -= 360;
                                     e.Rotation = rot * MathF.PI / 180f;
@@ -1647,7 +1647,7 @@ public class ConfigWindow : Window {
 
                         var activeEmote = EmoteIdentifier.Get(activeCharacterAsCharacter);
                         
-                        ShowActiveOffsetMarker(activeCharacterAsCharacter != null && activeEmote != null && (activeEmote == e.Emote || (characterConfig is not IpcCharacterConfig && e.Editing == false && e.LinkedEmotes.Contains(activeEmote))), e.Enabled, activeHeelConfig?.Is(e) ?? false, "Emote is currently being performed");
+                        ShowActiveOffsetMarker(activeCharacterAsCharacter != null && activeEmote != null && (activeEmote == e.Emote || (characterConfig is not IpcCharacterConfig && e.Editing == false && e.LinkedEmotes.Contains(activeEmote))), e.Enabled, activeHeelConfig?.Is(e) ?? false, Loc.T("Emote is currently being performed"));
 
                         if (characterConfig is IpcCharacterConfig || e.Editing) {
                             var fl = characterConfig is not IpcCharacterConfig;
@@ -1668,14 +1668,14 @@ public class ConfigWindow : Window {
                                         ImGui.Dummy(new Vector2(paddingSize, 1));
                                         ImGui.SameLine();
 
-                                        if (ImGuiExt.IconButton(FontAwesomeIcon.Unlink, null, ImGui.GetIO().KeyShift, "Unlink Emote", "Hold SHIFT")) {
+                                        if (ImGuiExt.IconButton(FontAwesomeIcon.Unlink, null, ImGui.GetIO().KeyShift, Loc.T("Unlink Emote"), Loc.T("Hold SHIFT"))) {
                                             e.LinkedEmotes.Remove(linked);
                                             characterConfig.EmoteConfigs.Insert(emoteIndex + 1, new EmoteConfig() { Enabled = e.Enabled, Emote = linked, Offset = new Vector3(e.Offset.X, e.Offset.Y, e.Offset.Z), Rotation = e.Rotation });
                                         }
 
                                         ImGui.SameLine();
 
-                                        if (ImGuiExt.IconButton(FontAwesomeIcon.Trash, null, ImGui.GetIO().KeyShift, "Remove Linked Emote", "Hold SHIFT")) {
+                                        if (ImGuiExt.IconButton(FontAwesomeIcon.Trash, null, ImGui.GetIO().KeyShift, Loc.T("Remove Linked Emote"), Loc.T("Hold SHIFT"))) {
                                             e.LinkedEmotes.Remove(linked);
                                         }
 
@@ -1700,7 +1700,7 @@ public class ConfigWindow : Window {
 
                                 if (fl) {
                                     fl = false;
-                                    ImGui.GetWindowDrawList().AddText(ImGui.GetFont(), ImGui.GetFont().FontSize, ImGui.GetItemRectMin() + new Vector2(ImGui.GetContentRegionAvail().X + ImGui.GetItemRectSize().X, 0), ImGui.GetColorU32(ImGuiCol.TextDisabled), "Linked Emotes use the same offset as their base.");
+                                    ImGui.GetWindowDrawList().AddText(ImGui.GetFont(), ImGui.GetFont().FontSize, ImGui.GetItemRectMin() + new Vector2(ImGui.GetContentRegionAvail().X + ImGui.GetItemRectSize().X, 0), ImGui.GetColorU32(ImGuiCol.TextDisabled), Loc.T("Linked Emotes use the same offset as their base."));
                                 }
 
                                 if (space >= 1000) {
@@ -1713,7 +1713,7 @@ public class ConfigWindow : Window {
 
                                 
                                 
-                                ShowActiveOffsetMarker(activeCharacterAsCharacter != null && activeEmote == linked, e.Enabled, activeHeelConfig?.Is(e) ?? false, "Emote is currently being performed");
+                                ShowActiveOffsetMarker(activeCharacterAsCharacter != null && activeEmote == linked, e.Enabled, activeHeelConfig?.Is(e) ?? false, Loc.T("Emote is currently being performed"));
                             }
 
                             if (characterConfig is not IpcCharacterConfig) {
@@ -1733,9 +1733,9 @@ public class ConfigWindow : Window {
 
                                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && activeCharacterAsCharacter != null) {
                                     if (activeEmote == null) {
-                                        ImGui.SetTooltip($"Link Active Emote");
+                                        ImGui.SetTooltip(Loc.T($"Link Active Emote"));
                                     } else {
-                                        ImGui.SetTooltip($"Link Active Emote:\n{activeEmote.Name}");
+                                        ImGui.SetTooltip(Loc.F("Link Active Emote:\n{0}", activeEmote.Name));
                                     }
                                     
                                 }
@@ -1743,14 +1743,14 @@ public class ConfigWindow : Window {
                                 ImGui.SameLine();
 
                                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                                if (ImGui.BeginCombo("##addLinkedEmote", "Link Emote...", ImGuiComboFlags.HeightLargest)) {
+                                if (ImGui.BeginCombo("##addLinkedEmote", Loc.T("Link Emote..."), ImGuiComboFlags.HeightLargest)) {
                                     if (ImGui.IsWindowAppearing()) {
                                         searchInput = string.Empty;
                                         ImGui.SetKeyboardFocusHere();
                                     }
 
                                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                                    ImGui.InputTextWithHint("##searchInput", "Search...", ref searchInput, 128);
+                                    ImGui.InputTextWithHint("##searchInput", Loc.T("Search..."), ref searchInput, 128);
 
                                     if (ImGui.BeginChild("##searchScroll", new Vector2(ImGui.GetContentRegionAvail().X, 300))) {
                                         
@@ -1799,22 +1799,22 @@ public class ConfigWindow : Window {
 
                     if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) && activeCharacterAsCharacter != null) {
                         if (currentEmote == null) {
-                            ImGui.SetTooltip($"Add Current Emote");
+                            ImGui.SetTooltip(Loc.T($"Add Current Emote"));
                         } else {
-                            ImGui.SetTooltip($"Add Current Emote:\n{currentEmote.Name}");
+                            ImGui.SetTooltip(Loc.F("Add Current Emote:\n{0}", currentEmote.Name));
                         }
                     }
 
                     ImGui.SameLine();
                     ImGui.SetNextItemWidth(250 * ImGuiHelpers.GlobalScale);
-                    if (ImGui.BeginCombo("##addCurrentEmote", "Add Emote...", ImGuiComboFlags.HeightLargest)) {
+                    if (ImGui.BeginCombo("##addCurrentEmote", Loc.T("Add Emote..."), ImGuiComboFlags.HeightLargest)) {
                         if (ImGui.IsWindowAppearing()) {
                             searchInput = string.Empty;
                             ImGui.SetKeyboardFocusHere();
                         }
 
                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                        ImGui.InputTextWithHint("##searchInput", "Search...", ref searchInput, 128);
+                        ImGui.InputTextWithHint("##searchInput", Loc.T("Search..."), ref searchInput, 128);
                         if (ImGui.BeginChild("##searchScroll", new Vector2(ImGui.GetContentRegionAvail().X, 300))) {
                             using (ImRaii.PushColor(ImGuiCol.FrameBgHovered, ImGui.GetColorU32(ImGuiCol.ButtonHovered))) {
                                 foreach (var emote in EmoteIdentifier.List) {
@@ -1837,30 +1837,30 @@ public class ConfigWindow : Window {
             }
 
             ImGuiExt.Separator();
-            ImGuiExt.FloatEditor("Default Offset", ref characterConfig.DefaultOffset, 0.001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
+            ImGuiExt.FloatEditor(Loc.T("Default Offset"), ref characterConfig.DefaultOffset, 0.001f, allowPlusMinus: characterConfig is not IpcCharacterConfig, resetValue: 0f);
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("The default offset will be used for all footwear that has not been configured.");
+            ImGuiComponents.HelpMarker(Loc.T("The default offset will be used for all footwear that has not been configured."));
             ImGui.SameLine();
-            ShowActiveOffsetMarker(activeCharacterAsCharacter != null && usingDefault, true, activeHeelConfig?.Is(characterConfig) ?? false, "Default offset is active");
+            ShowActiveOffsetMarker(activeCharacterAsCharacter != null && usingDefault, true, activeHeelConfig?.Is(characterConfig) ?? false, Loc.T("Default offset is active"));
         }
 
         if (Plugin.IsDebug && activeCharacter != null) {
-            if (ImGui.TreeNode("Debug Information")) {
-                if (ImGui.TreeNode("Active Offset")) {
+            if (ImGui.TreeNode(Loc.T("Debug Information"))) {
+                if (ImGui.TreeNode(Loc.T("Active Offset"))) {
                     if (activeHeelConfig == null) {
-                        ImGui.TextDisabled("No Active Offset");
+                        ImGui.TextDisabled(Loc.T("No Active Offset"));
                     } else if (activeHeelConfig is CharacterConfig cc) {
-                        ImGui.Text($"Using Default Offset: {cc.DefaultOffset}");
+                        ImGui.Text(Loc.F("Using Default Offset: {0}", cc.DefaultOffset));
                     } else {
                         Util.ShowStruct(activeHeelConfig, 0);
                     }
                     ImGui.TreePop();
                 }
                 
-                if (ImGui.TreeNode("Emote")) {
+                if (ImGui.TreeNode(Loc.T("Emote"))) {
                     var emoteId = EmoteIdentifier.Get(activeCharacterAsCharacter);
                     if (emoteId == null) {
-                        ImGui.TextDisabled("None");
+                        ImGui.TextDisabled(Loc.T("None"));
                     } else {
                         Util.ShowObject(emoteId);
                     }
@@ -1872,9 +1872,9 @@ public class ConfigWindow : Window {
         }
 
         if (Plugin.IsDebug) {
-            if (characterConfig is IpcCharacterConfig ipcCharacter && ImGui.TreeNode("IPC Data")) {
+            if (characterConfig is IpcCharacterConfig ipcCharacter && ImGui.TreeNode(Loc.T("IPC Data"))) {
                 if (ipcCharacter.EmotePosition != null && activeCharacterAsCharacter->Mode is CharacterModes.EmoteLoop or CharacterModes.InPositionLoop) {
-                    ImGui.Text("Position Error:");
+                    ImGui.Text(Loc.T("Position Error:"));
                     var pos = (Vector3) activeCharacter->Position;
                     var emotePos = ipcCharacter.EmotePosition.GetOffset();
 
@@ -1883,8 +1883,8 @@ public class ConfigWindow : Window {
                     
                     var rotDif = 180 - MathF.Abs(MathF.Abs(eR - cR) - 180);
                     ImGui.Indent();
-                    ImGui.Text($"Position: {Vector3.Distance(pos, emotePos)}");
-                    ImGui.Text($"Rotation: {rotDif}");
+                    ImGui.Text(Loc.F("Position: {0}", Vector3.Distance(pos, emotePos)));
+                    ImGui.Text(Loc.F("Rotation: {0}", rotDif));
                     if (ImGui.GetIO().KeyShift) {
                         if (PluginService.GameGui.WorldToScreen(pos, out var a)) {
                             var dl = ImGui.GetBackgroundDrawList(ImGuiHelpers.MainViewport);
@@ -1900,7 +1900,7 @@ public class ConfigWindow : Window {
                     ImGui.Unindent();
                 }
 
-                ipcDataViewer.Draw("Data", ipcCharacter.IpcJson);
+                ipcDataViewer.Draw(Loc.T("Data"), ipcCharacter.IpcJson);
 
                 ImGui.TreePop();
             }
@@ -1930,12 +1930,12 @@ public class ConfigWindow : Window {
                 using (ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.HealerGreen, isEnabled && isActive))
                 using (ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudViolet, isEnabled && isActive == false))
                 using (ImRaii.PushColor(ImGuiCol.Text, ImGui.GetColorU32(ImGuiCol.TextDisabled), isEnabled == false)) {
-                    ImGui.Text($"This entry is {(isActive ? "ACTIVE" : "INACTIVE")}");
+                    ImGui.Text(Loc.F("This entry is {0}", isActive ? Loc.T("ACTIVE") : Loc.T("INACTIVE")));
                     if (!isActive) {
                         if (isEnabled) {
-                            ImGui.Text("Another entry is being applied first.");
+                            ImGui.Text(Loc.T("Another entry is being applied first."));
                         } else {
-                            ImGui.Text("This entry has been disabled.");
+                            ImGui.Text(Loc.T("This entry has been disabled."));
                         }
                     }
                 }
@@ -1978,13 +1978,13 @@ public class ConfigWindow : Window {
     }
 
     private string? GetModelName(ushort modelId, ModelSlot slot, bool nullOnNoMatch = false) {
-        if (modelId == 0) return "Smallclothes" + (slot == ModelSlot.Feet ? " (Barefoot)" : "");
+        if (modelId == 0) return Loc.T("Smallclothes") + (slot == ModelSlot.Feet ? Loc.T(" (Barefoot)") : "");
 
         if (shoeModelList.Value.TryGetValue((modelId, slot), out var shoeModel)) {
-            return shoeModel.Name ?? $"Unknown#{modelId}";
+            return shoeModel.Name ?? Loc.F("Unknown#{0}", modelId);
         }
 
-        return nullOnNoMatch ? null : $"Unknown#{modelId}";
+        return nullOnNoMatch ? null : Loc.F("Unknown#{0}", modelId);
     }
 
     private void ShowModelTooltip(ushort modelId, ModelSlot slot) {
@@ -1992,7 +1992,7 @@ public class ConfigWindow : Window {
 
         try {
             if (modelId == 0) {
-                ImGui.Text("Smallclothes (Barefoot)");
+                ImGui.Text(Loc.T("Smallclothes (Barefoot)"));
                 return;
             }
 
@@ -2001,7 +2001,7 @@ public class ConfigWindow : Window {
                     ImGui.Text($"{i.Name.ToDalamudString().TextValue}");
                 }
             } else {
-                ImGui.Text($"Unknown Item (Model#{modelId})");
+                ImGui.Text(Loc.F("Unknown Item (Model#{0})", modelId));
             }
         } finally {
             ImGui.EndTooltip();
@@ -2067,24 +2067,24 @@ public class ConfigWindow : Window {
                 var message = new SeStringBuilder();
                 message.AddText("[");
                 message.AddUiForeground($"{plugin.Name}", 48);
-                message.AddText("] The config window is currently hidden");
+                message.AddText(Loc.T("] The config window is currently hidden"));
 
                 if (PluginService.ClientState.IsGPosing) {
-                    message.AddText(" in GPose. ");
+                    message.AddText(Loc.T(" in GPose. "));
                     message.AddUiForeground(37);
                     message.Add(clickAllowInGposePayload);
-                    message.AddText("Click Here");
+                    message.AddText(Loc.T("Click Here"));
                     message.Add(RawPayload.LinkTerminator);
                     message.AddUiForegroundOff();
-                    message.AddText(" to allow the config window to be shown in GPose.");
+                    message.AddText(Loc.T(" to allow the config window to be shown in GPose."));
                 } else if (PluginService.PluginInterface.UiBuilder.CutsceneActive) {
-                    message.AddText(" in cutscenes. ");
+                    message.AddText(Loc.T(" in cutscenes. "));
                     message.AddUiForeground(37);
                     message.Add(clickAllowInCutscenePayload);
-                    message.AddText("Click Here");
+                    message.AddText(Loc.T("Click Here"));
                     message.Add(RawPayload.LinkTerminator);
                     message.AddUiForegroundOff();
-                    message.AddText(" to allow the config window to be shown in cutscenes.");
+                    message.AddText(Loc.T(" to allow the config window to be shown in cutscenes."));
                 } else {
                     // Unknown reason, don't mention it at all
                     return;
@@ -2109,20 +2109,20 @@ public class ConfigWindow : Window {
             get {
                 if (nameCache != null) return nameCache;
                 nameCache = Items.Count switch {
-                    0 => $"Unknwon#{Id}",
+                    0 => Loc.F("Unknwon#{0}", Id),
                     1 => Items[0].Name.ToDalamudString().TextValue,
-                    2 => string.Join(" and ", Items.Select(i => i.Name.ToDalamudString().TextValue)),
-                    > 3 => $"{Items[0].Name.ToDalamudString().TextValue} & {Items.Count - 1} others.",
+                    2 => string.Join(Loc.T(" and "), Items.Select(i => i.Name.ToDalamudString().TextValue)),
+                    > 3 => Loc.F("{0} & {1} others.", Items[0].Name.ToDalamudString().TextValue, Items.Count - 1),
                     _ => string.Join(", ", Items.Select(i => i.Name.ToDalamudString().TextValue))
                 };
 
                 switch (Slot) {
                     case ModelSlot.Legs: {
-                        nameCache = $"[Legs] {nameCache}";
+                        nameCache = Loc.F("[Legs] {0}", nameCache);
                         break;
                     }
                     case ModelSlot.Top: {
-                        nameCache = $"[Top] {nameCache}";
+                        nameCache = Loc.F("[Top] {0}", nameCache);
                         break;
                     }
                 }

@@ -11,4 +11,8 @@
         <EmbeddedResource Remove="LivePose\**" />
         <None Remove="LivePose\**" />
     </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Localization\zh-TW.json" />
+    </ItemGroup>
 </Project>

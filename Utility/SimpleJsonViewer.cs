@@ -66,7 +66,7 @@ namespace SimpleHeels.Utility;
 
                     ImGui.TreeNodeEx($"[{node.Value.Type}] {node.Name}: {node.Value.ToString(Formatting.None)}##Node{id++}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.NoTreePushOnOpen);
                     if (ImGui.BeginPopupContextItem($"popup_{id++}")) {
-                        if (ImGui.MenuItem($"Copy Value")) {
+                        if (ImGui.MenuItem(Loc.T($"Copy Value"))) {
                             ImGui.SetClipboardText($"{node.Value.ToString(Formatting.None)}");
                         }
                         ImGui.EndPopup();

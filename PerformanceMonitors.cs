@@ -28,11 +28,11 @@ public static class PerformanceMonitors {
     }
 
     public static void DrawTable(float? height = null) {
-        if (ImGui.Button("Reset All")) ClearAll();
+        if (ImGui.Button(Loc.T("Reset All"))) ClearAll();
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(150);
-        if (ImGui.BeginCombo("Display Type", $"{_displayType}")) {
+        if (ImGui.BeginCombo(Loc.T("Display Type"), $"{_displayType}")) {
             foreach (var e in Enum.GetValues<DisplayType>())
                 if (ImGui.Selectable($"{e}", _displayType == e))
                     _displayType = e;
@@ -40,21 +40,21 @@ public static class PerformanceMonitors {
         }
 
         if (ImGui.BeginTable("performanceTable", 8, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollX | ImGuiTableFlags.Resizable, new Vector2(ImGui.GetContentRegionAvail().X, height ?? 150 * ImGuiHelpers.GlobalScale))) {
-            ImGui.TableSetupColumn("Reset");
-            ImGui.TableSetupColumn("Key");
-            ImGui.TableSetupColumn("Last Check");
-            ImGui.TableSetupColumn("Average");
-            ImGui.TableSetupColumn("Maximum");
-            ImGui.TableSetupColumn("Per Second");
-            ImGui.TableSetupColumn("Count");
-            ImGui.TableSetupColumn("Hits per Second");
+            ImGui.TableSetupColumn(Loc.T("Reset"));
+            ImGui.TableSetupColumn(Loc.T("Key"));
+            ImGui.TableSetupColumn(Loc.T("Last Check"));
+            ImGui.TableSetupColumn(Loc.T("Average"));
+            ImGui.TableSetupColumn(Loc.T("Maximum"));
+            ImGui.TableSetupColumn(Loc.T("Per Second"));
+            ImGui.TableSetupColumn(Loc.T("Count"));
+            ImGui.TableSetupColumn(Loc.T("Hits per Second"));
 
             ImGui.TableHeadersRow();
 
             foreach (var log in Logs) {
                 if (log.Value.Count == 0) continue;
                 ImGui.TableNextColumn();
-                if (ImGui.SmallButton($"Reset##{log.Key}")) log.Value.Clear();
+                if (ImGui.SmallButton(Loc.T($"Reset##{log.Key}"))) log.Value.Clear();
                 ImGui.TableNextColumn();
                 ImGui.Text($"{log.Key}");
                 ImGui.TableNextColumn();

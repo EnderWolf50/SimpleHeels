@@ -108,7 +108,7 @@ public static class HotkeyHelper {
                 var cPos = ImGui.GetCursorScreenPos();
                 if (!buttonOnSameLine) ImGui.SetCursorScreenPos(ImGui.GetItemRectMin() - (ImGui.GetItemRectSize() + ImGui.GetStyle().ItemSpacing) * Vector2.UnitY);
                 if (buttonOnSameLine) ImGui.SameLine();
-                if (ImGui.Button(NewKeys.Count > 0 ? $"Confirm##{identifier}" : $"Cancel##{identifier}", ImGui.GetItemRectSize())) {
+                if (ImGui.Button(NewKeys.Count > 0 ? Loc.T($"Confirm##{identifier}") : Loc.T($"Cancel##{identifier}"), ImGui.GetItemRectSize())) {
                     _settingKey = null;
                     if (NewKeys.Count > 0) {
                         outKeys = NewKeys.ToArray();
@@ -135,7 +135,7 @@ public static class HotkeyHelper {
             var cPos = ImGui.GetCursorScreenPos();
             if (!buttonOnSameLine) ImGui.SetCursorScreenPos(ImGui.GetItemRectMin() - (ImGui.GetItemRectSize() + ImGui.GetStyle().ItemSpacing) * Vector2.UnitY);
             if (buttonOnSameLine) ImGui.SameLine();
-            if (ImGui.Button($"Set Keybind###setHotkeyButton{identifier}", ImGui.GetItemRectSize())) {
+            if (ImGui.Button(Loc.T($"Set Keybind###setHotkeyButton{identifier}"), ImGui.GetItemRectSize())) {
                 _settingKey = identifier;
             }
 
