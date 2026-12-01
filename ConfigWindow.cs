@@ -862,6 +862,13 @@ public class ConfigWindow : Window {
         ImGui.EndChild();
     }
 
+    private static string GetModelSlotName(ModelSlot slot) => slot switch {
+        ModelSlot.Top => Loc.T("Top"),
+        ModelSlot.Legs => Loc.T("Legs"),
+        ModelSlot.Feet => Loc.T("Feet"),
+        _ => slot.ToString(),
+    };
+
     private void ShowModelEditor() {
         if (mdlEditorException != null) {
             ImGui.TextColored(ImGuiColors.DalamudRed, $"{mdlEditorException}");
@@ -1331,10 +1338,10 @@ public class ConfigWindow : Window {
 
                                         ImGui.TextDisabled(Loc.T("Equip Slot:"));
                                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                                        if (ImGui.BeginCombo("##slotInput", $"{heelConfig.Slot}")) {
-                                            if (ImGui.Selectable($"{ModelSlot.Top}", heelConfig.Slot == ModelSlot.Top)) heelConfig.Slot = ModelSlot.Top;
-                                            if (ImGui.Selectable($"{ModelSlot.Legs}", heelConfig.Slot == ModelSlot.Legs)) heelConfig.Slot = ModelSlot.Legs;
-                                            if (ImGui.Selectable($"{ModelSlot.Feet}", heelConfig.Slot == ModelSlot.Feet)) heelConfig.Slot = ModelSlot.Feet;
+                                        if (ImGui.BeginCombo("##slotInput", GetModelSlotName(heelConfig.Slot))) {
+                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Top), heelConfig.Slot == ModelSlot.Top)) heelConfig.Slot = ModelSlot.Top;
+                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Legs), heelConfig.Slot == ModelSlot.Legs)) heelConfig.Slot = ModelSlot.Legs;
+                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Feet), heelConfig.Slot == ModelSlot.Feet)) heelConfig.Slot = ModelSlot.Feet;
                                             ImGui.EndCombo();
                                         }
 
@@ -1602,7 +1609,11 @@ public class ConfigWindow : Window {
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
 
-                        var previewEmoteName = characterConfig is not IpcCharacterConfig && e is { Editing: false, LinkedEmotes.Count: > 0 } ? $"{e.Emote.Name} (+ {e.LinkedEmotes.Count} other{(e.LinkedEmotes.Count > 1 ? "s" : "")})" : e.Emote.Name;
+                        var previewEmoteName = characterConfig is not IpcCharacterConfig && e is { Editing: false, LinkedEmotes.Count: > 0 }
+                            ? (e.LinkedEmotes.Count == 1
+                                ? Loc.F("{0} (+ {1} other)", e.Emote.Name, e.LinkedEmotes.Count)
+                                : Loc.F("{0} (+ {1} others)", e.Emote.Name, e.LinkedEmotes.Count))
+                            : e.Emote.Name;
 
                         ImGuiExt.IconTextFrame(e.Emote.Icon, previewEmoteName);
                         ImGui.TableNextColumn();

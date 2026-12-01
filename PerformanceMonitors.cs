@@ -27,14 +27,20 @@ public static class PerformanceMonitors {
         ImGui.Text($"{text}");
     }
 
+    private static string GetDisplayTypeName(DisplayType type) => type switch {
+        DisplayType.Milliseconds => Loc.T("Milliseconds"),
+        DisplayType.Ticks => Loc.T("Ticks"),
+        _ => type.ToString(),
+    };
+
     public static void DrawTable(float? height = null) {
         if (ImGui.Button(Loc.T("Reset All"))) ClearAll();
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(150);
-        if (ImGui.BeginCombo(Loc.T("Display Type"), $"{_displayType}")) {
+        if (ImGui.BeginCombo(Loc.T("Display Type"), GetDisplayTypeName(_displayType))) {
             foreach (var e in Enum.GetValues<DisplayType>())
-                if (ImGui.Selectable($"{e}", _displayType == e))
+                if (ImGui.Selectable(GetDisplayTypeName(e), _displayType == e))
                     _displayType = e;
             ImGui.EndCombo();
         }
