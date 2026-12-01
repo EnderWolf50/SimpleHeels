@@ -696,7 +696,7 @@ a2dccacc62	Debug/ExtraDebug.cs	214	internal-id	-
 c23e0e965c	Debug/ExtraDebug.cs	267	translate	P2	Address: {0:X}	!Address=地址#Addon:6369:0	位址：{0:X}	
 e9a42898e3	Debug/ExtraDebug.cs	268	preserve	-	{0:X}			
 29412bba8e	Debug/ExtraDebug.cs	270	translate	P2	Name: '{0}'		名稱：'{0}'	
-4e16471e76	Debug/ExtraDebug.cs	271	translate	P2	HomeWorld: '{0}'	Home World=原始 World#Addon:4728:0	原始 World：'{0}'	
+4e16471e76	Debug/ExtraDebug.cs	271	translate	P2	HomeWorld: '{0}'		原始伺服器：'{0}'	
 e52600a835	Debug/ExtraDebug.cs	273	translate	P2	Mode: {0}		模式：{0}	
 7f6b9ec041	Debug/ExtraDebug.cs	274	translate	P2	ModeParam: {0}		模式參數：{0}	
 9cf083f5ea	Debug/ExtraDebug.cs	276	translate	P2	Feet Model: {0}	Feet=腳部#Addon:745:0;!Feet=・腳部#Addon:11987:0;model=模型#glossary	腳部模型：{0}	

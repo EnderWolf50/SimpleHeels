@@ -208,7 +208,7 @@
   "Hold SHIFT to delete.": "按住 SHIFT 以刪除。",
   "Hold SHIFT to reset all values to zero": "按住 SHIFT 以將所有數值重置為零",
   "Hold SHIFT to unlock": "按住 SHIFT 以解鎖",
-  "HomeWorld: '{0}'": "原始 World：'{0}'",
+  "HomeWorld: '{0}'": "原始伺服器：'{0}'",
   "I didn't like spamming redraw until the game decided to start everyone at the same time": "我不想一直狂按重繪，直到遊戲剛好讓所有人同時開始",
   "ID: {0}, {1}": "ID：{0}, {1}",
   "INACTIVE": "未生效",
