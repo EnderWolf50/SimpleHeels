@@ -130,7 +130,7 @@ public unsafe class Plugin : IDalamudPlugin {
         extraDebug = new ExtraDebug(this, Config) { IsOpen = Config.ExtendedDebugOpen };
         windowSystem.AddWindow(extraDebug);
 
-        tempOffsetOverlay = new TempOffsetOverlay(Loc.F("{0} | Temp Offset###SimpleHeelsTempOffset", Name), this, Config);
+        tempOffsetOverlay = new TempOffsetOverlay($"{Name} | Temp Offset", this, Config);
         windowSystem.AddWindow(tempOffsetOverlay);
 
         pluginInterface.UiBuilder.Draw += windowSystem.Draw;

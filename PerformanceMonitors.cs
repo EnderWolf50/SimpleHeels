@@ -28,8 +28,8 @@ public static class PerformanceMonitors {
     }
 
     private static string GetDisplayTypeName(DisplayType type) => type switch {
-        DisplayType.Milliseconds => Loc.T("Milliseconds"),
-        DisplayType.Ticks => Loc.T("Ticks"),
+        DisplayType.Milliseconds => "Milliseconds",
+        DisplayType.Ticks => "Ticks",
         _ => type.ToString(),
     };
 
@@ -38,9 +38,9 @@ public static class PerformanceMonitors {
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(150);
-        if (ImGui.BeginCombo(Loc.T("Display Type"), GetDisplayTypeName(_displayType))) {
+        if (ImGui.BeginCombo(Loc.T("Display Type"), Loc.T(GetDisplayTypeName(_displayType)))) {
             foreach (var e in Enum.GetValues<DisplayType>())
-                if (ImGui.Selectable(GetDisplayTypeName(e), _displayType == e))
+                if (ImGui.Selectable(Loc.Label(GetDisplayTypeName(e)), _displayType == e))
                     _displayType = e;
             ImGui.EndCombo();
         }

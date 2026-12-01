@@ -863,9 +863,9 @@ public class ConfigWindow : Window {
     }
 
     private static string GetModelSlotName(ModelSlot slot) => slot switch {
-        ModelSlot.Top => Loc.T("Top"),
-        ModelSlot.Legs => Loc.T("Legs"),
-        ModelSlot.Feet => Loc.T("Feet"),
+        ModelSlot.Top => "Top",
+        ModelSlot.Legs => "Legs",
+        ModelSlot.Feet => "Feet",
         _ => slot.ToString(),
     };
 
@@ -1338,10 +1338,10 @@ public class ConfigWindow : Window {
 
                                         ImGui.TextDisabled(Loc.T("Equip Slot:"));
                                         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                                        if (ImGui.BeginCombo("##slotInput", GetModelSlotName(heelConfig.Slot))) {
-                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Top), heelConfig.Slot == ModelSlot.Top)) heelConfig.Slot = ModelSlot.Top;
-                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Legs), heelConfig.Slot == ModelSlot.Legs)) heelConfig.Slot = ModelSlot.Legs;
-                                            if (ImGui.Selectable(GetModelSlotName(ModelSlot.Feet), heelConfig.Slot == ModelSlot.Feet)) heelConfig.Slot = ModelSlot.Feet;
+                                        if (ImGui.BeginCombo("##slotInput", Loc.T(GetModelSlotName(heelConfig.Slot)))) {
+                                            if (ImGui.Selectable(Loc.Label(GetModelSlotName(ModelSlot.Top)), heelConfig.Slot == ModelSlot.Top)) heelConfig.Slot = ModelSlot.Top;
+                                            if (ImGui.Selectable(Loc.Label(GetModelSlotName(ModelSlot.Legs)), heelConfig.Slot == ModelSlot.Legs)) heelConfig.Slot = ModelSlot.Legs;
+                                            if (ImGui.Selectable(Loc.Label(GetModelSlotName(ModelSlot.Feet)), heelConfig.Slot == ModelSlot.Feet)) heelConfig.Slot = ModelSlot.Feet;
                                             ImGui.EndCombo();
                                         }
 

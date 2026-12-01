@@ -335,9 +335,9 @@ afb8c6a0fe	ConfigWindow.cs	837	translate	P1	DEBUG		除錯
 fc05999093	ConfigWindow.cs	839	preserve	-	Dalamud: {0}- ClientStructs: {1}[{2}]			version string without words
 67a845eae5	ConfigWindow.cs	841	translate	P1	Last Reported Data:		最後回報的資料：	
 e2a43d8845	ConfigWindow.cs	849	translate	P1	PERFORMANCE		效能	
-6776b7a49d	ConfigWindow.cs	866	translate	P1	Top		身體	
-0895084e95	ConfigWindow.cs	867	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	
-fad1f5b855	ConfigWindow.cs	868	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	
+6776b7a49d	ConfigWindow.cs	866	translate	P1	Top		上衣	wrapped at use: ConfigWindow.cs:1341
+0895084e95	ConfigWindow.cs	867	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	wrapped at use: ConfigWindow.cs:1341
+fad1f5b855	ConfigWindow.cs	868	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	wrapped at use: ConfigWindow.cs:1341
 93882202b0	ConfigWindow.cs	874	preserve	-	{0}			
 e4c8df8be0	ConfigWindow.cs	876	translate	P1	This is a very simple editor that allows setting the offset for a mdl file.		這是一個非常簡單的編輯器，可設定 mdl 檔案的偏移。	
 f264cc5fb0	ConfigWindow.cs	878	translate	P1	- Select a file		- 選擇檔案	
@@ -776,8 +776,8 @@ d2e6dd76e3	IpcCharacterConfig.cs	106	log	-	Error decoding IPC Character Config
 b312aa66d5	PerformanceMonitors.cs	23	preserve	-	{0: 0.000}ms			number format
 4417a36d81	PerformanceMonitors.cs	24	preserve	-	{0}			
 122e8e9d4e	PerformanceMonitors.cs	27	preserve	-	{0}			
-76edbe85c1	PerformanceMonitors.cs	31	translate	P1	Milliseconds		毫秒	
-b23b8dfb3c	PerformanceMonitors.cs	32	translate	P1	Ticks		Ticks	
+76edbe85c1	PerformanceMonitors.cs	31	translate	P1	Milliseconds		毫秒	wrapped at use: PerformanceMonitors.cs:41
+b23b8dfb3c	PerformanceMonitors.cs	32	translate	P1	Ticks		Ticks	wrapped at use: PerformanceMonitors.cs:41
 4e2c884a56	PerformanceMonitors.cs	37	translate	P1	Reset All		全部重置	
 1096ca717c	PerformanceMonitors.cs	41	translate	P1	Display Type	!Display Type=名牌樣式#Addon:7704:0	顯示類型	
 d3a1a7db47	PerformanceMonitors.cs	48	internal-id	-	performanceTable			
@@ -802,7 +802,7 @@ aecf63248a	Plugin.cs	62	preserve	-	48 89 5C 24 ?? 57 48 83 EC 20 80 89 ?? ?? ?? 
 f3da798842	Plugin.cs	107	internal-id	-	Plugin Startup	plugin=插件#glossary		PerformanceMonitors key
 1a6a75762a	Plugin.cs	111	log	-	Starting SimpleHeels - D: {0}- CS: {1}[{2}]			
 2090e2d038	Plugin.cs	123	preserve	-	{0} | Config			window name
-0943dab090	Plugin.cs	133	translate	P0	{0} | Temp Offset		{0} | 暫時偏移	
+0943dab090	Plugin.cs	133	preserve	-	{0} | Temp Offset			window ID as upstream; the overlay always draws with NoTitleBar, so the title is never shown
 74fd077a10	Plugin.cs	139	preserve	-	/heels			
 5054df1537	Plugin.cs	140	translate	P0	Open the {0} config window.\n		開啟 {0} 設定視窗。\n	
 b7716442ab	Plugin.cs	141	translate	P0	"/heels renamechar ""<source char name>|<source world>"" ""<target char name>|<target world>"" → Rename existing character config to new character config"	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Character Config=角色設定#Lobby:654:4	"/heels renamechar ""<來源角色名稱>|<來源 World>"" ""<目標角色名稱>|<目標 World>"" → 將現有的角色設定重新命名為新的角色設定"	

@@ -364,7 +364,7 @@
   "Ticks": "Ticks",
   "Time Since Report: {0:hh\\:mm\\:ss}": "距上次回報：{0:hh\\:mm\\:ss}",
   "Toggle with command": "以指令切換",
-  "Top": "身體",
+  "Top": "上衣",
   "Top:": "上衣：",
   "Transparent": "透明",
   "Try {0} temp help": "請嘗試 {0} temp help",
@@ -408,6 +408,5 @@
   "{0} is not a valid value.": "{0} 不是有效的數值。",
   "{0} temp set <options...> [silent]": "{0} temp set <選項...> [silent]",
   "{0} temp {1} <options...> [silent]": "{0} temp {1} <選項...> [silent]",
-  "{0} {1} is not a valid command.": "{0} {1} 不是有效的指令。",
-  "{0} | Temp Offset": "{0} | 暫時偏移"
+  "{0} {1} is not a valid command.": "{0} {1} 不是有效的指令。"
 }
