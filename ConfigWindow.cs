@@ -566,7 +566,7 @@ public class ConfigWindow : Window {
 
                         ImGui.SameLine();
                         ImGui.SetNextItemWidth(ImGuiHelpers.GlobalScale * 140);
-                        if (ImGui.BeginCombo("##world", c.World == ushort.MaxValue ? Loc.T("Non Player") : PluginService.Data.GetExcelSheet<World>()?.GetRowOrDefault(c.World)?.Name.ExtractText() ?? $"World#{c.World}", ImGuiComboFlags.HeightLargest)) {
+                        if (ImGui.BeginCombo("##world", c.World == ushort.MaxValue ? Loc.T("Non Player") : PluginService.Data.GetExcelSheet<World>()?.GetRowOrDefault(c.World)?.Name.ExtractText() ?? Loc.F("World#{0}", c.World), ImGuiComboFlags.HeightLargest)) {
                             var appearing = ImGui.IsWindowAppearing();
 
                             if (appearing) {
@@ -1048,7 +1048,7 @@ public class ConfigWindow : Window {
 
             using (ImRaii.Disabled(!ImGui.GetIO().KeyShift)) {
                 if (ImGui.Button(Loc.T("Create Group")) && selectedCharacter != null) {
-                    if (new GroupConfig { Label = $"Group from {selectedName}@{worldName}", HeelsConfig = selectedCharacter.HeelsConfig, EmoteConfigs = selectedCharacter.EmoteConfigs, Enabled = false }.Initialize() is GroupConfig group) {
+                    if (new GroupConfig { Label = Loc.F("Group from {0}@{1}", selectedName, worldName), HeelsConfig = selectedCharacter.HeelsConfig, EmoteConfigs = selectedCharacter.EmoteConfigs, Enabled = false }.Initialize() is GroupConfig group) {
                         var copy = JsonConvert.DeserializeObject<GroupConfig>(JsonConvert.SerializeObject(group));
                         if (copy != null) {
                             config.Groups.Add(copy);

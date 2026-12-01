@@ -38,9 +38,9 @@ public unsafe record EmoteIdentifier([property: JsonProperty("e")] uint EmoteMod
 
     private static string FetchName(uint emoteModeId) {
         var emoteMode = PluginService.Data.GetExcelSheet<EmoteMode>()?.GetRow(emoteModeId);
-        if (emoteMode == null) return $"EmoteMode#{emoteModeId}";
+        if (emoteMode == null) return Loc.F("EmoteMode#{0}", emoteModeId);
         var emote = emoteMode.Value.StartEmote;
-        if (!emote.IsValid || emote.RowId == 0) return $"EmoteMode#{emoteModeId}";
+        if (!emote.IsValid || emote.RowId == 0) return Loc.F("EmoteMode#{0}", emoteModeId);
         return emote.Value.Name.ExtractText();
     }
 

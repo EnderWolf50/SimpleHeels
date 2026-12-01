@@ -81,7 +81,7 @@ ba32519135	Changelog.cs	97	translate	P2	Disabled Simple Heels model attribute ed
 2c8f0c1100	Changelog.cs	99	preserve	-	0.10.0.0			
 6783075fc4	Changelog.cs	99	translate	P2	Updated for Dawntrail	Updated=更新#Addon:11189:0;Dawntrail=黃金之章#Addon:8175:0	更新以支援黃金之章	
 5695cf010a	Changelog.cs	100	preserve	-	0.9.3.5			
-408fca8af8	Changelog.cs	100	translate	P2	Fix support for new worlds.	World=World#Addon:13634:0	修正對新 World 的支援。	
+408fca8af8	Changelog.cs	100	translate	P2	Fix support for new worlds.	World=World#Addon:13634:0	修正對新伺服器的支援。	
 f6c7d225a6	Changelog.cs	101	preserve	-	0.9.3.4			
 ec753dda78	Changelog.cs	101	translate	P2	Fixed issue causing other players to appear to teleport for a brief moment when using emotes with precise positioning.	!Fixed=固定#Addon:7982:0;Other Players=其他玩家#Addon:7979:0;Emotes=情感動作#Addon:780:0	修正在使用精確定位的情感動作時，其他玩家看起來會短暫瞬移的問題。	
 f8a3ad6061	Changelog.cs	102	preserve	-	0.9.3.1			
@@ -192,7 +192,7 @@ e3d2ef8b6e	Changelog.cs	221	translate	P1	Old Versions		舊版本
 6a58cce9cf	ConfigWindow.cs	42	translate	P1	Smallclothes (Barefoot)	Smallclothes=內衣#Lobby:2067:3	內衣（赤腳）	
 a476d6db3d	ConfigWindow.cs	131	preserve	-	Penumbra.GetModDirectory			
 736e09275c	ConfigWindow.cs	134	log	-	Penumbra Folder: {0}			
-43cbfeaa6f	ConfigWindow.cs	148	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知 World#{0}	
+43cbfeaa6f	ConfigWindow.cs	148	translate	P1	UnknownWorld#{0}	World=World#Addon:13634:0	未知伺服器#{0}	
 9272a8e196	ConfigWindow.cs	149	translate	P1	Current Identity:		目前身分：	
 52960068f0	ConfigWindow.cs	151	translate	P1	Reset		重置	
 fc6f6f1d94	ConfigWindow.cs	154	preserve	-	\t{0}\n\t\t@ {1}			
@@ -270,7 +270,7 @@ a2abf848be	ConfigWindow.cs	562	internal-id	-	group_character_{0}
 a0ae0ced6e	ConfigWindow.cs	565	internal-id	-				
 ede436d75e	ConfigWindow.cs	569	internal-id	-				
 fd2a8a28bb	ConfigWindow.cs	569	translate	P1	Non Player	Player=玩家#Addon:973:0	非玩家	
-78fedd5b5d	ConfigWindow.cs	569	preserve	-	World#{0}	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		fallback label without words
+78fedd5b5d	ConfigWindow.cs	569	translate	P1	World#{0}	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	伺服器 #{0}	kept decision 651
 1e0dc64a75	ConfigWindow.cs	578	internal-id	-				
 a4c999c724	ConfigWindow.cs	578	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
 c7fd306c2e	ConfigWindow.cs	582	internal-id	-	worldScroll			
@@ -399,16 +399,16 @@ fff83263bf	ConfigWindow.cs	995	translate	P1	Preview displays based on {0} ({1})	
 8aeb408024	ConfigWindow.cs	1017	translate	P1	This character's config has been assigned by another plugin.	plugin=插件#glossary	此角色的設定已由其他插件指派。	
 f19d893b1b	ConfigWindow.cs	1020	translate	P1	Clear IPC		清除 IPC	
 442ffcd620	ConfigWindow.cs	1031	translate	P1	Character Name	Character Name=角色名#Addon:14055:0;!Character Name=姓名#Lobby:2038:3	角色名	
-84252d0c79	ConfigWindow.cs	1033	translate	P1	World	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	World	
+84252d0c79	ConfigWindow.cs	1033	translate	P1	World	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	伺服器	
 91a4c91e33	ConfigWindow.cs	1041	preserve	-	  {0}			
 ea8304c965	ConfigWindow.cs	1050	translate	P1	Create Group		建立群組	
-797762c6f8	ConfigWindow.cs	1051	preserve	-	Group from {0}@{1}			default group label stored in configuration
+797762c6f8	ConfigWindow.cs	1051	translate	P1	Group from {0}@{1}		來自 {0}@{1} 的群組	kept decision 649; default group label, created in the UI language
 391a96773f	ConfigWindow.cs	1065	translate	P1	Hold SHIFT\n\nCreates a new Group Assignment from this character's config.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT\n\n以此角色的設定建立新的群組指派。	
 870821cdaa	ConfigWindow.cs	1074	translate	P1	Rename Character Config	Character Config=角色設定#Lobby:654:4	重新命名角色設定	
 efbb00479b	ConfigWindow.cs	1092	translate	P1	Copy Character Config	Character Config=角色設定#Lobby:654:4	複製角色設定	
 11d5c2ae89	ConfigWindow.cs	1102	translate	P1	Change which character this character configuration is assigned to.	Character Configuration=角色設定#Addon:7500:0	變更此角色設定所指派的角色。	
 809f7eca03	ConfigWindow.cs	1102	translate	P1	Copy this character config to another character.	Character Config=角色設定#Lobby:654:4	將此角色設定複製到其他角色。	
-df90838cd7	ConfigWindow.cs	1104	translate	P1	Change the name or world in the boxes above.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	在上方欄位中變更名稱或 World。	
+df90838cd7	ConfigWindow.cs	1104	translate	P1	Change the name or world in the boxes above.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	在上方欄位中變更名稱或伺服器。	
 6c03de574e	ConfigWindow.cs	1106	translate	P1	The new character already has a configuration.	!New Character=創建新角色#Lobby:30:3	新角色已有設定。	
 ec3bff44e7	ConfigWindow.cs	1113	translate	P1	Character already exists in config.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	設定中已存在此角色。	
 e000589dc2	ConfigWindow.cs	1127	translate	P1	All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets.		此角色目前已停用所有鞋跟設定選項。勾選「啟用」標題下的核取方塊以啟用項目，開始套用鞋跟偏移。	
@@ -725,15 +725,15 @@ acd98efebe	Debug/ExtraDebug.cs	369	translate	P2	Clear Override for Target	Target
 95c68c746b	EmoteIdentifier.cs	12	external-schema	-	e			
 3a5686f81f	EmoteIdentifier.cs	12	external-schema	-	c			
 a10460bd83	EmoteIdentifier.cs	31	translate	P1	Mounted	!Mounted=騎乘狀態#Addon:179:0;Mounted=騎乘中#Addon:4976:0;!Mounted=搭乘中#Addon:11328:0	騎乘中	
-d2633d435f	EmoteIdentifier.cs	41	preserve	-	EmoteMode#{0}			fallback for a missing EmoteMode row
-210ce0669f	EmoteIdentifier.cs	43	preserve	-	EmoteMode#{0}			fallback for a missing EmoteMode row
+d2633d435f	EmoteIdentifier.cs	41	translate	P1	EmoteMode#{0}		情感動作模式 #{0}	kept decision 648
+210ce0669f	EmoteIdentifier.cs	43	translate	P1	EmoteMode#{0}		情感動作模式 #{0}	kept decision 648
 11cb03c96d	EmoteIdentifier.cs	67	translate	P1	{0} Pose {1}	!Pose=動作#Addon:14690:0	{0} 姿勢 {1}	
 9f2865998b	Files/MdlFile.cs	213	internal-id	-	Flags1			mdl file field name
 018f94bfae	Files/MdlFile.cs	216	internal-id	-	Flags2			mdl file field name
 2bc559a162	Files/MdlFile.cs	222	internal-id	-	Unknown5			mdl file field name
 c5897d3c51	GizmoOverlay.cs	27	internal-id	-	#{0}			
 b967eefaad	GizmoOverlayForMinion.cs	43	internal-id	-	#Minion_{0}			
-cc82b23381	GroupConfig.cs	16	preserve	-	New Group			default group label stored in configuration
+cc82b23381	GroupConfig.cs	16	translate	P1	New Group		新群組	kept decision 650; default group label, created in the UI language
 948ac7172d	HotkeyHelper.cs	17	preserve	-	0			
 faecae161e	HotkeyHelper.cs	18	preserve	-	1			
 0bc503d689	HotkeyHelper.cs	19	preserve	-	2			
@@ -805,7 +805,7 @@ f3da798842	Plugin.cs	107	internal-id	-	Plugin Startup	plugin=插件#glossary		Pe
 0943dab090	Plugin.cs	133	preserve	-	{0} | Temp Offset			window ID as upstream; the overlay always draws with NoTitleBar, so the title is never shown
 74fd077a10	Plugin.cs	139	preserve	-	/heels			
 5054df1537	Plugin.cs	140	translate	P0	Open the {0} config window.\n		開啟 {0} 設定視窗。\n	
-b7716442ab	Plugin.cs	141	translate	P0	"/heels renamechar ""<source char name>|<source world>"" ""<target char name>|<target world>"" → Rename existing character config to new character config"	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Character Config=角色設定#Lobby:654:4	"/heels renamechar ""<來源角色名稱>|<來源 World>"" ""<目標角色名稱>|<目標 World>"" → 將現有的角色設定重新命名為新的角色設定"	
+b7716442ab	Plugin.cs	141	translate	P0	"/heels renamechar ""<source char name>|<source world>"" ""<target char name>|<target world>"" → Rename existing character config to new character config"	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;Character Config=角色設定#Lobby:654:4	"/heels renamechar ""<來源角色名稱>|<來源伺服器>"" ""<目標角色名稱>|<目標伺服器>"" → 將現有的角色設定重新命名為新的角色設定"	
 84f1dcc6be	Plugin.cs	163	log	-	Unloading LivePose Module.			
 9f4618dc5b	Plugin.cs	164	translate	P0	Unloading LivePose module.		正在卸載 LivePose 模組。	
 e17465322f	Plugin.cs	175	parser	-	LivePose			
@@ -944,13 +944,13 @@ ded647ae80	Plugin.cs	1070	preserve	-	""""
 da3669d5ce	Plugin.cs	1107	preserve	-	/heels identity set 			
 ca725294ba	Plugin.cs	1107	translate	P0	<name>		<名稱>	
 a7dd304a36	Plugin.cs	1107	preserve	-	 | 			
-a65f4ac41c	Plugin.cs	1107	translate	P0	[server]	World=World#Addon:13634:0	[World]	
+a65f4ac41c	Plugin.cs	1107	translate	P0	[server]	World=World#Addon:13634:0	[伺服器]	
 aef7235b3c	Plugin.cs	1111	preserve	-	/heels identity reset			
 63b60c188f	Plugin.cs	1121	preserve	-	reset			
 e174f01e67	Plugin.cs	1125	preserve	-	set			
 3f294216e6	Plugin.cs	1132	preserve	-	 			
-dc2e7f09b4	Plugin.cs	1146	translate	P0	World not found: '{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：'{0}'	
-ce0b7bf11e	Plugin.cs	1153	translate	P0	World not found: 'World#{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到 World：'World#{0}'	
+dc2e7f09b4	Plugin.cs	1146	translate	P0	World not found: '{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到伺服器：'{0}'	
+ce0b7bf11e	Plugin.cs	1153	translate	P0	World not found: 'World#{0}'	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0;!Not Found=不存在#OnlineStatus:9:6	找不到伺服器：'伺服器#{0}'	
 f468b6f254	Plugin.cs	1195	parser	-	heels_offset=			
 b9a5d44ceb	Plugin.cs	1197	parser	-	heels_offset_			
 b23930749d	Plugin.cs	1198	parser	-	n_			
