@@ -864,6 +864,7 @@ public class ConfigWindow : Window {
 
     // Group labels are saved in English; the two default labels are translated where they are drawn.
     private static string GroupLabel(string label) {
+        if (string.IsNullOrEmpty(label)) return label ?? string.Empty;
         if (label == "New Group") return Loc.T("New Group");
         var at = label.LastIndexOf('@');
         if (label.StartsWith("Group from ", StringComparison.Ordinal) && at > "Group from ".Length)
