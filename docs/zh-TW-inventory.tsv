@@ -335,301 +335,307 @@ afb8c6a0fe	ConfigWindow.cs	837	translate	P1	DEBUG		除錯
 fc05999093	ConfigWindow.cs	839	preserve	-	Dalamud: {0}- ClientStructs: {1}[{2}]			version string without words
 67a845eae5	ConfigWindow.cs	841	translate	P1	Last Reported Data:		最後回報的資料：	
 e2a43d8845	ConfigWindow.cs	849	translate	P1	PERFORMANCE		效能	
-6776b7a49d	ConfigWindow.cs	866	translate	P1	Top		上衣	wrapped at use: ConfigWindow.cs:1341
-0895084e95	ConfigWindow.cs	867	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	wrapped at use: ConfigWindow.cs:1341
-fad1f5b855	ConfigWindow.cs	868	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	wrapped at use: ConfigWindow.cs:1341
-93882202b0	ConfigWindow.cs	874	preserve	-	{0}			
-e4c8df8be0	ConfigWindow.cs	876	translate	P1	This is a very simple editor that allows setting the offset for a mdl file.		這是一個非常簡單的編輯器，可設定 mdl 檔案的偏移。	
-f264cc5fb0	ConfigWindow.cs	878	translate	P1	- Select a file		- 選擇檔案	
-ebad64c30c	ConfigWindow.cs	879	translate	P1	- Set Offset		- 設定偏移	
-939967c885	ConfigWindow.cs	880	translate	P1	- Save the modified file		- 儲存修改後的檔案	
-2e9c35798e	ConfigWindow.cs	886	internal-id	-				
-49fb25790b	ConfigWindow.cs	889	translate	P1	Loaded File		已載入的檔案	
-6812678c71	ConfigWindow.cs	890	translate	P1	Use TexTools safe attribute		使用 TexTools 安全屬性	
-9d87f0193a	ConfigWindow.cs	892	translate	P1	Heels Offset		鞋跟偏移	
-120ddd5507	ConfigWindow.cs	892	preserve	-	%.5f			
-7d6d8ebcbc	ConfigWindow.cs	893	parser	-	heels_offset			
-6592562eeb	ConfigWindow.cs	895	translate	P1	Model has no offset assigned.	model=模型#glossary	模型未指定偏移。	
-2a44509dc7	ConfigWindow.cs	897	parser	-	n_			
-52735e0b21	ConfigWindow.cs	897	parser	-	-			
-4322c6f7e2	ConfigWindow.cs	898	translate	P1	Current Offset: {0}		目前偏移：{0}	
-17c9cc0c20	ConfigWindow.cs	900	translate	P1	Current Offset: {0}		目前偏移：{0}	
-ad04a0b369	ConfigWindow.cs	903	translate	P1	Save MDL File		儲存 MDL 檔案	
-62237956af	ConfigWindow.cs	910	translate	P1	Save MDL File...		儲存 MDL 檔案...	
-d467226287	ConfigWindow.cs	910	preserve	-	MDL File{.mdl}			file dialog filter spec
-823d789763	ConfigWindow.cs	910	preserve	-	output.mdl			
-337ef049ae	ConfigWindow.cs	910	preserve	-	.mdl			
-c38c75dc4f	ConfigWindow.cs	911	parser	-	heels_offset			
-17968257b9	ConfigWindow.cs	913	parser	-	-			
-bc1abaf9c7	ConfigWindow.cs	913	parser	-	n_			
-8d4dabf7ad	ConfigWindow.cs	913	parser	-	.			
-b34f8a3d17	ConfigWindow.cs	913	parser	-	_			
-e6edba2add	ConfigWindow.cs	913	parser	-	0			
-ab9105e28c	ConfigWindow.cs	913	parser	-	a			
-2f95fce2b0	ConfigWindow.cs	913	parser	-	1			
-7a6e2be8e3	ConfigWindow.cs	913	parser	-	b			
-2abfd6f0bb	ConfigWindow.cs	913	parser	-	2			
-c8f5ab09bc	ConfigWindow.cs	913	parser	-	c			
-3a4f94a526	ConfigWindow.cs	913	parser	-	3			
-a975d2b73a	ConfigWindow.cs	913	parser	-	d			
-04d00abaef	ConfigWindow.cs	913	parser	-	4			
-99598975cd	ConfigWindow.cs	913	parser	-	e			
-786284133c	ConfigWindow.cs	913	parser	-	5			
-539646a236	ConfigWindow.cs	913	parser	-	f			
-5c801034a1	ConfigWindow.cs	913	parser	-	6			
-9dd3410ac3	ConfigWindow.cs	913	parser	-	g			
-a546392182	ConfigWindow.cs	913	parser	-	7			
-5956a2494d	ConfigWindow.cs	913	parser	-	h			
-99bca561e8	ConfigWindow.cs	913	parser	-	8			
-435cc34935	ConfigWindow.cs	913	parser	-	i			
-1f577cd7ba	ConfigWindow.cs	913	parser	-	9			
-5c56fd77df	ConfigWindow.cs	913	parser	-	j			
-afe1886bbe	ConfigWindow.cs	915	internal-id	-	heels_offset_{0}			model attribute written to the mdl file
-3710246937	ConfigWindow.cs	917	internal-id	-	heels_offset={0}			model attribute written to the mdl file
-84dcba0beb	ConfigWindow.cs	930	translate	P1	Cancel		取消	
-1f39ce97e8	ConfigWindow.cs	934	translate	P1	Select MDL File		選擇 MDL 檔案	
-7a84317e7c	ConfigWindow.cs	941	translate	P1	Select MDL File...		選擇 MDL 檔案...	
-feccdf159a	ConfigWindow.cs	941	preserve	-	MDL File{.mdl}			file dialog filter spec
-3d57c56a1a	ConfigWindow.cs	944	log	-	Loading MDL: {0}			
-45d17f2e23	ConfigWindow.cs	950	parser	-	heels_offset			
-4626ceb4d3	ConfigWindow.cs	957	parser	-	n_			
-3a9129f2de	ConfigWindow.cs	957	parser	-	-			
-fff83263bf	ConfigWindow.cs	995	translate	P1	Preview displays based on {0} ({1})		預覽依據 {0}（{1}）顯示	
-19f2d907b6	ConfigWindow.cs	997	translate	P1	Preview displays based on {0} (NPC)	NPC=NPC#glossary	預覽依據 {0}（NPC）顯示	
-8aeb408024	ConfigWindow.cs	1017	translate	P1	This character's config has been assigned by another plugin.	plugin=插件#glossary	此角色的設定已由其他插件指派。	
-f19d893b1b	ConfigWindow.cs	1020	translate	P1	Clear IPC		清除 IPC	
-442ffcd620	ConfigWindow.cs	1031	translate	P1	Character Name	Character Name=角色名#Addon:14055:0;!Character Name=姓名#Lobby:2038:3	角色名	
-84252d0c79	ConfigWindow.cs	1033	translate	P1	World	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	伺服器	
-91a4c91e33	ConfigWindow.cs	1041	preserve	-	  {0}			
-ea8304c965	ConfigWindow.cs	1050	translate	P1	Create Group		建立群組	
-797762c6f8	ConfigWindow.cs	1051	translate	P1	Group from {0}@{1}		來自 {0}@{1} 的群組	kept decision 649; default group label, created in the UI language
-391a96773f	ConfigWindow.cs	1065	translate	P1	Hold SHIFT\n\nCreates a new Group Assignment from this character's config.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT\n\n以此角色的設定建立新的群組指派。	
-870821cdaa	ConfigWindow.cs	1074	translate	P1	Rename Character Config	Character Config=角色設定#Lobby:654:4	重新命名角色設定	
-efbb00479b	ConfigWindow.cs	1092	translate	P1	Copy Character Config	Character Config=角色設定#Lobby:654:4	複製角色設定	
-11d5c2ae89	ConfigWindow.cs	1102	translate	P1	Change which character this character configuration is assigned to.	Character Configuration=角色設定#Addon:7500:0	變更此角色設定所指派的角色。	
-809f7eca03	ConfigWindow.cs	1102	translate	P1	Copy this character config to another character.	Character Config=角色設定#Lobby:654:4	將此角色設定複製到其他角色。	
-df90838cd7	ConfigWindow.cs	1104	translate	P1	Change the name or world in the boxes above.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	在上方欄位中變更名稱或伺服器。	
-6c03de574e	ConfigWindow.cs	1106	translate	P1	The new character already has a configuration.	!New Character=創建新角色#Lobby:30:3	新角色已有設定。	
-ec3bff44e7	ConfigWindow.cs	1113	translate	P1	Character already exists in config.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	設定中已存在此角色。	
-e000589dc2	ConfigWindow.cs	1127	translate	P1	All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets.		此角色目前已停用所有鞋跟設定選項。勾選「啟用」標題下的核取方塊以啟用項目，開始套用鞋跟偏移。	
-759fe4e5be	ConfigWindow.cs	1141	preserve	-	n_root			
-9ded75896b	ConfigWindow.cs	1146	translate	P1	Customize Plus is modifying the root node of '{0}'	!node=採集點#glossary	Customize Plus 正在修改「{0}」的根節點	
-c4da2e8f0c	ConfigWindow.cs	1147	translate	P1	Simple Heels WILL NOT work for this character.		Simple Heels 將無法對此角色運作。	
-990dc70b57	ConfigWindow.cs	1155	translate	P1	Enable offsets for {0}		為 {0} 啟用偏移	
-f6ffcbb364	ConfigWindow.cs	1161	translate	P1	This config is disabled.		此設定已停用。	
-e5d672b11e	ConfigWindow.cs	1166	translate	P1	Equipment Offsets	Equipment=裝備#Addon:11333:0	裝備偏移	
-1322d1ae2c	ConfigWindow.cs	1177	internal-id	-	OffsetsTable			
-e9c33a9850	ConfigWindow.cs	1178	translate	P1	Enable		啟用	
-a1ce855aca	ConfigWindow.cs	1179	translate	P1	Label		標籤	
-8a9e8f9e21	ConfigWindow.cs	1180	translate	P1	Offset		偏移	
-d72013c735	ConfigWindow.cs	1181	translate	P1	Clothing		服裝	
-f5600cab21	ConfigWindow.cs	1182	preserve	-				
-7753909c79	ConfigWindow.cs	1188	internal-id	-	heels_{0}			
-c2513996a9	ConfigWindow.cs	1197	preserve	-	{0}			
-54b3c14028	ConfigWindow.cs	1205	translate	P1	Unlock Entry	!Entry=入場許可#Addon:15392:0	解鎖項目	
-7f53970635	ConfigWindow.cs	1207	translate	P1	Hold SHIFT to unlock	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以解鎖	
-7eaae545db	ConfigWindow.cs	1209	translate	P1	Lock Entry	!Entry=入場許可#Addon:15392:0	鎖定項目	
-0ce51ede00	ConfigWindow.cs	1224	preserve	-	{0}			
-ea2d5dff58	ConfigWindow.cs	1230	translate	P1	Hold SHIFT to delete.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除。	
-bf6039d705	ConfigWindow.cs	1236	preserve	-	{0}			
-13045b19b7	ConfigWindow.cs	1246	internal-id	-				
-46eaeec4fb	ConfigWindow.cs	1264	translate	P1	Click to disable heel config entry.		點擊以停用鞋跟設定項目。	
-334f4a217b	ConfigWindow.cs	1266	translate	P1	Click to enable heel config entry.		點擊以啟用鞋跟設定項目。	
-549b3c6187	ConfigWindow.cs	1270	translate	P1	'{0}' will be disabled as it affects the same items.		「{0}」影響相同的物品，因此將被停用。	
-f557dd0ca1	ConfigWindow.cs	1272	translate	P1	An entry affecting the same items will be disabled.		影響相同物品的項目將被停用。	
-4f0356ff80	ConfigWindow.cs	1284	internal-id	-				
-d813c8c5fb	ConfigWindow.cs	1289	preserve	-				
-890b191f5b	ConfigWindow.cs	1289	preserve	-	%.5f			
-7ba2ff8a45	ConfigWindow.cs	1297	parser	-	-			
-50b0597ba2	ConfigWindow.cs	1297	parser	-	n_			
-3ee7c5cb53	ConfigWindow.cs	1297	parser	-	.			
-4549d110f6	ConfigWindow.cs	1297	parser	-	_			
-a92994da6b	ConfigWindow.cs	1297	parser	-	0			
-c80455d085	ConfigWindow.cs	1297	parser	-	a			
-9d7c1a2a90	ConfigWindow.cs	1297	parser	-	1			
-8a9eefb787	ConfigWindow.cs	1297	parser	-	b			
-81d4055223	ConfigWindow.cs	1297	parser	-	2			
-22a84acf81	ConfigWindow.cs	1297	parser	-	c			
-0d8a127fd6	ConfigWindow.cs	1297	parser	-	3			
-a31385d2ce	ConfigWindow.cs	1297	parser	-	d			
-e1c5255a12	ConfigWindow.cs	1297	parser	-	4			
-a0afb76a1a	ConfigWindow.cs	1297	parser	-	e			
-b288f251f5	ConfigWindow.cs	1297	parser	-	5			
-e004f308f8	ConfigWindow.cs	1297	parser	-	f			
-d948281eaa	ConfigWindow.cs	1297	parser	-	6			
-c6b8267247	ConfigWindow.cs	1297	parser	-	g			
-c4f5d1f494	ConfigWindow.cs	1297	parser	-	7			
-d1b5e87faf	ConfigWindow.cs	1297	parser	-	h			
-d70f5f0418	ConfigWindow.cs	1297	parser	-	8			
-f406d009d1	ConfigWindow.cs	1297	parser	-	i			
-30d948cec3	ConfigWindow.cs	1297	parser	-	9			
-9e1ec4bb00	ConfigWindow.cs	1297	parser	-	j			
-ddabf2fa99	ConfigWindow.cs	1298	internal-id	-	heels_offset_{0}			clipboard attribute for mod developers
-93cff11897	ConfigWindow.cs	1302	parser	-	-			
-666df54151	ConfigWindow.cs	1302	parser	-	n_			
-8a99887e4b	ConfigWindow.cs	1302	parser	-	.			
-e2c6ce5e4a	ConfigWindow.cs	1302	parser	-	_			
-554424d0a4	ConfigWindow.cs	1302	parser	-	0			
-b77550d23c	ConfigWindow.cs	1302	parser	-	a			
-76a21b6484	ConfigWindow.cs	1302	parser	-	1			
-02bb35b9c2	ConfigWindow.cs	1302	parser	-	b			
-de16668f91	ConfigWindow.cs	1302	parser	-	2			
-fed6fe9758	ConfigWindow.cs	1302	parser	-	c			
-91d627632f	ConfigWindow.cs	1302	parser	-	3			
-f48450ed79	ConfigWindow.cs	1302	parser	-	d			
-d26bfd2115	ConfigWindow.cs	1302	parser	-	4			
-1d0b21bb7f	ConfigWindow.cs	1302	parser	-	e			
-3f6e49820e	ConfigWindow.cs	1302	parser	-	5			
-868c514504	ConfigWindow.cs	1302	parser	-	f			
-f6118f01dc	ConfigWindow.cs	1302	parser	-	6			
-e9bb16c050	ConfigWindow.cs	1302	parser	-	g			
-bdc737dae2	ConfigWindow.cs	1302	parser	-	7			
-837e8ace9b	ConfigWindow.cs	1302	parser	-	h			
-345bd78b52	ConfigWindow.cs	1302	parser	-	8			
-d8577c930a	ConfigWindow.cs	1302	parser	-	i			
-d451154b7c	ConfigWindow.cs	1302	parser	-	9			
-f7078bb4eb	ConfigWindow.cs	1302	parser	-	j			
-26f20a373d	ConfigWindow.cs	1303	translate	P1	Copy Attribute Offset:\nheels_offset_{0}	!Attribute=目標屬性#Addon:2457:0;!Attribute=屬性#Addon:2479:0;!Attribute=性能#Addon:4430:0	複製屬性偏移：\nheels_offset_{0}	
-409477efe1	ConfigWindow.cs	1316	preserve	-	[Penumbra] 			product name
-5fc5ec7157	ConfigWindow.cs	1316	preserve	-	[{0}] 			
-947f8d2102	ConfigWindow.cs	1316	preserve	-				
-ec017f8d2e	ConfigWindow.cs	1318	preserve	-	[{0}] 			
-fd85469a0c	ConfigWindow.cs	1318	internal-id	-				
-344c444180	ConfigWindow.cs	1322	internal-id	-				
-fe6adde77e	ConfigWindow.cs	1323	internal-id	-				
-fbaa03bbdb	ConfigWindow.cs	1325	translate	P1	Model ID	!ID=編號#Addon:1897:0;model=模型#glossary	模型 ID	
-de3e5f94d2	ConfigWindow.cs	1331	translate	P1	Model Path	model=模型#glossary	模型路徑	
-1e4645bd0c	ConfigWindow.cs	1331	translate	P1	Model ID	!ID=編號#Addon:1897:0;model=模型#glossary	模型 ID	
-41cc7b5992	ConfigWindow.cs	1331	internal-id	-				
-810cedb6eb	ConfigWindow.cs	1334	translate	P1	Assign offset based on the file path of the model, this can be a game path or a penumbra mod path.	!Assign=委託#Addon:2353:0;model=模型#glossary;mod=模組#glossary	依據模型的檔案路徑指定偏移，可以是遊戲路徑或 Penumbra 模組路徑。	
-a28664b7bf	ConfigWindow.cs	1335	translate	P1	File Path:		檔案路徑：	
-9e982edaab	ConfigWindow.cs	1337	internal-id	-				
-5cc08e0634	ConfigWindow.cs	1339	translate	P1	Equip Slot:	Equip=裝備#Addon:96:0;!Equip=變更裝備#Addon:757:0;!Equip=僱員裝備#Addon:778:0;!Equip=應用#Addon:3193:0	裝備欄位：	
-d9cea9cbed	ConfigWindow.cs	1341	internal-id	-				
-c466a060f1	ConfigWindow.cs	1355	translate	P1	Current Model Path	model=模型#glossary	目前的模型路徑	
-5cbc7a523b	ConfigWindow.cs	1370	internal-id	-				
-a1b52ed09c	ConfigWindow.cs	1370	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
-f647e303f4	ConfigWindow.cs	1372	preserve	-				
-9bae58ee01	ConfigWindow.cs	1375	translate	P1	Unknown#{0}		未知#{0}	
-61d11cb385	ConfigWindow.cs	1380	preserve	-	{0}			
-2bc9cb97ed	ConfigWindow.cs	1399	translate	P1	Model Path	model=模型#glossary	模型路徑	
-fec4d0241b	ConfigWindow.cs	1415	translate	P1	Currently Wearing		目前穿著中	
-92e6a2b6be	ConfigWindow.cs	1438	translate	P1	You are wearing items that match multiple enabled config entries.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	你穿著的物品符合多個已啟用的設定項目。	
-85a77d60ff	ConfigWindow.cs	1444	translate	P1	Offsets will be applied to: 		偏移將套用至：	
-1659bae462	ConfigWindow.cs	1445	translate	P1	 - The first enabled '[Top]' option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 你穿著的第一個已啟用的「[上衣]」選項。	
-2c63b6b382	ConfigWindow.cs	1446	translate	P1	 - Then the first enabled '[Legs]' option you are wearing.	!The First=第一世界#PlaceName:3701:0;Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	 - 接著是你穿著的第一個已啟用的「[腿部]」選項。	
-9155570146	ConfigWindow.cs	1447	translate	P1	 - Finally the first enabled feet option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 最後是你穿著的第一個已啟用的腳部選項。	
-b53793daad	ConfigWindow.cs	1470	translate	P1	Add an Entry for {0}	!Entry=入場許可#Addon:15392:0	為 {0} 新增項目	
-85423b5e9f	ConfigWindow.cs	1485	preserve	-	[Penumbra] 			product name
-310aa3244b	ConfigWindow.cs	1485	preserve	-	[{0}] 			
-13bff03a90	ConfigWindow.cs	1485	preserve	-				
-870bceba45	ConfigWindow.cs	1487	preserve	-	[{0}] 			
-40fd6b3311	ConfigWindow.cs	1487	preserve	-				
-cbd7b0bb44	ConfigWindow.cs	1490	translate	P1	Add Path: {0}		新增路徑：{0}	
-040b5c689e	ConfigWindow.cs	1495	preserve	-	{0}			
-c332e61125	ConfigWindow.cs	1504	translate	P1	Add New Entry	!Entry=入場許可#Addon:15392:0	新增項目	
-8c2243af5b	ConfigWindow.cs	1520	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
-bd4f504121	ConfigWindow.cs	1522	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
-6945a472b8	ConfigWindow.cs	1527	internal-id	-	emoteOffsets			
-180602ce09	ConfigWindow.cs	1530	translate	P1	Enable		啟用	
-0bef9466fd	ConfigWindow.cs	1531	translate	P1	Label		標籤	
-f2df041774	ConfigWindow.cs	1533	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
-5b9f008f62	ConfigWindow.cs	1534	translate	P1	Rel.		相對	column header abbreviation of Relative
-0e09317324	ConfigWindow.cs	1536	translate	P1	Offset Height		高度偏移	
-55854b7140	ConfigWindow.cs	1537	translate	P1	Offset Forward		前方偏移	
-bba267dac6	ConfigWindow.cs	1538	translate	P1	Offset Side		側向偏移	
-09a9213af8	ConfigWindow.cs	1539	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉	
-baf1e3d664	ConfigWindow.cs	1541	translate	P1	Offset		偏移	
-8accaa82ad	ConfigWindow.cs	1544	internal-id	-				
-4075bf1b76	ConfigWindow.cs	1557	internal-id	-	emoteConfig_{0}			
-c8b1e21735	ConfigWindow.cs	1577	translate	P1	Hold SHIFT to reset all values to zero	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以將所有數值重置為零	
-fc7a356c77	ConfigWindow.cs	1589	translate	P1	Hold SHIFT to delete	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除	
-f532379d3a	ConfigWindow.cs	1601	internal-id	-				
-2719d4648d	ConfigWindow.cs	1606	preserve	-				
-05eb3b2fa9	ConfigWindow.cs	1614	translate	P1	{0} (+ {1} other)		{0}（另含 {1} 個）	
-ee7d3e38f0	ConfigWindow.cs	1615	translate	P1	{0} (+ {1} others)		{0}（另含 {1} 個）	
-e4109bf792	ConfigWindow.cs	1620	internal-id	-				
-eff52c6c0b	ConfigWindow.cs	1625	internal-id	-				
-4b80786b73	ConfigWindow.cs	1628	internal-id	-				
-31deacd140	ConfigWindow.cs	1631	internal-id	-				
-039a6c1242	ConfigWindow.cs	1636	internal-id	-				
-6aa4bd7349	ConfigWindow.cs	1636	preserve	-	%.0f			
-1bc2afa6c6	ConfigWindow.cs	1644	translate	P1	  Rotation  	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	  旋轉  	width measure for the Rotation editor label
-8ed16cb889	ConfigWindow.cs	1645	translate	P1	Height		高度	
-a75ebf8dd6	ConfigWindow.cs	1646	translate	P1	Forward		前方	
-de905390b1	ConfigWindow.cs	1647	translate	P1	Side		側向	
-3c0c9b89a2	ConfigWindow.cs	1649	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉	
-f66d9b8a70	ConfigWindow.cs	1649	preserve	-	%.0f			
-0570397ece	ConfigWindow.cs	1661	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
-ddafbb73a5	ConfigWindow.cs	1666	internal-id	-	linkedEmote_{0}			
-68b7153c3d	ConfigWindow.cs	1674	preserve	-	{0}			
-28b2b719e9	ConfigWindow.cs	1682	translate	P1	Unlink Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	取消連結情感動作	
-fbcb5eb44a	ConfigWindow.cs	1682	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
-b375de7eeb	ConfigWindow.cs	1689	translate	P1	Remove Linked Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	移除已連結的情感動作	
-a08e9046fa	ConfigWindow.cs	1689	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
-74765fbd4c	ConfigWindow.cs	1698	preserve	-	{0}			
-3c89da585d	ConfigWindow.cs	1709	preserve	-	{0}			
-d617424f1a	ConfigWindow.cs	1714	translate	P1	Linked Emotes use the same offset as their base.	Emotes=情感動作#Addon:780:0	已連結的情感動作使用與其基礎動作相同的偏移。	
-ea8553785b	ConfigWindow.cs	1727	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
-03d036cd37	ConfigWindow.cs	1747	translate	P1	Link Active Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作	
-0e77bfe31b	ConfigWindow.cs	1749	translate	P1	Link Active Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作：\n{0}	
-d76590a839	ConfigWindow.cs	1757	internal-id	-				
-c6bb8cef07	ConfigWindow.cs	1757	translate	P1	Link Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結情感動作...	
-2a71fe5694	ConfigWindow.cs	1764	internal-id	-				
-8c813326c2	ConfigWindow.cs	1764	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
-fb861f6ead	ConfigWindow.cs	1766	internal-id	-				
-d911571e78	ConfigWindow.cs	1813	translate	P1	Add Current Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作	
-4a7cb4d907	ConfigWindow.cs	1815	translate	P1	Add Current Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作：\n{0}	
-6396b77b41	ConfigWindow.cs	1821	internal-id	-				
-d69ede51ac	ConfigWindow.cs	1821	translate	P1	Add Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增情感動作...	
-51f8870eb5	ConfigWindow.cs	1828	internal-id	-				
-85ab1879be	ConfigWindow.cs	1828	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
-1a1c93ad91	ConfigWindow.cs	1829	internal-id	-				
-8c19b8f470	ConfigWindow.cs	1851	translate	P1	Default Offset		預設偏移	
-33b76a4e97	ConfigWindow.cs	1853	translate	P1	The default offset will be used for all footwear that has not been configured.		所有未設定的鞋類都會使用預設偏移。	
-2ce9c4d7cd	ConfigWindow.cs	1855	translate	P1	Default offset is active		預設偏移生效中	
-01c03b8114	ConfigWindow.cs	1859	translate	P1	Debug Information		除錯資訊	
-1cfb51349f	ConfigWindow.cs	1860	translate	P1	Active Offset		生效偏移	
-213f45d978	ConfigWindow.cs	1862	translate	P1	No Active Offset		無生效偏移	
-4a2283b377	ConfigWindow.cs	1864	translate	P1	Using Default Offset: {0}		使用預設偏移：{0}	
-92a1d7f15c	ConfigWindow.cs	1871	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
-8e3f436dbd	ConfigWindow.cs	1874	translate	P1	None		無	
-798f8fa24c	ConfigWindow.cs	1886	translate	P1	IPC Data		IPC 資料	
-ccc18b0e92	ConfigWindow.cs	1888	translate	P1	Position Error:		位置錯誤：	
-dcbc3271d5	ConfigWindow.cs	1897	translate	P1	Position: {0}		位置：{0}	
-b935101a01	ConfigWindow.cs	1898	translate	P1	Rotation: {0}	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉：{0}	
-5a06b48654	ConfigWindow.cs	1914	translate	P1	Data		資料	root label of the IPC data viewer
-460d349cc8	ConfigWindow.cs	1944	translate	P1	This entry is {0}		此項目{0}	
-66df952a65	ConfigWindow.cs	1944	translate	P1	ACTIVE		生效中	
-c84e7a1af4	ConfigWindow.cs	1944	translate	P1	INACTIVE		未生效	
-917b5231b3	ConfigWindow.cs	1947	translate	P1	Another entry is being applied first.		另一個項目會優先套用。	
-aa6ae794a5	ConfigWindow.cs	1949	translate	P1	This entry has been disabled.		此項目已停用。	
-c0af372386	ConfigWindow.cs	1992	translate	P1	Smallclothes	Smallclothes=內衣#Lobby:2067:3	內衣	
-d98857cd9a	ConfigWindow.cs	1992	translate	P1	 (Barefoot)		（赤腳）	
-ee7a3114df	ConfigWindow.cs	1992	preserve	-				
-34d648729b	ConfigWindow.cs	1995	translate	P1	Unknown#{0}		未知#{0}	
-10460854fc	ConfigWindow.cs	1998	translate	P1	Unknown#{0}		未知#{0}	
-c9e6c2e814	ConfigWindow.cs	2006	translate	P1	Smallclothes (Barefoot)	Smallclothes=內衣#Lobby:2067:3	內衣（赤腳）	
-0509587a9c	ConfigWindow.cs	2012	preserve	-	{0}			
-ae62135812	ConfigWindow.cs	2015	translate	P1	Unknown Item (Model#{0})	Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;!model=模型#glossary	未知道具（Model#{0}）	
-37870a4e8b	ConfigWindow.cs	2037	internal-id	-	TableHeader_{0}			
-3010352831	ConfigWindow.cs	2044	preserve	-				
-ed8738b0fa	ConfigWindow.cs	2051	preserve	-				
-5f65e38f27	ConfigWindow.cs	2079	preserve	-	[			
-3f5dbcdec2	ConfigWindow.cs	2080	preserve	-	{0}			
-50b7d6296c	ConfigWindow.cs	2081	translate	P0	] The config window is currently hidden		] 設定視窗目前已隱藏	
-745211a3dc	ConfigWindow.cs	2084	translate	P0	 in GPose. 	GPose=集體動作#Addon:13138:0	，因為正在使用集體動作。	
-1933d1144b	ConfigWindow.cs	2087	translate	P0	Click Here		點擊此處	
-33f7cfad2e	ConfigWindow.cs	2090	translate	P0	 to allow the config window to be shown in GPose.	GPose=集體動作#Addon:13138:0	以允許在集體動作中顯示設定視窗。	
-5af23f2348	ConfigWindow.cs	2092	translate	P0	 in cutscenes. 		，因為正在播放過場動畫。	glossary: cutscene=過場動畫
-d535a308d3	ConfigWindow.cs	2095	translate	P0	Click Here		點擊此處	
-14e39df555	ConfigWindow.cs	2098	translate	P0	 to allow the config window to be shown in cutscenes.		以允許在過場動畫中顯示設定視窗。	glossary: cutscene=過場動畫
-f18de4eddf	ConfigWindow.cs	2123	translate	P1	Unknwon#{0}		未知#{0}	
-ab500d00c2	ConfigWindow.cs	2125	translate	P1	 and 		與	
-4ead36f84a	ConfigWindow.cs	2126	translate	P1	{0} & {1} others.		{0} 與其他 {1} 件。	
-f7b2c70fb6	ConfigWindow.cs	2127	preserve	-	, 			
-6fdd6072e4	ConfigWindow.cs	2132	translate	P1	[Legs] {0}	Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	[腿部] {0}	
-39d2d0cc53	ConfigWindow.cs	2136	translate	P1	[Top] {0}		[上衣] {0}	
+42f76b33b6	ConfigWindow.cs	867	parser	-	New Group			
+a3d93b851c	ConfigWindow.cs	867	translate	P1	New Group		新群組	
+886bbe4477	ConfigWindow.cs	869	parser	-	Group from 			
+2fa5d96368	ConfigWindow.cs	869	parser	-	Group from 			prefix match of the saved default group label
+c646760045	ConfigWindow.cs	870	translate	P1	Group from {0}@{1}		來自 {0}@{1} 的群組	
+44a5adf061	ConfigWindow.cs	870	parser	-	Group from 			prefix length of the saved default group label
+6776b7a49d	ConfigWindow.cs	875	translate	P1	Top		上衣	wrapped at use: ConfigWindow.cs:1341
+0895084e95	ConfigWindow.cs	876	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	wrapped at use: ConfigWindow.cs:1341
+fad1f5b855	ConfigWindow.cs	877	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	wrapped at use: ConfigWindow.cs:1341
+93882202b0	ConfigWindow.cs	883	preserve	-	{0}			
+e4c8df8be0	ConfigWindow.cs	885	translate	P1	This is a very simple editor that allows setting the offset for a mdl file.		這是一個非常簡單的編輯器，可設定 mdl 檔案的偏移。	
+f264cc5fb0	ConfigWindow.cs	887	translate	P1	- Select a file		- 選擇檔案	
+ebad64c30c	ConfigWindow.cs	888	translate	P1	- Set Offset		- 設定偏移	
+939967c885	ConfigWindow.cs	889	translate	P1	- Save the modified file		- 儲存修改後的檔案	
+2e9c35798e	ConfigWindow.cs	895	internal-id	-				
+49fb25790b	ConfigWindow.cs	898	translate	P1	Loaded File		已載入的檔案	
+6812678c71	ConfigWindow.cs	899	translate	P1	Use TexTools safe attribute		使用 TexTools 安全屬性	
+9d87f0193a	ConfigWindow.cs	901	translate	P1	Heels Offset		鞋跟偏移	
+120ddd5507	ConfigWindow.cs	901	preserve	-	%.5f			
+7d6d8ebcbc	ConfigWindow.cs	902	parser	-	heels_offset			
+6592562eeb	ConfigWindow.cs	904	translate	P1	Model has no offset assigned.	model=模型#glossary	模型未指定偏移。	
+2a44509dc7	ConfigWindow.cs	906	parser	-	n_			
+52735e0b21	ConfigWindow.cs	906	parser	-	-			
+4322c6f7e2	ConfigWindow.cs	907	translate	P1	Current Offset: {0}		目前偏移：{0}	
+17c9cc0c20	ConfigWindow.cs	909	translate	P1	Current Offset: {0}		目前偏移：{0}	
+ad04a0b369	ConfigWindow.cs	912	translate	P1	Save MDL File		儲存 MDL 檔案	
+62237956af	ConfigWindow.cs	919	translate	P1	Save MDL File...		儲存 MDL 檔案...	
+d467226287	ConfigWindow.cs	919	preserve	-	MDL File{.mdl}			file dialog filter spec
+823d789763	ConfigWindow.cs	919	preserve	-	output.mdl			
+337ef049ae	ConfigWindow.cs	919	preserve	-	.mdl			
+c38c75dc4f	ConfigWindow.cs	920	parser	-	heels_offset			
+17968257b9	ConfigWindow.cs	922	parser	-	-			
+bc1abaf9c7	ConfigWindow.cs	922	parser	-	n_			
+8d4dabf7ad	ConfigWindow.cs	922	parser	-	.			
+b34f8a3d17	ConfigWindow.cs	922	parser	-	_			
+e6edba2add	ConfigWindow.cs	922	parser	-	0			
+ab9105e28c	ConfigWindow.cs	922	parser	-	a			
+2f95fce2b0	ConfigWindow.cs	922	parser	-	1			
+7a6e2be8e3	ConfigWindow.cs	922	parser	-	b			
+2abfd6f0bb	ConfigWindow.cs	922	parser	-	2			
+c8f5ab09bc	ConfigWindow.cs	922	parser	-	c			
+3a4f94a526	ConfigWindow.cs	922	parser	-	3			
+a975d2b73a	ConfigWindow.cs	922	parser	-	d			
+04d00abaef	ConfigWindow.cs	922	parser	-	4			
+99598975cd	ConfigWindow.cs	922	parser	-	e			
+786284133c	ConfigWindow.cs	922	parser	-	5			
+539646a236	ConfigWindow.cs	922	parser	-	f			
+5c801034a1	ConfigWindow.cs	922	parser	-	6			
+9dd3410ac3	ConfigWindow.cs	922	parser	-	g			
+a546392182	ConfigWindow.cs	922	parser	-	7			
+5956a2494d	ConfigWindow.cs	922	parser	-	h			
+99bca561e8	ConfigWindow.cs	922	parser	-	8			
+435cc34935	ConfigWindow.cs	922	parser	-	i			
+1f577cd7ba	ConfigWindow.cs	922	parser	-	9			
+5c56fd77df	ConfigWindow.cs	922	parser	-	j			
+afe1886bbe	ConfigWindow.cs	924	internal-id	-	heels_offset_{0}			model attribute written to the mdl file
+3710246937	ConfigWindow.cs	926	internal-id	-	heels_offset={0}			model attribute written to the mdl file
+84dcba0beb	ConfigWindow.cs	939	translate	P1	Cancel		取消	
+1f39ce97e8	ConfigWindow.cs	943	translate	P1	Select MDL File		選擇 MDL 檔案	
+7a84317e7c	ConfigWindow.cs	950	translate	P1	Select MDL File...		選擇 MDL 檔案...	
+feccdf159a	ConfigWindow.cs	950	preserve	-	MDL File{.mdl}			file dialog filter spec
+3d57c56a1a	ConfigWindow.cs	953	log	-	Loading MDL: {0}			
+45d17f2e23	ConfigWindow.cs	959	parser	-	heels_offset			
+4626ceb4d3	ConfigWindow.cs	966	parser	-	n_			
+3a9129f2de	ConfigWindow.cs	966	parser	-	-			
+fff83263bf	ConfigWindow.cs	1004	translate	P1	Preview displays based on {0} ({1})		預覽依據 {0}（{1}）顯示	
+19f2d907b6	ConfigWindow.cs	1006	translate	P1	Preview displays based on {0} (NPC)	NPC=NPC#glossary	預覽依據 {0}（NPC）顯示	
+8aeb408024	ConfigWindow.cs	1026	translate	P1	This character's config has been assigned by another plugin.	plugin=插件#glossary	此角色的設定已由其他插件指派。	
+f19d893b1b	ConfigWindow.cs	1029	translate	P1	Clear IPC		清除 IPC	
+442ffcd620	ConfigWindow.cs	1040	translate	P1	Character Name	Character Name=角色名#Addon:14055:0;!Character Name=姓名#Lobby:2038:3	角色名	
+84252d0c79	ConfigWindow.cs	1042	translate	P1	World	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	伺服器	
+91a4c91e33	ConfigWindow.cs	1050	preserve	-	  {0}			
+ea8304c965	ConfigWindow.cs	1059	translate	P1	Create Group		建立群組	
+797762c6f8	ConfigWindow.cs	1060	translate	P1	Group from {0}@{1}		來自 {0}@{1} 的群組	kept decision 649, replaced by breakage item 18: the default group label is saved in English; wrapped at use: ConfigWindow.cs:870 (GroupLabel)
+391a96773f	ConfigWindow.cs	1074	translate	P1	Hold SHIFT\n\nCreates a new Group Assignment from this character's config.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT\n\n以此角色的設定建立新的群組指派。	
+870821cdaa	ConfigWindow.cs	1083	translate	P1	Rename Character Config	Character Config=角色設定#Lobby:654:4	重新命名角色設定	
+efbb00479b	ConfigWindow.cs	1101	translate	P1	Copy Character Config	Character Config=角色設定#Lobby:654:4	複製角色設定	
+11d5c2ae89	ConfigWindow.cs	1111	translate	P1	Change which character this character configuration is assigned to.	Character Configuration=角色設定#Addon:7500:0	變更此角色設定所指派的角色。	
+809f7eca03	ConfigWindow.cs	1111	translate	P1	Copy this character config to another character.	Character Config=角色設定#Lobby:654:4	將此角色設定複製到其他角色。	
+df90838cd7	ConfigWindow.cs	1113	translate	P1	Change the name or world in the boxes above.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;World=World#Addon:13634:0;!World=World名#Addon:15833:0	在上方欄位中變更名稱或伺服器。	
+6c03de574e	ConfigWindow.cs	1115	translate	P1	The new character already has a configuration.	!New Character=創建新角色#Lobby:30:3	新角色已有設定。	
+ec3bff44e7	ConfigWindow.cs	1122	translate	P1	Character already exists in config.	Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	設定中已存在此角色。	
+e000589dc2	ConfigWindow.cs	1136	translate	P1	All heel config options are currently disabled on this character. Click the check box under the 'Enable' heading to enable an entry to begin applying heels offsets.		此角色目前已停用所有鞋跟設定選項。勾選「啟用」標題下的核取方塊以啟用項目，開始套用鞋跟偏移。	
+759fe4e5be	ConfigWindow.cs	1150	preserve	-	n_root			
+9ded75896b	ConfigWindow.cs	1155	translate	P1	Customize Plus is modifying the root node of '{0}'	!node=採集點#glossary	Customize Plus 正在修改「{0}」的根節點	
+c4da2e8f0c	ConfigWindow.cs	1156	translate	P1	Simple Heels WILL NOT work for this character.		Simple Heels 將無法對此角色運作。	
+990dc70b57	ConfigWindow.cs	1164	translate	P1	Enable offsets for {0}		為 {0} 啟用偏移	
+f6ffcbb364	ConfigWindow.cs	1170	translate	P1	This config is disabled.		此設定已停用。	
+e5d672b11e	ConfigWindow.cs	1175	translate	P1	Equipment Offsets	Equipment=裝備#Addon:11333:0	裝備偏移	
+1322d1ae2c	ConfigWindow.cs	1186	internal-id	-	OffsetsTable			
+e9c33a9850	ConfigWindow.cs	1187	translate	P1	Enable		啟用	
+a1ce855aca	ConfigWindow.cs	1188	translate	P1	Label		標籤	
+8a9e8f9e21	ConfigWindow.cs	1189	translate	P1	Offset		偏移	
+d72013c735	ConfigWindow.cs	1190	translate	P1	Clothing		服裝	
+f5600cab21	ConfigWindow.cs	1191	preserve	-				
+7753909c79	ConfigWindow.cs	1197	internal-id	-	heels_{0}			
+c2513996a9	ConfigWindow.cs	1206	preserve	-	{0}			
+54b3c14028	ConfigWindow.cs	1214	translate	P1	Unlock Entry	!Entry=入場許可#Addon:15392:0	解鎖項目	
+7f53970635	ConfigWindow.cs	1216	translate	P1	Hold SHIFT to unlock	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以解鎖	
+7eaae545db	ConfigWindow.cs	1218	translate	P1	Lock Entry	!Entry=入場許可#Addon:15392:0	鎖定項目	
+0ce51ede00	ConfigWindow.cs	1233	preserve	-	{0}			
+ea2d5dff58	ConfigWindow.cs	1239	translate	P1	Hold SHIFT to delete.	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除。	
+bf6039d705	ConfigWindow.cs	1245	preserve	-	{0}			
+13045b19b7	ConfigWindow.cs	1255	internal-id	-				
+46eaeec4fb	ConfigWindow.cs	1273	translate	P1	Click to disable heel config entry.		點擊以停用鞋跟設定項目。	
+334f4a217b	ConfigWindow.cs	1275	translate	P1	Click to enable heel config entry.		點擊以啟用鞋跟設定項目。	
+549b3c6187	ConfigWindow.cs	1279	translate	P1	'{0}' will be disabled as it affects the same items.		「{0}」影響相同的物品，因此將被停用。	
+f557dd0ca1	ConfigWindow.cs	1281	translate	P1	An entry affecting the same items will be disabled.		影響相同物品的項目將被停用。	
+4f0356ff80	ConfigWindow.cs	1293	internal-id	-				
+d813c8c5fb	ConfigWindow.cs	1298	preserve	-				
+890b191f5b	ConfigWindow.cs	1298	preserve	-	%.5f			
+7ba2ff8a45	ConfigWindow.cs	1306	parser	-	-			
+50b0597ba2	ConfigWindow.cs	1306	parser	-	n_			
+3ee7c5cb53	ConfigWindow.cs	1306	parser	-	.			
+4549d110f6	ConfigWindow.cs	1306	parser	-	_			
+a92994da6b	ConfigWindow.cs	1306	parser	-	0			
+c80455d085	ConfigWindow.cs	1306	parser	-	a			
+9d7c1a2a90	ConfigWindow.cs	1306	parser	-	1			
+8a9eefb787	ConfigWindow.cs	1306	parser	-	b			
+81d4055223	ConfigWindow.cs	1306	parser	-	2			
+22a84acf81	ConfigWindow.cs	1306	parser	-	c			
+0d8a127fd6	ConfigWindow.cs	1306	parser	-	3			
+a31385d2ce	ConfigWindow.cs	1306	parser	-	d			
+e1c5255a12	ConfigWindow.cs	1306	parser	-	4			
+a0afb76a1a	ConfigWindow.cs	1306	parser	-	e			
+b288f251f5	ConfigWindow.cs	1306	parser	-	5			
+e004f308f8	ConfigWindow.cs	1306	parser	-	f			
+d948281eaa	ConfigWindow.cs	1306	parser	-	6			
+c6b8267247	ConfigWindow.cs	1306	parser	-	g			
+c4f5d1f494	ConfigWindow.cs	1306	parser	-	7			
+d1b5e87faf	ConfigWindow.cs	1306	parser	-	h			
+d70f5f0418	ConfigWindow.cs	1306	parser	-	8			
+f406d009d1	ConfigWindow.cs	1306	parser	-	i			
+30d948cec3	ConfigWindow.cs	1306	parser	-	9			
+9e1ec4bb00	ConfigWindow.cs	1306	parser	-	j			
+ddabf2fa99	ConfigWindow.cs	1307	internal-id	-	heels_offset_{0}			clipboard attribute for mod developers
+93cff11897	ConfigWindow.cs	1311	parser	-	-			
+666df54151	ConfigWindow.cs	1311	parser	-	n_			
+8a99887e4b	ConfigWindow.cs	1311	parser	-	.			
+e2c6ce5e4a	ConfigWindow.cs	1311	parser	-	_			
+554424d0a4	ConfigWindow.cs	1311	parser	-	0			
+b77550d23c	ConfigWindow.cs	1311	parser	-	a			
+76a21b6484	ConfigWindow.cs	1311	parser	-	1			
+02bb35b9c2	ConfigWindow.cs	1311	parser	-	b			
+de16668f91	ConfigWindow.cs	1311	parser	-	2			
+fed6fe9758	ConfigWindow.cs	1311	parser	-	c			
+91d627632f	ConfigWindow.cs	1311	parser	-	3			
+f48450ed79	ConfigWindow.cs	1311	parser	-	d			
+d26bfd2115	ConfigWindow.cs	1311	parser	-	4			
+1d0b21bb7f	ConfigWindow.cs	1311	parser	-	e			
+3f6e49820e	ConfigWindow.cs	1311	parser	-	5			
+868c514504	ConfigWindow.cs	1311	parser	-	f			
+f6118f01dc	ConfigWindow.cs	1311	parser	-	6			
+e9bb16c050	ConfigWindow.cs	1311	parser	-	g			
+bdc737dae2	ConfigWindow.cs	1311	parser	-	7			
+837e8ace9b	ConfigWindow.cs	1311	parser	-	h			
+345bd78b52	ConfigWindow.cs	1311	parser	-	8			
+d8577c930a	ConfigWindow.cs	1311	parser	-	i			
+d451154b7c	ConfigWindow.cs	1311	parser	-	9			
+f7078bb4eb	ConfigWindow.cs	1311	parser	-	j			
+26f20a373d	ConfigWindow.cs	1312	translate	P1	Copy Attribute Offset:\nheels_offset_{0}	!Attribute=目標屬性#Addon:2457:0;!Attribute=屬性#Addon:2479:0;!Attribute=性能#Addon:4430:0	複製屬性偏移：\nheels_offset_{0}	
+409477efe1	ConfigWindow.cs	1325	preserve	-	[Penumbra] 			product name
+5fc5ec7157	ConfigWindow.cs	1325	preserve	-	[{0}] 			
+947f8d2102	ConfigWindow.cs	1325	preserve	-				
+ec017f8d2e	ConfigWindow.cs	1327	preserve	-	[{0}] 			
+fd85469a0c	ConfigWindow.cs	1327	internal-id	-				
+344c444180	ConfigWindow.cs	1331	internal-id	-				
+fe6adde77e	ConfigWindow.cs	1332	internal-id	-				
+fbaa03bbdb	ConfigWindow.cs	1334	translate	P1	Model ID	!ID=編號#Addon:1897:0;model=模型#glossary	模型 ID	
+de3e5f94d2	ConfigWindow.cs	1340	translate	P1	Model Path	model=模型#glossary	模型路徑	
+1e4645bd0c	ConfigWindow.cs	1340	translate	P1	Model ID	!ID=編號#Addon:1897:0;model=模型#glossary	模型 ID	
+41cc7b5992	ConfigWindow.cs	1340	internal-id	-				
+810cedb6eb	ConfigWindow.cs	1343	translate	P1	Assign offset based on the file path of the model, this can be a game path or a penumbra mod path.	!Assign=委託#Addon:2353:0;model=模型#glossary;mod=模組#glossary	依據模型的檔案路徑指定偏移，可以是遊戲路徑或 Penumbra 模組路徑。	
+a28664b7bf	ConfigWindow.cs	1344	translate	P1	File Path:		檔案路徑：	
+9e982edaab	ConfigWindow.cs	1346	internal-id	-				
+5cc08e0634	ConfigWindow.cs	1348	translate	P1	Equip Slot:	Equip=裝備#Addon:96:0;!Equip=變更裝備#Addon:757:0;!Equip=僱員裝備#Addon:778:0;!Equip=應用#Addon:3193:0	裝備欄位：	
+d9cea9cbed	ConfigWindow.cs	1350	internal-id	-				
+c466a060f1	ConfigWindow.cs	1364	translate	P1	Current Model Path	model=模型#glossary	目前的模型路徑	
+5cbc7a523b	ConfigWindow.cs	1379	internal-id	-				
+a1b52ed09c	ConfigWindow.cs	1379	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+f647e303f4	ConfigWindow.cs	1381	preserve	-				
+9bae58ee01	ConfigWindow.cs	1384	translate	P1	Unknown#{0}		未知#{0}	
+61d11cb385	ConfigWindow.cs	1389	preserve	-	{0}			
+2bc9cb97ed	ConfigWindow.cs	1408	translate	P1	Model Path	model=模型#glossary	模型路徑	
+fec4d0241b	ConfigWindow.cs	1424	translate	P1	Currently Wearing		目前穿著中	
+92e6a2b6be	ConfigWindow.cs	1447	translate	P1	You are wearing items that match multiple enabled config entries.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	你穿著的物品符合多個已啟用的設定項目。	
+85a77d60ff	ConfigWindow.cs	1453	translate	P1	Offsets will be applied to: 		偏移將套用至：	
+1659bae462	ConfigWindow.cs	1454	translate	P1	 - The first enabled '[Top]' option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 你穿著的第一個已啟用的「[上衣]」選項。	
+2c63b6b382	ConfigWindow.cs	1455	translate	P1	 - Then the first enabled '[Legs]' option you are wearing.	!The First=第一世界#PlaceName:3701:0;Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	 - 接著是你穿著的第一個已啟用的「[腿部]」選項。	
+9155570146	ConfigWindow.cs	1456	translate	P1	 - Finally the first enabled feet option you are wearing.	!The First=第一世界#PlaceName:3701:0	 - 最後是你穿著的第一個已啟用的腳部選項。	
+b53793daad	ConfigWindow.cs	1479	translate	P1	Add an Entry for {0}	!Entry=入場許可#Addon:15392:0	為 {0} 新增項目	
+85423b5e9f	ConfigWindow.cs	1494	preserve	-	[Penumbra] 			product name
+310aa3244b	ConfigWindow.cs	1494	preserve	-	[{0}] 			
+13bff03a90	ConfigWindow.cs	1494	preserve	-				
+870bceba45	ConfigWindow.cs	1496	preserve	-	[{0}] 			
+40fd6b3311	ConfigWindow.cs	1496	preserve	-				
+cbd7b0bb44	ConfigWindow.cs	1499	translate	P1	Add Path: {0}		新增路徑：{0}	
+040b5c689e	ConfigWindow.cs	1504	preserve	-	{0}			
+c332e61125	ConfigWindow.cs	1513	translate	P1	Add New Entry	!Entry=入場許可#Addon:15392:0	新增項目	
+8c2243af5b	ConfigWindow.cs	1529	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
+bd4f504121	ConfigWindow.cs	1531	translate	P1	Emote Offsets	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作偏移	
+6945a472b8	ConfigWindow.cs	1536	internal-id	-	emoteOffsets			
+180602ce09	ConfigWindow.cs	1539	translate	P1	Enable		啟用	
+0bef9466fd	ConfigWindow.cs	1540	translate	P1	Label		標籤	
+f2df041774	ConfigWindow.cs	1542	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
+5b9f008f62	ConfigWindow.cs	1543	translate	P1	Rel.		相對	column header abbreviation of Relative
+0e09317324	ConfigWindow.cs	1545	translate	P1	Offset Height		高度偏移	
+55854b7140	ConfigWindow.cs	1546	translate	P1	Offset Forward		前方偏移	
+bba267dac6	ConfigWindow.cs	1547	translate	P1	Offset Side		側向偏移	
+09a9213af8	ConfigWindow.cs	1548	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉	
+baf1e3d664	ConfigWindow.cs	1550	translate	P1	Offset		偏移	
+8accaa82ad	ConfigWindow.cs	1553	internal-id	-				
+4075bf1b76	ConfigWindow.cs	1566	internal-id	-	emoteConfig_{0}			
+c8b1e21735	ConfigWindow.cs	1586	translate	P1	Hold SHIFT to reset all values to zero	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以將所有數值重置為零	
+fc7a356c77	ConfigWindow.cs	1598	translate	P1	Hold SHIFT to delete	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT 以刪除	
+f532379d3a	ConfigWindow.cs	1610	internal-id	-				
+2719d4648d	ConfigWindow.cs	1615	preserve	-				
+05eb3b2fa9	ConfigWindow.cs	1623	translate	P1	{0} (+ {1} other)		{0}（另含 {1} 個）	
+ee7d3e38f0	ConfigWindow.cs	1624	translate	P1	{0} (+ {1} others)		{0}（另含 {1} 個）	
+e4109bf792	ConfigWindow.cs	1629	internal-id	-				
+eff52c6c0b	ConfigWindow.cs	1634	internal-id	-				
+4b80786b73	ConfigWindow.cs	1637	internal-id	-				
+31deacd140	ConfigWindow.cs	1640	internal-id	-				
+039a6c1242	ConfigWindow.cs	1645	internal-id	-				
+6aa4bd7349	ConfigWindow.cs	1645	preserve	-	%.0f			
+1bc2afa6c6	ConfigWindow.cs	1653	translate	P1	  Rotation  	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	  旋轉  	width measure for the Rotation editor label
+8ed16cb889	ConfigWindow.cs	1654	translate	P1	Height		高度	
+a75ebf8dd6	ConfigWindow.cs	1655	translate	P1	Forward		前方	
+de905390b1	ConfigWindow.cs	1656	translate	P1	Side		側向	
+3c0c9b89a2	ConfigWindow.cs	1658	translate	P1	Rotation	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉	
+f66d9b8a70	ConfigWindow.cs	1658	preserve	-	%.0f			
+0570397ece	ConfigWindow.cs	1670	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
+ddafbb73a5	ConfigWindow.cs	1675	internal-id	-	linkedEmote_{0}			
+68b7153c3d	ConfigWindow.cs	1683	preserve	-	{0}			
+28b2b719e9	ConfigWindow.cs	1691	translate	P1	Unlink Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	取消連結情感動作	
+fbcb5eb44a	ConfigWindow.cs	1691	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
+b375de7eeb	ConfigWindow.cs	1698	translate	P1	Remove Linked Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	移除已連結的情感動作	
+a08e9046fa	ConfigWindow.cs	1698	translate	P1	Hold SHIFT	Hold=按住#Addon:7793:0;!Hold=保留#Addon:8136:0	按住 SHIFT	
+74765fbd4c	ConfigWindow.cs	1707	preserve	-	{0}			
+3c89da585d	ConfigWindow.cs	1718	preserve	-	{0}			
+d617424f1a	ConfigWindow.cs	1723	translate	P1	Linked Emotes use the same offset as their base.	Emotes=情感動作#Addon:780:0	已連結的情感動作使用與其基礎動作相同的偏移。	
+ea8553785b	ConfigWindow.cs	1736	translate	P1	Emote is currently being performed	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	目前正在進行此情感動作	
+03d036cd37	ConfigWindow.cs	1756	translate	P1	Link Active Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作	
+0e77bfe31b	ConfigWindow.cs	1758	translate	P1	Link Active Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結目前的情感動作：\n{0}	
+d76590a839	ConfigWindow.cs	1766	internal-id	-				
+c6bb8cef07	ConfigWindow.cs	1766	translate	P1	Link Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	連結情感動作...	
+2a71fe5694	ConfigWindow.cs	1773	internal-id	-				
+8c813326c2	ConfigWindow.cs	1773	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+fb861f6ead	ConfigWindow.cs	1775	internal-id	-				
+d911571e78	ConfigWindow.cs	1822	translate	P1	Add Current Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作	
+4a7cb4d907	ConfigWindow.cs	1824	translate	P1	Add Current Emote:\n{0}	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增目前的情感動作：\n{0}	
+6396b77b41	ConfigWindow.cs	1830	internal-id	-				
+d69ede51ac	ConfigWindow.cs	1830	translate	P1	Add Emote...	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	新增情感動作...	
+51f8870eb5	ConfigWindow.cs	1837	internal-id	-				
+85ab1879be	ConfigWindow.cs	1837	translate	P1	Search...	Search=搜尋#Addon:1942:0	搜尋...	
+1a1c93ad91	ConfigWindow.cs	1838	internal-id	-				
+8c19b8f470	ConfigWindow.cs	1860	translate	P1	Default Offset		預設偏移	
+33b76a4e97	ConfigWindow.cs	1862	translate	P1	The default offset will be used for all footwear that has not been configured.		所有未設定的鞋類都會使用預設偏移。	
+2ce9c4d7cd	ConfigWindow.cs	1864	translate	P1	Default offset is active		預設偏移生效中	
+01c03b8114	ConfigWindow.cs	1868	translate	P1	Debug Information		除錯資訊	
+1cfb51349f	ConfigWindow.cs	1869	translate	P1	Active Offset		生效偏移	
+213f45d978	ConfigWindow.cs	1871	translate	P1	No Active Offset		無生效偏移	
+4a2283b377	ConfigWindow.cs	1873	translate	P1	Using Default Offset: {0}		使用預設偏移：{0}	
+92a1d7f15c	ConfigWindow.cs	1880	translate	P1	Emote	!Emote=做出動作#Addon:635:0;Emotes=情感動作#Addon:780:0	情感動作	
+8e3f436dbd	ConfigWindow.cs	1883	translate	P1	None		無	
+798f8fa24c	ConfigWindow.cs	1895	translate	P1	IPC Data		IPC 資料	
+ccc18b0e92	ConfigWindow.cs	1897	translate	P1	Position Error:		位置錯誤：	
+dcbc3271d5	ConfigWindow.cs	1906	translate	P1	Position: {0}		位置：{0}	
+b935101a01	ConfigWindow.cs	1907	translate	P1	Rotation: {0}	!Rotation=切換顯示的幣種#Addon:5769:0;!Rotation=旋轉#Addon:14712:0	旋轉：{0}	
+5a06b48654	ConfigWindow.cs	1923	translate	P1	Data		資料	root label of the IPC data viewer
+460d349cc8	ConfigWindow.cs	1953	translate	P1	This entry is {0}		此項目{0}	
+66df952a65	ConfigWindow.cs	1953	translate	P1	ACTIVE		生效中	
+c84e7a1af4	ConfigWindow.cs	1953	translate	P1	INACTIVE		未生效	
+917b5231b3	ConfigWindow.cs	1956	translate	P1	Another entry is being applied first.		另一個項目會優先套用。	
+aa6ae794a5	ConfigWindow.cs	1958	translate	P1	This entry has been disabled.		此項目已停用。	
+c0af372386	ConfigWindow.cs	2001	translate	P1	Smallclothes	Smallclothes=內衣#Lobby:2067:3	內衣	
+d98857cd9a	ConfigWindow.cs	2001	translate	P1	 (Barefoot)		（赤腳）	
+ee7a3114df	ConfigWindow.cs	2001	preserve	-				
+34d648729b	ConfigWindow.cs	2004	translate	P1	Unknown#{0}		未知#{0}	
+10460854fc	ConfigWindow.cs	2007	translate	P1	Unknown#{0}		未知#{0}	
+c9e6c2e814	ConfigWindow.cs	2015	translate	P1	Smallclothes (Barefoot)	Smallclothes=內衣#Lobby:2067:3	內衣（赤腳）	
+0509587a9c	ConfigWindow.cs	2021	preserve	-	{0}			
+ae62135812	ConfigWindow.cs	2024	translate	P1	Unknown Item (Model#{0})	Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;!model=模型#glossary	未知道具（Model#{0}）	
+37870a4e8b	ConfigWindow.cs	2046	internal-id	-	TableHeader_{0}			
+3010352831	ConfigWindow.cs	2053	preserve	-				
+ed8738b0fa	ConfigWindow.cs	2060	preserve	-				
+5f65e38f27	ConfigWindow.cs	2088	preserve	-	[			
+3f5dbcdec2	ConfigWindow.cs	2089	preserve	-	{0}			
+50b7d6296c	ConfigWindow.cs	2090	translate	P0	] The config window is currently hidden		] 設定視窗目前已隱藏	
+745211a3dc	ConfigWindow.cs	2093	translate	P0	 in GPose. 	GPose=集體動作#Addon:13138:0	，因為正在使用集體動作。	
+1933d1144b	ConfigWindow.cs	2096	translate	P0	Click Here		點擊此處	
+33f7cfad2e	ConfigWindow.cs	2099	translate	P0	 to allow the config window to be shown in GPose.	GPose=集體動作#Addon:13138:0	以允許在集體動作中顯示設定視窗。	
+5af23f2348	ConfigWindow.cs	2101	translate	P0	 in cutscenes. 		，因為正在播放過場動畫。	glossary: cutscene=過場動畫
+d535a308d3	ConfigWindow.cs	2104	translate	P0	Click Here		點擊此處	
+14e39df555	ConfigWindow.cs	2107	translate	P0	 to allow the config window to be shown in cutscenes.		以允許在過場動畫中顯示設定視窗。	glossary: cutscene=過場動畫
+f18de4eddf	ConfigWindow.cs	2132	translate	P1	Unknwon#{0}		未知#{0}	
+ab500d00c2	ConfigWindow.cs	2134	translate	P1	 and 		與	
+4ead36f84a	ConfigWindow.cs	2135	translate	P1	{0} & {1} others.		{0} 與其他 {1} 件。	
+f7b2c70fb6	ConfigWindow.cs	2136	preserve	-	, 			
+6fdd6072e4	ConfigWindow.cs	2141	translate	P1	[Legs] {0}	Legs=腿部#Addon:744:0;!Legs=腿部裝備#Addon:4954:0;!Legs=・腿部#Addon:11986:0	[腿部] {0}	
+39d2d0cc53	ConfigWindow.cs	2145	translate	P1	[Top] {0}		[上衣] {0}	
 9d487c6128	Debug/DebugUtil.cs	17	preserve	-	{0}			
 8c79c0fd2d	Debug/DebugUtil.cs	22	preserve	-	{0}			
 32e157988b	Debug/DebugUtil.cs	26	preserve	-	{0:X}			
@@ -733,7 +739,7 @@ d2633d435f	EmoteIdentifier.cs	41	translate	P1	EmoteMode#{0}		情感動作模式 
 2bc559a162	Files/MdlFile.cs	222	internal-id	-	Unknown5			mdl file field name
 c5897d3c51	GizmoOverlay.cs	27	internal-id	-	#{0}			
 b967eefaad	GizmoOverlayForMinion.cs	43	internal-id	-	#Minion_{0}			
-cc82b23381	GroupConfig.cs	16	translate	P1	New Group		新群組	kept decision 650; default group label, created in the UI language
+cc82b23381	GroupConfig.cs	16	translate	P1	New Group		新群組	kept decision 650, replaced by breakage item 18: the default group label is saved in English; wrapped at use: ConfigWindow.cs:867 (GroupLabel)
 948ac7172d	HotkeyHelper.cs	17	preserve	-	0			
 faecae161e	HotkeyHelper.cs	18	preserve	-	1			
 0bc503d689	HotkeyHelper.cs	19	preserve	-	2			

@@ -250,7 +250,7 @@ public class ConfigWindow : Window {
             for (var i = 0; i < arr.Length; i++) {
                 var filterConfig = arr[i];
                 using (ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.ParsedGrey, filterConfig.Enabled == false)) {
-                    if (ImGui.Selectable($"{filterConfig.Label}##filterConfig_{i}", selectedGroup == filterConfig)) {
+                    if (ImGui.Selectable($"{GroupLabel(filterConfig.Label)}##filterConfig_{i}", selectedGroup == filterConfig)) {
                         selectedCharacter = null;
                         selectedName = string.Empty;
                         selectedWorld = 0;
@@ -281,7 +281,7 @@ public class ConfigWindow : Window {
                     }
 
                     ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetColorU32(ImGui.GetIO().KeyShift ? ImGuiCol.Text : ImGuiCol.TextDisabled));
-                    if (ImGui.Selectable(Loc.F("Delete group '{0}'", filterConfig.Label)) && ImGui.GetIO().KeyShift) {
+                    if (ImGui.Selectable(Loc.F("Delete group '{0}'", GroupLabel(filterConfig.Label))) && ImGui.GetIO().KeyShift) {
                         if (selectedGroup == filterConfig) selectedGroup = null;
                         config.Groups.Remove(filterConfig);
                     }
@@ -862,6 +862,15 @@ public class ConfigWindow : Window {
         ImGui.EndChild();
     }
 
+    // Group labels are saved in English; the two default labels are translated where they are drawn.
+    private static string GroupLabel(string label) {
+        if (label == "New Group") return Loc.T("New Group");
+        var at = label.LastIndexOf('@');
+        if (label.StartsWith("Group from ", StringComparison.Ordinal) && at > "Group from ".Length)
+            return Loc.F("Group from {0}@{1}", label["Group from ".Length..at], label[(at + 1)..]);
+        return label;
+    }
+
     private static string GetModelSlotName(ModelSlot slot) => slot switch {
         ModelSlot.Top => "Top",
         ModelSlot.Legs => "Legs",
@@ -1048,7 +1057,7 @@ public class ConfigWindow : Window {
 
             using (ImRaii.Disabled(!ImGui.GetIO().KeyShift)) {
                 if (ImGui.Button(Loc.T("Create Group")) && selectedCharacter != null) {
-                    if (new GroupConfig { Label = Loc.F("Group from {0}@{1}", selectedName, worldName), HeelsConfig = selectedCharacter.HeelsConfig, EmoteConfigs = selectedCharacter.EmoteConfigs, Enabled = false }.Initialize() is GroupConfig group) {
+                    if (new GroupConfig { Label = $"Group from {selectedName}@{worldName}", HeelsConfig = selectedCharacter.HeelsConfig, EmoteConfigs = selectedCharacter.EmoteConfigs, Enabled = false }.Initialize() is GroupConfig group) {
                         var copy = JsonConvert.DeserializeObject<GroupConfig>(JsonConvert.SerializeObject(group));
                         if (copy != null) {
                             config.Groups.Add(copy);
